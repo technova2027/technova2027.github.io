@@ -171,24 +171,53 @@
         }
 
         #launch-notice {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.85rem, 2.5vw, 1.15rem);
-            font-weight: 700;
-            color: #00ff88;
-            letter-spacing: 3px;
-            display: flex;
-            width: -moz-fit-content;
-            width: fit-content;
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-size: clamp(0.95rem, 3.4vw, 1.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: clamp(1.5px, 0.5vw, 4px);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            background: rgba(0, 255, 136, 0.08);
-            border: 1px solid rgba(0, 255, 136, 0.4);
-            box-shadow: 0 0 16px rgba(0, 255, 136, 0.25), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            gap: clamp(8px, 1.8vw, 16px);
+            max-width: 94%;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, rgba(8, 24, 36, 0.94) 0%, rgba(4, 14, 22, 0.97) 100%);
+            border: 2px solid rgba(0, 255, 136, 0.75);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4), 
+                        0 0 50px rgba(0, 229, 255, 0.25), 
+                        inset 0 0 20px rgba(0, 255, 136, 0.16);
             border-radius: 50px;
-            padding: 8px 24px;
-            margin: 0 auto clamp(20px, 3.5vw, 30px) auto;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+            padding: clamp(8px, 1.8vw, 16px) clamp(16px, 3.5vw, 42px);
+            margin: 0 auto clamp(16px, 2.5vw, 26px) auto;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 0 0 28px rgba(0, 229, 255, 0.5);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            animation: dateNoticeGlow 3s ease-in-out infinite alternate;
+            white-space: nowrap;
+        }
+
+        #launch-notice i {
+            color: var(--poster-cyan);
+            font-size: 1.15em;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.85));
+        }
+
+        .launch-dates {
+            color: #00ff88;
+            font-weight: 900;
+            text-shadow: 0 0 14px rgba(0, 255, 136, 0.95), 0 0 30px rgba(0, 229, 255, 0.55);
+        }
+
+        @keyframes dateNoticeGlow {
+            0% {
+                border-color: rgba(0, 255, 136, 0.65);
+                box-shadow: 0 0 20px rgba(0, 255, 136, 0.35), 0 0 40px rgba(0, 229, 255, 0.18), inset 0 0 15px rgba(0, 255, 136, 0.12);
+            }
+            100% {
+                border-color: var(--poster-blue);
+                box-shadow: 0 0 32px rgba(0, 229, 255, 0.55), 0 0 60px rgba(0, 255, 136, 0.35), inset 0 0 25px rgba(0, 229, 255, 0.22);
+            }
         }
 
         /* ==========================================================================
@@ -197,8 +226,8 @@
         .airport-board {
             background: linear-gradient(145deg, rgba(14, 19, 28, 0.94) 0%, rgba(7, 10, 15, 0.96) 100%);
             border: 2px solid rgba(0, 229, 255, 0.4);
-            border-radius: 18px;
-            padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3.2vw, 28px);
+            border-radius: 14px;
+            padding: clamp(10px, 1.8vw, 16px) clamp(12px, 2.2vw, 22px);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             display: flex;
@@ -206,10 +235,10 @@
             align-items: center;
             width: -moz-fit-content;
             width: fit-content;
-            margin: clamp(14px, 2.8vw, 26px) auto 0 auto;
+            margin: clamp(10px, 2vw, 18px) auto 0 auto;
             max-width: 100%;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 
-                        0 0 25px rgba(0, 229, 255, 0.15), 
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 
+                        0 0 20px rgba(0, 229, 255, 0.12), 
                         inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
@@ -217,7 +246,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(6px, 1.8vw, 16px);
+            gap: clamp(4px, 1.2vw, 12px);
         }
 
         .airport-unit {
@@ -226,15 +255,15 @@
             align-items: center;
         }
 
-        /* 3D Split-Flap Card */
+        /* 3D Split-Flap Card - Proportional Sleek Size */
         .split-card {
             position: relative;
-            width: clamp(58px, 14.5vw, 100px);
-            height: clamp(94px, 23.5vw, 158px);
+            width: clamp(44px, 10.5vw, 74px);
+            height: clamp(70px, 16.5vw, 114px);
             perspective: 700px;
-            border-radius: 10px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 
-                        0 0 15px rgba(0, 229, 255, 0.15);
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85), 
+                        0 0 12px rgba(0, 229, 255, 0.12);
         }
 
         .flap {
@@ -257,14 +286,14 @@
             align-items: center;
             justify-content: center;
             font-family: 'Bebas Neue', 'Share Tech Mono', sans-serif;
-            font-size: clamp(3.8rem, 11vw, 7.2rem);
+            font-size: clamp(2.8rem, 7.5vw, 5.0rem);
             font-weight: 700;
             line-height: 1;
             color: #00ff88;
-            text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 
-                         0 0 25px rgba(0, 255, 136, 0.5), 
-                         0 0 45px rgba(0, 229, 255, 0.35);
-            letter-spacing: clamp(1px, 0.4vw, 2.5px);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.9), 
+                         0 0 20px rgba(0, 255, 136, 0.5), 
+                         0 0 35px rgba(0, 229, 255, 0.35);
+            letter-spacing: clamp(1px, 0.3vw, 2px);
             pointer-events: none;
             user-select: none;
         }
@@ -400,37 +429,37 @@
         /* Side Hinge Pins with metallic finish and cyan jewel core */
         .hinge-pin {
             position: absolute;
-            top: calc(50% - 8px);
-            width: 6px;
-            height: 16px;
+            top: calc(50% - 6px);
+            width: 5px;
+            height: 12px;
             background: linear-gradient(180deg, #8192a6 0%, #3a4758 50%, #1e2632 100%);
             border: 1px solid #101620;
-            border-radius: 3px;
+            border-radius: 2px;
             z-index: 25;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 229, 255, 0.4);
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 229, 255, 0.4);
         }
         .hinge-pin::after {
             content: '';
             position: absolute;
             top: calc(50% - 2px);
             left: 1px;
-            width: 2px;
-            height: 4px;
+            width: 1.5px;
+            height: 3px;
             background: #00ff88;
             border-radius: 1px;
-            box-shadow: 0 0 4px #00ff88;
+            box-shadow: 0 0 3px #00ff88;
         }
-        .hinge-pin.left { left: -3.5px; }
-        .hinge-pin.right { right: -3.5px; }
+        .hinge-pin.left { left: -2.8px; }
+        .hinge-pin.right { right: -2.8px; }
 
         /* Blinking Colon */
         .airport-sep {
             font-family: 'Bebas Neue', 'Orbitron', sans-serif;
-            font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+            font-size: clamp(1.8rem, 4.8vw, 3.2rem);
             color: var(--poster-cyan);
-            text-shadow: 0 0 14px var(--poster-cyan), 0 0 28px rgba(0, 229, 255, 0.4);
+            text-shadow: 0 0 12px var(--poster-cyan), 0 0 22px rgba(0, 229, 255, 0.4);
             animation: sepBlink 1s infinite alternate;
-            margin-top: -16px;
+            margin-top: -12px;
             line-height: 1;
         }
 
@@ -441,16 +470,16 @@
 
         /* Label Plate */
         .airport-label {
-            margin-top: clamp(8px, 1.6vw, 12px);
+            margin-top: clamp(6px, 1.2vw, 10px);
             font-family: 'Share Tech Mono', monospace;
-            font-size: clamp(0.6rem, 1.6vw, 0.78rem);
+            font-size: clamp(0.52rem, 1.2vw, 0.68rem);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: #8da2b5;
             text-transform: uppercase;
             background: rgba(14, 20, 29, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3px 8px;
+            padding: 2px 7px;
             border-radius: 4px;
             box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
         }
@@ -4277,7 +4306,7 @@
             
             <h1 id="main-heading" class="glitch-title">Technova 3.0</h1>
             
-            <div id="launch-notice"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
+            <div id="launch-notice"><i class="far fa-calendar-alt"></i> <span class="launch-dates">28 &amp; 29 JANUARY 2027</span></div>
             
             <div class="airport-board animate__animated animate__zoomIn">
                 <div class="airport-flaps-row">
