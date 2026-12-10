@@ -3018,42 +3018,55 @@
             margin: 0 auto;
         }
         
-        /* 3D Scroll Entrance: Flying in with 3D tilt, scale & holographic blur */
+        /* 3D Scroll Entrance: Dynamic Multi-Directional Cinematic Fly-In */
         .metric-hud-card {
             position: relative;
             opacity: 0;
-            transform: translateY(70px) scale(0.82) rotateX(20deg);
-            filter: blur(10px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity;
+            filter: blur(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+            will-change: transform, opacity, filter;
         }
-        
-        /* Staggered entrance fly-in delays */
-        .cyber-metrics-container.in-view .metric-hud-card:nth-child(1) {
+
+        /* Directional Starting Transforms (Distinct Off-Grid Vector for Each Card) */
+        /* Card 1: Flies in dramatically from top-left with 3D tilt */
+        .metric-hud-card:nth-child(1) {
+            transform: translate3d(-180px, -70px, -120px) rotate(-18deg) rotateY(28deg) scale(0.65);
+        }
+        /* Card 2: Flies in dramatically from top / sky with forward tilt */
+        .metric-hud-card:nth-child(2) {
+            transform: translate3d(0, -180px, -120px) rotateX(40deg) scale(0.65);
+        }
+        /* Card 3: Flies in dramatically from deep bottom with reverse tilt */
+        .metric-hud-card:nth-child(3) {
+            transform: translate3d(0, 180px, -120px) rotateX(-40deg) scale(0.65);
+        }
+        /* Card 4: Flies in dramatically from bottom-right with 3D tilt */
+        .metric-hud-card:nth-child(4) {
+            transform: translate3d(180px, 70px, -120px) rotate(18deg) rotateY(-28deg) scale(0.65);
+        }
+
+        /* Slow, deliberate, eye-catching cinematic fly-in when scrolled into view */
+        .cyber-metrics-container.in-view .metric-hud-card {
             opacity: 1;
-            transform: translateY(0) scale(1) rotateX(0);
+            transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1);
             filter: blur(0);
+            transition: opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Staggered entrance fly-in delays for rhythm */
+        .cyber-metrics-container.in-view .metric-hud-card:nth-child(1) {
             transition-delay: 0.05s;
         }
         .cyber-metrics-container.in-view .metric-hud-card:nth-child(2) {
-            opacity: 1;
-            transform: translateY(0) scale(1) rotateX(0);
-            filter: blur(0);
-            transition-delay: 0.18s;
+            transition-delay: 0.22s;
         }
         .cyber-metrics-container.in-view .metric-hud-card:nth-child(3) {
-            opacity: 1;
-            transform: translateY(0) scale(1) rotateX(0);
-            filter: blur(0);
-            transition-delay: 0.31s;
+            transition-delay: 0.38s;
         }
         .cyber-metrics-container.in-view .metric-hud-card:nth-child(4) {
-            opacity: 1;
-            transform: translateY(0) scale(1) rotateX(0);
-            filter: blur(0);
-            transition-delay: 0.44s;
+            transition-delay: 0.54s;
         }
 
         /* Inner HUD Card with Continuous Levitation / Floating & Glass Glow */
@@ -3105,16 +3118,16 @@
         }
 
         .cyber-metrics-container.in-view .hud-float-1 {
-            animation: hudLevitate1 4.2s ease-in-out infinite alternate;
+            animation: hudLevitate1 4.2s ease-in-out 1.5s infinite alternate;
         }
         .cyber-metrics-container.in-view .hud-float-2 {
-            animation: hudLevitate2 4.8s ease-in-out 0.6s infinite alternate;
+            animation: hudLevitate2 4.8s ease-in-out 1.7s infinite alternate;
         }
         .cyber-metrics-container.in-view .hud-float-3 {
-            animation: hudLevitate3 4.4s ease-in-out 1.2s infinite alternate;
+            animation: hudLevitate3 4.4s ease-in-out 1.9s infinite alternate;
         }
         .cyber-metrics-container.in-view .hud-float-4 {
-            animation: hudLevitate4 5.0s ease-in-out 1.8s infinite alternate;
+            animation: hudLevitate4 5.0s ease-in-out 2.1s infinite alternate;
         }
 
         /* Futuristic HUD Corner Crosshairs */
@@ -4127,6 +4140,22 @@
             .metrics-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
+            }
+            /* Mobile 2x2 grid directional fly-ins: 4 corners flying into center */
+            .metric-hud-card:nth-child(1) {
+                transform: translate3d(-110px, -45px, -70px) rotate(-14deg) scale(0.68);
+            }
+            .metric-hud-card:nth-child(2) {
+                transform: translate3d(110px, -45px, -70px) rotate(14deg) scale(0.68);
+            }
+            .metric-hud-card:nth-child(3) {
+                transform: translate3d(-110px, 45px, -70px) rotate(14deg) scale(0.68);
+            }
+            .metric-hud-card:nth-child(4) {
+                transform: translate3d(110px, 45px, -70px) rotate(-14deg) scale(0.68);
+            }
+            .cyber-metrics-container.in-view .metric-hud-card {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
             }
             .metric-hud-inner {
                 padding: 14px 10px;
@@ -5172,7 +5201,6 @@
                     <p class="footer-tagline">Annual State-Level Technical Symposium of E.K.N.M. Govt. Polytechnic College Trikaripur. Connecting ideas, creating innovation.</p>
                     <div class="footer-badges">
                         <span class="f-badge">🏛️ GOVT POLYTECHNIC</span>
-                        <span class="f-badge">⚡ ALL DEPARTMENTS</span>
                     </div>
                 </div>
 
@@ -5212,7 +5240,7 @@
                     &copy; 2027 TECHNOVA 3.0 &bull; EKNM Govt. Polytechnic College Trikaripur. All Rights Reserved.
                 </div>
                 <div class="dev-credit">
-                    Engineered with <span class="heart-pulse">💚</span> by Team Technova (All Departments)
+                    Engineered with <span class="heart-pulse">💚</span> by Team Technova
                 </div>
             </div>
         </div>
@@ -5293,37 +5321,39 @@
             }
         });
 
-        // Cyber Metrics HUD: Staggered 3D Fly-In & Digital Telemetry Count-Up
+        // Cyber Metrics HUD: Repeatable Multi-Directional 3D Fly-In & Digital Telemetry Count-Up
         const metricsContainer = document.querySelector('.cyber-metrics-container');
-        if (metricsContainer) {
-            let metricsAnimated = false;
-            const metricsObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        metricsContainer.classList.add('in-view');
-                        if (!metricsAnimated) {
-                            metricsAnimated = true;
-                            animateTelemetryCounters();
-                        }
-                    }
-                });
-            }, { threshold: 0.15 });
-            metricsObserver.observe(metricsContainer);
+        let counterAnimationFrames = [];
+
+        function resetTelemetryCounters() {
+            counterAnimationFrames.forEach(id => cancelAnimationFrame(id));
+            counterAnimationFrames = [];
+
+            const numEls = document.querySelectorAll('.metric-hud-num[data-target]');
+            numEls.forEach(el => {
+                const prefix = el.getAttribute('data-prefix') || '';
+                const suffix = el.getAttribute('data-suffix') || '';
+                el.textContent = prefix + '0' + suffix;
+            });
         }
 
         function animateTelemetryCounters() {
+            counterAnimationFrames.forEach(id => cancelAnimationFrame(id));
+            counterAnimationFrames = [];
+
             const numEls = document.querySelectorAll('.metric-hud-num[data-target]');
             numEls.forEach((el, index) => {
                 const target = parseInt(el.getAttribute('data-target'), 10);
                 const prefix = el.getAttribute('data-prefix') || '';
                 const suffix = el.getAttribute('data-suffix') || '';
-                const duration = 1400; // ms
-                const startDelay = index * 120; // staggered start
+                const duration = 1600; // ms matching the slower cinematic fly-in
+                const startDelay = index * 180; // staggered start
                 const startTime = performance.now() + startDelay;
 
                 function updateCount(currentTime) {
                     if (currentTime < startTime) {
-                        requestAnimationFrame(updateCount);
+                        const frameId = requestAnimationFrame(updateCount);
+                        counterAnimationFrames.push(frameId);
                         return;
                     }
                     const elapsed = currentTime - startTime;
@@ -5335,13 +5365,32 @@
                     el.textContent = prefix + currentVal + suffix;
 
                     if (progress < 1) {
-                        requestAnimationFrame(updateCount);
+                        const frameId = requestAnimationFrame(updateCount);
+                        counterAnimationFrames.push(frameId);
                     } else {
                         el.textContent = prefix + target + suffix;
                     }
                 }
-                requestAnimationFrame(updateCount);
+                const frameId = requestAnimationFrame(updateCount);
+                counterAnimationFrames.push(frameId);
             });
+        }
+
+        if (metricsContainer) {
+            const metricsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Re-trigger entrance animation on every scroll visit
+                        metricsContainer.classList.add('in-view');
+                        animateTelemetryCounters();
+                    } else {
+                        // When leaving viewport, reset so it replays fresh on return
+                        metricsContainer.classList.remove('in-view');
+                        resetTelemetryCounters();
+                    }
+                });
+            }, { threshold: 0.15 });
+            metricsObserver.observe(metricsContainer);
         }
 
         // Trigger dynamic fly-in animation when scrolling to Explore Events section
@@ -5357,7 +5406,7 @@
             posterObserver.observe(posterSection);
         }
 
-        // Mobile Horizontal Footer Auto-Scroll & Indicator Controller
+        // Mobile Horizontal Footer Auto-Scroll & Indicator Controller (Smoothly visits Col 1 -> Col 2 -> Col 3 -> Col 1)
         const footerGrid = document.querySelector('.footer-grid');
         const fDots = document.querySelectorAll('.f-dot');
         let footerAutoScrollTimer = null;
@@ -5374,16 +5423,25 @@
                 const cols = footerGrid.querySelectorAll('.footer-col');
                 if (!cols.length) return;
 
-                const colWidth = cols[0].offsetWidth + 16;
-                const maxScroll = footerGrid.scrollWidth - footerGrid.clientWidth;
+                // Determine which column is currently closest to center
+                const centerPoint = footerGrid.scrollLeft + footerGrid.clientWidth / 2;
+                let closestIdx = 0;
+                let minDiff = Infinity;
+                cols.forEach((col, idx) => {
+                    const colCenter = col.offsetLeft - footerGrid.offsetLeft + col.offsetWidth / 2;
+                    const diff = Math.abs(colCenter - centerPoint);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        closestIdx = idx;
+                    }
+                });
 
-                let nextScroll = footerGrid.scrollLeft + colWidth;
-                if (nextScroll >= maxScroll + 20) {
-                    nextScroll = 0; // Smooth loop back to first column
-                }
+                // Cycle to next column: 0 -> 1 -> 2 -> 0
+                const nextIdx = (closestIdx + 1) % cols.length;
+                const targetLeft = cols[nextIdx].offsetLeft - footerGrid.offsetLeft - Math.max(0, (footerGrid.clientWidth - cols[nextIdx].offsetWidth) / 2);
 
                 footerGrid.scrollTo({
-                    left: nextScroll,
+                    left: Math.max(0, targetLeft),
                     behavior: 'smooth'
                 });
             }, 3000);
@@ -5405,15 +5463,23 @@
             footerGrid.addEventListener('mouseenter', () => { isUserInteractingWithFooter = true; });
             footerGrid.addEventListener('mouseleave', () => { isUserInteractingWithFooter = false; });
 
-            // Sync indicator dots smoothly
+            // Sync indicator dots smoothly based on visible column center
             footerGrid.addEventListener('scroll', () => {
-                const scrollLeft = footerGrid.scrollLeft;
                 const cols = footerGrid.querySelectorAll('.footer-col');
                 if (cols.length && fDots.length) {
-                    const colWidth = cols[0].offsetWidth + 16;
-                    const activeIdx = Math.round(scrollLeft / colWidth);
+                    const centerPoint = footerGrid.scrollLeft + footerGrid.clientWidth / 2;
+                    let closestIdx = 0;
+                    let minDiff = Infinity;
+                    cols.forEach((col, idx) => {
+                        const colCenter = col.offsetLeft - footerGrid.offsetLeft + col.offsetWidth / 2;
+                        const diff = Math.abs(colCenter - centerPoint);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closestIdx = idx;
+                        }
+                    });
                     fDots.forEach((dot, idx) => {
-                        dot.classList.toggle('active', idx === Math.min(activeIdx, fDots.length - 1));
+                        dot.classList.toggle('active', idx === closestIdx);
                     });
                 }
             }, { passive: true });
