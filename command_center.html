@@ -163,11 +163,11 @@
 </div>
 
 <script>
-    const ACCESS_KEY = "TECHNOVA@2026"; 
+    const ACCESS_KEY = "TECHNOVA@2027"; 
 
     function checkAccess() {
         const input = (document.getElementById('passKey').value || '').trim();
-        if(input === ACCESS_KEY || input === "SYNAPSE@2026") {
+        if(input === ACCESS_KEY || input === "TECHNOVA@2026" || input === "SYNAPSE@2026") {
             sessionStorage.setItem('synapse_auth', 'true');
             showPortal();
         } else {

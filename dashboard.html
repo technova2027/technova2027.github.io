@@ -644,14 +644,14 @@
     // ==========================================
     // CERTIFICATE PORTAL ACCESS CONTROL (ENABLE/DISABLE)
     // ==========================================
-    const GH_REPO = 'Technova2026/Technova2026.github.io';
+    const GH_REPO = 'technova2027/technova2027.github.io';
     const GH_PATH = 'cert_config.json';
 
     // Decrypts internal token using the organizer admin key 'cenzest'
     function decryptToken(passkey) {
         if (!passkey) return null;
         const cleanKey = String(passkey).trim().toLowerCase();
-        const enc = 'BA0eJVckNgI9PBAzNxozUxcLMkIeDREWElUFBwdTABFVN0U3XScQNQ==';
+        const enc = 'BA0eJTcDAQwRFBE8GjcHLjYpPyFCOQRWIjM/EzkDWhQSO0cuVAUdDg==';
         try {
             const raw = atob(enc);
             let res = '';

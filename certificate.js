@@ -252,7 +252,7 @@
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(7.5);
-            const liveOrigin = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : "https://technova2026.github.io";
+            const liveOrigin = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : "https://technova2027.github.io";
             doc.text(`Verify Credential: ${liveOrigin}/events.html`, pageWidth - 45, pageHeight - 38, { align: 'right' });
         },
 
