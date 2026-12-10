@@ -1781,6 +1781,1272 @@
             line-height: 1.25;
         }
 
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 260px; 
+            height: 390px; 
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: 0.4s;
+        }
+
+        @media (min-width: 768px) {
+            .swiper-slide {
+                width: 320px;
+                height: 480px;
+                border-radius: 15px;
+            }
+        }
+
+        .swiper-slide-active {
+            border-color: var(--poster-mint);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 12px rgba(0, 229, 255, 0.3);
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--poster-blue);
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--poster-pink);
+            opacity: 1;
+            box-shadow: 0 0 12px var(--poster-pink);
+        }
+
+        /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
+        .schedule-section {
+            position: relative;
+            z-index: 10;
+            padding: 40px 0 80px 0; 
+        }
+
+        .timeline-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 15px 30px 15px;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar for the timeline wrapper */
+        .timeline-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+        .timeline-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .timeline-wrapper::-webkit-scrollbar-thumb {
+            background: var(--poster-blue);
+            border-radius: 10px;
+        }
+
+        /* Mobile Swipe Indicator */
+        .swipe-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--poster-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            animation: pulseSwipe 2s infinite;
+        }
+        
+        .swipe-indicator svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--poster-blue);
+        }
+
+        @keyframes pulseSwipe {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .timeline {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            overflow: visible;
+        }
+
+        /* Central Glowing Trunk with flowing data stream - the central vertical pole axis */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, 
+                var(--poster-blue) 0%, 
+                var(--poster-pink) 25%, 
+                #a3e635 50%, 
+                var(--poster-blue) 75%, 
+                var(--poster-pink) 100%);
+            background-size: 100% 400%;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 6px;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 255, 136, 0.4);
+            animation: trunkFlow 6s linear infinite;
+            transform: translateZ(0);
+            z-index: 1;
+        }
+
+        @keyframes trunkFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 400%; }
+        }
+
+        /* Branches rotating 360° horizontally through the central vertical pole axis */
+        .timeline-item {
+            padding: 24px 0;
+            position: relative;
+            width: 50%;
+            opacity: 0; 
+            transition: opacity 0.8s ease;
+            transform-style: preserve-3d;
+            overflow: visible;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            padding-right: 40px;
+            transform-origin: 100% 50%;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            padding-left: 40px;
+            transform-origin: 0% 50%;
+        }
+
+        .timeline-item.in-view {
+            opacity: 1;
+            animation: poleOrbit 16s linear infinite;
+        }
+
+        /* Hover pauses rotation on desktop with mouse pointer */
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused;
+                z-index: 100;
+            }
+        }
+
+        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        .timeline-item.paused-manual {
+            animation-play-state: paused !important;
+            z-index: 100;
+        }
+
+        /* Staggered spiral flow of branches around the central pole */
+        .timeline-item:nth-child(1) { animation-delay: 0s; }
+        .timeline-item:nth-child(2) { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) { animation-delay: -14.4s; }
+
+        @keyframes poleOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* Horizontal Cyber Branches connecting trunk directly to cards */
+        .timeline-branch {
+            position: absolute;
+            height: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            overflow: visible;
+        }
+
+        .left .timeline-branch { 
+            right: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), var(--poster-blue));
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+
+        .right .timeline-branch { 
+            left: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, var(--poster-pink), rgba(0, 255, 136, 0.2));
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        /* High-speed Laser Energy Pulse streaming horizontally along the branch */
+        .timeline-branch::after {
+            content: '';
+            position: absolute;
+            top: -1.5px;
+            height: 6px;
+            width: 14px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, var(--poster-blue));
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-blue);
+            animation: laserStreamLeft 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .right .timeline-branch::after {
+            background: linear-gradient(90deg, var(--poster-pink), #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-pink);
+            animation: laserStreamRight 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes laserStreamLeft {
+            0% { right: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { right: 35px; opacity: 0; }
+        }
+
+        @keyframes laserStreamRight {
+            0% { left: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 35px; opacity: 0; }
+        }
+
+
+
+        /* Schedule Card inside the rotating branch */
+        .schedule-card {
+            position: relative;
+            z-index: 3;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            overflow: visible;
+        }
+
+        .schedule-card:hover {
+            transform: scale(1.04) translateZ(12px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), 0 0 50px rgba(0, 255, 136, 0.35);
+        }
+
+        /* Dual-Faced 3D Rectangle Card Faces */
+        .schedule-card-face {
+            border-radius: 16px;
+            padding: 22px;
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            position: relative;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .schedule-card-front {
+            position: relative;
+            background: rgba(7, 14, 22, 0.96);
+            transform: rotateY(0deg) translateZ(1px);
+            -webkit-transform: rotateY(0deg) translateZ(1px);
+        }
+
+        .schedule-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(6, 18, 26, 0.98);
+            border-color: rgba(0, 255, 136, 0.38);
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
+        .schedule-card-face::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 3;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                transparent 35%,
+                rgba(0, 229, 255, 0.08) 42%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(0, 255, 136, 0.25) 58%,
+                transparent 65%,
+                transparent 100%
+            );
+            background-size: 260% 260%;
+            background-position: 160% 160%;
+            opacity: 0;
+            animation: holoSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes holoSheen {
+            0%, 15% {
+                background-position: 160% 160%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            45% {
+                background-position: -40% -40%;
+                opacity: 0.85;
+            }
+            50%, 100% {
+                background-position: -40% -40%;
+                opacity: 0;
+            }
+        }
+
+        /* Different Holographic Light Sheen Timings on Different Boxes */
+        .timeline-item:nth-child(1) .schedule-card-face::after { animation-duration: 4.2s; animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) .schedule-card-face::after { animation-duration: 5.5s; animation-delay: 2.1s; }
+        .timeline-item:nth-child(3) .schedule-card-face::after { animation-duration: 3.8s; animation-delay: 1.0s; }
+        .timeline-item:nth-child(4) .schedule-card-face::after { animation-duration: 6.2s; animation-delay: 3.4s; }
+        .timeline-item:nth-child(5) .schedule-card-face::after { animation-duration: 4.6s; animation-delay: 0.6s; }
+        .timeline-item:nth-child(6) .schedule-card-face::after { animation-duration: 5.2s; animation-delay: 2.8s; }
+        .timeline-item:nth-child(7) .schedule-card-face::after { animation-duration: 4.0s; animation-delay: 1.5s; }
+        .timeline-item:nth-child(8) .schedule-card-face::after { animation-duration: 5.9s; animation-delay: 4.0s; }
+        .timeline-item:nth-child(9) .schedule-card-face::after { animation-duration: 4.7s; animation-delay: 0.8s; }
+        .timeline-item:nth-child(10) .schedule-card-face::after { animation-duration: 5.4s; animation-delay: 3.0s; }
+
+        /* Reverse Face Sheen Timing Offsets */
+        .timeline-item:nth-child(1) .schedule-card-back::after { animation-delay: 2.3s; }
+        .timeline-item:nth-child(2) .schedule-card-back::after { animation-delay: 4.8s; }
+        .timeline-item:nth-child(3) .schedule-card-back::after { animation-delay: 2.9s; }
+        .timeline-item:nth-child(4) .schedule-card-back::after { animation-delay: 6.5s; }
+        .timeline-item:nth-child(5) .schedule-card-back::after { animation-delay: 2.8s; }
+        .timeline-item:nth-child(6) .schedule-card-back::after { animation-delay: 5.4s; }
+        .timeline-item:nth-child(7) .schedule-card-back::after { animation-delay: 3.5s; }
+        .timeline-item:nth-child(8) .schedule-card-back::after { animation-delay: 7.0s; }
+        .timeline-item:nth-child(9) .schedule-card-back::after { animation-delay: 3.1s; }
+        .timeline-item:nth-child(10) .schedule-card-back::after { animation-delay: 5.6s; }
+
+        /* Subtle glowing top accent lines */
+        .schedule-card-front::before, .schedule-card-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--poster-blue), #ffffff, var(--poster-blue), transparent);
+            opacity: 0.85;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+            transition: 0.3s;
+            z-index: 4;
+        }
+
+        .schedule-card-back::before {
+            background: linear-gradient(90deg, transparent, var(--poster-pink), #ffffff, var(--poster-pink), transparent);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+
+        .card-back-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #04070c;
+            background: linear-gradient(135deg, var(--poster-pink), var(--poster-blue));
+            padding: 5px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            width: fit-content;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.35);
+            transition: 0.2s;
+        }
+
+        .card-back-action:hover {
+            color: #04070c;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.7);
+        }
+
+        .schedule-time {
+            position: relative;
+            z-index: 6;
+            color: var(--poster-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.28);
+            padding: 5px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Live beacon dot inside schedule-time */
+        .schedule-time::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--poster-pink);
+            box-shadow: 0 0 8px var(--poster-pink);
+            animation: beaconBlink 1.4s ease-in-out infinite;
+        }
+
+        @keyframes beaconBlink {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .schedule-title {
+            position: relative;
+            z-index: 6;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .schedule-venue {
+            position: relative;
+            z-index: 6;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .venue-icon {
+            width: 14px;
+            height: 14px;
+            fill: var(--poster-blue);
+        }
+
+        /* Mobile Responsive 3D Central-Pole Schedule Tree - Full Screen Fit */
+        @media screen and (max-width: 768px) {
+            .swipe-indicator {
+                display: none !important;
+            }
+
+            .schedule-section {
+                overflow: hidden; /* Keep 3D revolving cards safely contained */
+                padding: 30px 0 60px 0;
+            }
+
+            .timeline-wrapper {
+                overflow: visible !important;
+                padding: 10px 4px 30px 4px;
+                width: 100%;
+            }
+
+            .timeline {
+                min-width: 0 !important;
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 10px auto 0 auto;
+                perspective: 900px;
+                transform-style: preserve-3d;
+                overflow: visible !important;
+            }
+
+            .timeline::after {
+                width: 4px;
+                margin-left: -2px;
+            }
+
+            .timeline-item {
+                padding: 16px 0;
+                overflow: visible !important;
+            }
+
+            .timeline-item.left {
+                left: 6px;
+                width: calc(50% - 6px);
+                padding-right: 14px;
+                transform-origin: 100% 50%;
+            }
+
+            .timeline-item.right {
+                left: 50%;
+                width: calc(50% - 6px);
+                padding-left: 14px;
+                transform-origin: 0% 50%;
+            }
+
+            .left .timeline-branch {
+                width: 14px;
+            }
+
+            .right .timeline-branch {
+                width: 14px;
+            }
+
+            .timeline-branch::after {
+                height: 4px;
+                width: 8px;
+            }
+
+            .left .timeline-branch::after {
+                animation: laserStreamLeftMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            .right .timeline-branch::after {
+                animation: laserStreamRightMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            @keyframes laserStreamLeftMobile {
+                0% { right: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { right: 11px; opacity: 0; }
+            }
+
+            @keyframes laserStreamRightMobile {
+                0% { left: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { left: 11px; opacity: 0; }
+            }
+
+            .schedule-card-face {
+                padding: 12px 10px;
+                border-radius: 12px;
+            }
+
+            .schedule-card-face::after {
+                border-radius: 12px;
+            }
+
+            .schedule-time {
+                font-size: 0.68rem;
+                padding: 3px 8px;
+                margin-bottom: 6px;
+                gap: 4px;
+                letter-spacing: 0;
+            }
+
+            .schedule-time::before {
+                width: 5px;
+                height: 5px;
+            }
+
+            .schedule-title {
+                font-size: 0.88rem;
+                line-height: 1.25;
+                margin-bottom: 5px;
+                letter-spacing: 0.3px;
+                word-break: break-word;
+            }
+
+            .schedule-venue {
+                font-size: 0.72rem;
+                gap: 5px;
+                line-height: 1.2;
+            }
+
+            .venue-icon {
+                width: 11px;
+                height: 11px;
+                flex-shrink: 0;
+            }
+
+
+            .card-back-action {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+                margin-top: 6px;
+                gap: 4px;
+            }
+
+        }
+
+        /* --- SPONSOR SECTION --- */
+        .sponsor-section {
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+            padding-bottom: 40px;
+        }
+
+        .sponsor-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.6rem, 2vw, 0.75rem);
+            letter-spacing: 5px;
+            color: var(--poster-pink);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .official-sponsor-container {
+            position: relative;
+            display: inline-block;
+            padding: 4px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            background: #000;
+            z-index: 1;
+        }
+
+        .official-sponsor-container::before {
+            content: '';
+            position: absolute;
+            z-index: -2;
+            left: -50%;
+            top: -50%;
+            width: 200%;
+            height: 200%;
+            background-color: #059669;
+            background-repeat: no-repeat;
+            background-size: 50% 50%, 50% 50%;
+            background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+            background-image: linear-gradient(var(--poster-blue), var(--poster-blue)), 
+                              linear-gradient(var(--poster-purple), var(--poster-purple)), 
+                              linear-gradient(var(--poster-pink), var(--poster-pink)), 
+                              linear-gradient(var(--poster-blue), var(--poster-blue));
+            animation: rotate-border 4s linear infinite;
+        }
+
+        .official-sponsor-container::after {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: 6px;
+            top: 6px;
+            width: calc(100% - 12px);
+            height: calc(100% - 12px);
+            background: var(--background-dark);
+            border-radius: 15px;
+        }
+
+        @keyframes rotate-border {
+            100% { transform: rotate(1turn); }
+        }
+
+        .official-sponsor-inner {
+            padding: clamp(15px, 5vw, 30px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: glow-shift 6s infinite alternate;
+            border-radius: 18px;
+        }
+
+        @keyframes glow-shift {
+            0% { box-shadow: inset 0 0 20px var(--poster-blue); }
+            50% { box-shadow: inset 0 0 35px var(--poster-purple); }
+            100% { box-shadow: inset 0 0 20px var(--poster-pink); }
+        }
+
+        .official-logo {
+            max-width: 100%;
+            height: auto;
+            width: clamp(180px, 60vw, 280px);
+            mix-blend-mode: screen; 
+            filter: brightness(1.2);
+        }
+
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            align-items: center;
+            animation: scroll 25s linear infinite;
+        }
+
+        .co-sponsor-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 clamp(30px, 8vw, 80px);
+            text-align: center;
+            transform: scale(0.95); 
+        }
+
+        .co-sponsor-logo {
+            height: clamp(60px, 12vw, 90px); 
+            width: auto;
+            border-radius: 8px;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- CAMPUS LOCATION & HOW TO REACH US (FULL-SCREEN MAP HERO) --- */
+        .location-section-full {
+            position: relative;
+            width: 100%;
+            margin-top: 40px;
+            padding: 40px 0 60px;
+            background: #02060b;
+            border-top: 1px solid rgba(0, 229, 255, 0.35);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+            scroll-margin-top: 75px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Section Heading Above Map */
+        .map-section-header {
+            margin-bottom: 25px;
+        }
+
+        /* Full-Width Interactive Map Viewport */
+        .radar-viewport {
+            position: relative;
+            width: 100%;
+            height: 72vh;
+            min-height: 560px;
+            max-height: 820px;
+            background: radial-gradient(circle at 68% 50%, #061528 0%, #030a14 45%, #010408 100%);
+            overflow: hidden;
+            border-top: 1px solid rgba(0, 229, 255, 0.25);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85);
+            z-index: 1;
+        }
+        .radar-svg-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .gmap-base-img {
+            transition: filter 0.5s ease;
+        }
+        .gmap-base-img.cyber-mode {
+            filter: invert(90%) hue-rotate(185deg) brightness(88%) contrast(125%) saturate(120%);
+        }
+        .gmap-base-img.day-mode {
+            filter: none;
+        }
+
+        /* Floating Quick Action Buttons Over Top of Map */
+        .map-floating-controls {
+            position: absolute;
+            top: 18px;
+            left: clamp(15px, 4vw, 35px);
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            pointer-events: auto;
+            max-width: calc(100% - 320px);
+        }
+        .hud-btn {
+            background: rgba(3, 10, 20, 0.82);
+            border: 1px solid rgba(0, 229, 255, 0.38);
+            color: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+        .hud-btn:hover, .hud-btn.active {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 255, 136, 0.25));
+            border-color: var(--poster-mint);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Dedicated Floating Zoom In / Zoom Out Controls */
+        .map-zoom-controls {
+            position: absolute;
+            top: 68px;
+            left: clamp(15px, 4vw, 35px);
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            background: rgba(3, 10, 20, 0.88);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-radius: 9px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 229, 255, 0.2);
+            overflow: hidden;
+            pointer-events: auto;
+        }
+        .zoom-btn {
+            width: 38px;
+            height: 38px;
+            background: transparent;
+            border: none;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .zoom-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.3), rgba(0, 255, 136, 0.3));
+            color: var(--poster-mint);
+        }
+        .zoom-btn:active {
+            transform: scale(0.9);
+            background: rgba(0, 229, 255, 0.4);
+        }
+        .zoom-divider {
+            height: 1px;
+            background: rgba(0, 229, 255, 0.25);
+            width: 100%;
+        }
+
+        /* Floating Radar Legend Overlay */
+        .cyber-map-legend {
+            position: absolute;
+            top: 18px;
+            right: clamp(15px, 4vw, 30px);
+            z-index: 20;
+            background: rgba(3, 10, 20, 0.88);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 12px;
+            padding: 12px 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.12);
+            font-family: 'Orbitron', sans-serif;
+            pointer-events: auto;
+            max-width: 280px;
+        }
+        .legend-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+            padding-bottom: 5px;
+        }
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.64rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        .legend-row:last-child { margin-bottom: 0; }
+        .legend-color {
+            width: 14px;
+            height: 4px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        /* Transit Content Below the Map Image */
+        .map-bottom-content {
+            margin-top: 35px;
+        }
+        .map-transit-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+        .guide-box {
+            background: rgba(6, 16, 28, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        .guide-box:hover {
+            border-color: var(--poster-mint);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.25);
+            transform: translateY(-3px);
+        }
+        .guide-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .guide-info h4 {
+            margin: 0 0 6px 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.84rem;
+            color: var(--poster-cyan);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .guide-info p {
+            margin: 0;
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* Action Launch Bar */
+        .map-footer-actions {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn-launch-gmaps {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--poster-cyan), var(--poster-mint));
+            color: #04070c !important;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.45);
+            transition: 0.3s;
+        }
+        .btn-launch-gmaps:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.75);
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 768px) {
+            .location-section-full {
+                padding: 30px 0 45px;
+            }
+            .map-section-header {
+                margin-bottom: 18px;
+            }
+            .radar-viewport {
+                height: 58vh;
+                min-height: 440px;
+            }
+            .map-floating-controls {
+                max-width: 100%;
+                top: 12px;
+                left: 12px;
+                right: 12px;
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 6px;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+            .map-floating-controls::-webkit-scrollbar { display: none; }
+            .hud-btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+                padding: 6px 10px !important;
+                font-size: 0.62rem !important;
+            }
+            .map-zoom-controls {
+                top: 54px;
+                left: 12px;
+                z-index: 25;
+            }
+            .zoom-btn {
+                width: 36px;
+                height: 36px;
+            }
+            .cyber-map-legend {
+                display: none !important;
+            }
+            .map-bottom-content {
+                margin-top: 25px;
+            }
+            .map-transit-guide {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .guide-box {
+                padding: 12px 14px;
+            }
+            .guide-icon {
+                font-size: 1.5rem;
+            }
+            .guide-info h4 {
+                font-size: 0.78rem;
+            }
+            .guide-info p {
+                font-size: 0.72rem;
+            }
+            .btn-launch-gmaps {
+                font-size: 0.76rem;
+                padding: 10px 22px;
+            }
+        }
+
+        .footer-credit {
+            margin-top: 30px;
+            font-size: clamp(0.6rem, 2vw, 0.7rem);
+            color: #6c757d;
+            letter-spacing: 1px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 20px;
+        }
+    
+        /* --- NAV CENTER LINKS --- */
+        .nav-links-center {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+        }
+        .nav-link-item {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #8fa0b5;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-link-item:hover {
+            color: var(--poster-mint);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--poster-mint), var(--poster-cyan));
+            transition: width 0.25s ease;
+        }
+        .nav-link-item:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO ACTIONS & HIGHLIGHT BADGE --- */
+        .hero-actions-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            z-index: 10;
+            position: relative;
+        }
+        .hero-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(8, 18, 28, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(0.7rem, 2.2vw, 0.82rem);
+            color: #a0ecff;
+            letter-spacing: 1.2px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.15), inset 0 0 12px rgba(0, 255, 136, 0.08);
+            backdrop-filter: blur(8px);
+        }
+        .live-dot-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+            animation: pulseLiveDot 1.4s infinite alternate;
+        }
+        @keyframes pulseLiveDot {
+            0% { opacity: 0.35; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.25); }
+        }
+        .hero-btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-cyber-primary {
+            position: relative;
+            background: linear-gradient(135deg, #00ff88 0%, #00e5ff 100%);
+            color: #04070c !important;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 13px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .btn-cyber-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.8), 0 0 50px rgba(0, 229, 255, 0.5);
+        }
+        .btn-cyber-secondary {
+            position: relative;
+            background: rgba(8, 16, 26, 0.7);
+            color: #00e5ff !important;
+            border: 1.5px solid rgba(0, 229, 255, 0.6);
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-cyber-secondary:hover {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: #00ff88;
+            color: #00ff88 !important;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+        }
+
+        /* --- CYBER METRICS STRIP --- */
+        .cyber-metrics-container {
+            position: relative;
+            z-index: 10;
+            margin-top: 15px;
+            margin-bottom: 50px;
+            padding: 0 15px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .metric-hud-card {
+            position: relative;
+            background: rgba(8, 16, 24, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 16px;
+            padding: 22px 18px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 229, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .metric-hud-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 136, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 255, 136, 0.25);
+        }
+        .metric-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .metric-hud-icon {
+            font-size: 1.5rem;
+        }
+        .metric-hud-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ff88, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .metric-hud-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+        .metric-hud-desc {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            color: #8da2b5;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
         /* --- EVENT CATEGORY FILTER PILLS --- */
         .event-filter-bar {
             display: flex;
@@ -1977,245 +3243,582 @@
             gap: 8px;
         }
 
-        /* --- MODERN ILLUMINATED CIRCUIT TIMELINE --- */
+        /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
         .schedule-section {
             position: relative;
             z-index: 10;
-            padding: 50px 0 80px 0;
-        }
-        .schedule-tabs-container {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin: 0 auto 35px auto;
-            max-width: 650px;
-            padding: 0 15px;
-        }
-        .sched-tab-btn {
-            flex: 1;
-            background: rgba(8, 16, 26, 0.8);
-            border: 1.5px solid rgba(0, 229, 255, 0.35);
-            border-radius: 14px;
-            padding: 14px 18px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-        }
-        .sched-tab-btn .tab-day {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 900;
-            color: #8da2b5;
-            letter-spacing: 1.5px;
-            transition: color 0.3s;
-        }
-        .sched-tab-btn .tab-date {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.78rem;
-            color: #5d7488;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        .sched-tab-btn:hover {
-            border-color: var(--poster-blue);
-            transform: translateY(-2px);
-        }
-        .sched-tab-btn.active {
-            background: rgba(0, 229, 255, 0.12);
-            border-color: var(--poster-mint);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.35), inset 0 0 15px rgba(0, 255, 136, 0.1);
-        }
-        .sched-tab-btn.active .tab-day {
-            color: #ffffff;
-            text-shadow: 0 0 12px rgba(0, 255, 136, 0.8);
-        }
-        .sched-tab-btn.active .tab-date {
-            color: var(--poster-mint);
+            padding: 40px 0 80px 0; 
         }
 
-        .circuit-timeline {
-            position: relative;
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
-        /* Central Glowing Bus Line */
-        .circuit-timeline::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 4px;
-            margin-left: -2px;
-            background: linear-gradient(180deg, 
-                var(--poster-blue) 0%, 
-                var(--poster-pink) 50%, 
-                var(--poster-blue) 100%);
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.7), 0 0 28px rgba(0, 255, 136, 0.4);
-            border-radius: 4px;
-            z-index: 1;
+        .timeline-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 15px 30px 15px;
+            scroll-behavior: smooth;
         }
 
-        .circuit-event-card {
-            position: relative;
-            width: 50%;
-            margin-bottom: 30px;
-            z-index: 2;
-            transition: opacity 0.35s ease, transform 0.35s ease;
-        }
-        .circuit-event-card.hidden {
-            display: none !important;
-        }
-        .circuit-event-card.left {
-            left: 0;
-            padding-right: 45px;
-        }
-        .circuit-event-card.right {
-            left: 50%;
-            padding-left: 45px;
-        }
-
-        /* Bus connection node */
-        .circuit-event-card .circuit-node {
-            position: absolute;
-            top: 24px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid var(--poster-mint);
-            box-shadow: 0 0 12px var(--poster-mint), 0 0 20px var(--poster-blue);
-            z-index: 4;
-        }
-        .circuit-event-card.left .circuit-node {
-            right: -7px;
-        }
-        .circuit-event-card.right .circuit-node {
-            left: -7px;
-        }
-
-        .circuit-box {
-            background: rgba(7, 15, 23, 0.94);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-            border-radius: 16px;
-            padding: 20px 22px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 229, 255, 0.04);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .circuit-box:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 255, 136, 0.65);
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 136, 0.25);
-        }
-        .circuit-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 10%;
-            right: 10%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--poster-blue), #ffffff, var(--poster-blue), transparent);
-            opacity: 0.7;
-        }
-        .circuit-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .time-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--poster-mint);
-            background: rgba(0, 255, 136, 0.1);
-            border: 1px solid rgba(0, 255, 136, 0.25);
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-        .time-dot {
-            width: 6px;
+        /* Custom Scrollbar for the timeline wrapper */
+        .timeline-wrapper::-webkit-scrollbar {
             height: 6px;
-            border-radius: 50%;
-            background: var(--poster-mint);
-            box-shadow: 0 0 8px var(--poster-mint);
-            animation: pulseTimeDot 1.4s infinite;
         }
-        @keyframes pulseTimeDot {
+        .timeline-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .timeline-wrapper::-webkit-scrollbar-thumb {
+            background: var(--poster-blue);
+            border-radius: 10px;
+        }
+
+        /* Mobile Swipe Indicator */
+        .swipe-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--poster-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            animation: pulseSwipe 2s infinite;
+        }
+        
+        .swipe-indicator svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--poster-blue);
+        }
+
+        @keyframes pulseSwipe {
             0%, 100% { opacity: 0.4; }
             50% { opacity: 1; }
         }
-        .cat-pill {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.68rem;
-            letter-spacing: 0.8px;
-            padding: 3px 8px;
-            border-radius: 4px;
-            background: rgba(0, 229, 255, 0.12);
-            color: #80e5ff;
-            border: 1px solid rgba(0, 229, 255, 0.25);
-        }
-        .cat-pill.cat-hardware { color: #a3e635; border-color: rgba(163, 230, 53, 0.35); background: rgba(163, 230, 53, 0.1); }
-        .cat-pill.cat-mgmt { color: #d8b4fe; border-color: rgba(216, 180, 254, 0.35); background: rgba(216, 180, 254, 0.1); }
-        .cat-pill.cat-gaming { color: #f472b6; border-color: rgba(244, 114, 182, 0.35); background: rgba(244, 114, 182, 0.1); }
 
-        .event-name {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 8px;
-            letter-spacing: 0.8px;
+        .timeline {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            overflow: visible;
         }
-        .event-venue {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 0.88rem;
-            color: #9cb3c9;
-            margin-bottom: 14px;
+
+        /* Central Glowing Trunk with flowing data stream - the central vertical pole axis */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, 
+                var(--poster-blue) 0%, 
+                var(--poster-pink) 25%, 
+                #a3e635 50%, 
+                var(--poster-blue) 75%, 
+                var(--poster-pink) 100%);
+            background-size: 100% 400%;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 6px;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 255, 136, 0.4);
+            animation: trunkFlow 6s linear infinite;
+            transform: translateZ(0);
+            z-index: 1;
         }
-        .pin-icon {
+
+        @keyframes trunkFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 400%; }
+        }
+
+        /* Branches rotating 360° horizontally through the central vertical pole axis */
+        .timeline-item {
+            padding: 24px 0;
+            position: relative;
+            width: 50%;
+            opacity: 0; 
+            transition: opacity 0.8s ease;
+            transform-style: preserve-3d;
+            overflow: visible;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            padding-right: 40px;
+            transform-origin: 100% 50%;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            padding-left: 40px;
+            transform-origin: 0% 50%;
+        }
+
+        .timeline-item.in-view {
+            opacity: 1;
+            animation: poleOrbit 16s linear infinite;
+        }
+
+        /* Hover pauses rotation on desktop with mouse pointer */
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused;
+                z-index: 100;
+            }
+        }
+
+        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        .timeline-item.paused-manual {
+            animation-play-state: paused !important;
+            z-index: 100;
+        }
+
+        /* Staggered spiral flow of branches around the central pole */
+        .timeline-item:nth-child(1) { animation-delay: 0s; }
+        .timeline-item:nth-child(2) { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) { animation-delay: -14.4s; }
+
+        @keyframes poleOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* Horizontal Cyber Branches connecting trunk directly to cards */
+        .timeline-branch {
+            position: absolute;
+            height: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            overflow: visible;
+        }
+
+        .left .timeline-branch { 
+            right: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), var(--poster-blue));
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+
+        .right .timeline-branch { 
+            left: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, var(--poster-pink), rgba(0, 255, 136, 0.2));
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        /* High-speed Laser Energy Pulse streaming horizontally along the branch */
+        .timeline-branch::after {
+            content: '';
+            position: absolute;
+            top: -1.5px;
+            height: 6px;
             width: 14px;
-            height: 14px;
-            fill: var(--poster-blue);
-            flex-shrink: 0;
+            border-radius: 4px;
+            pointer-events: none;
         }
-        .btn-card-action {
+
+        .left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, var(--poster-blue));
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-blue);
+            animation: laserStreamLeft 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .right .timeline-branch::after {
+            background: linear-gradient(90deg, var(--poster-pink), #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-pink);
+            animation: laserStreamRight 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes laserStreamLeft {
+            0% { right: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { right: 35px; opacity: 0; }
+        }
+
+        @keyframes laserStreamRight {
+            0% { left: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 35px; opacity: 0; }
+        }
+
+
+
+        /* Schedule Card inside the rotating branch */
+        .schedule-card {
+            position: relative;
+            z-index: 3;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            overflow: visible;
+        }
+
+        .schedule-card:hover {
+            transform: scale(1.04) translateZ(12px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), 0 0 50px rgba(0, 255, 136, 0.35);
+        }
+
+        /* Dual-Faced 3D Rectangle Card Faces */
+        .schedule-card-face {
+            border-radius: 16px;
+            padding: 22px;
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            position: relative;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .schedule-card-front {
+            position: relative;
+            background: rgba(7, 14, 22, 0.96);
+            transform: rotateY(0deg) translateZ(1px);
+            -webkit-transform: rotateY(0deg) translateZ(1px);
+        }
+
+        .schedule-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(6, 18, 26, 0.98);
+            border-color: rgba(0, 255, 136, 0.38);
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
+        .schedule-card-face::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 3;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                transparent 35%,
+                rgba(0, 229, 255, 0.08) 42%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(0, 255, 136, 0.25) 58%,
+                transparent 65%,
+                transparent 100%
+            );
+            background-size: 260% 260%;
+            background-position: 160% 160%;
+            opacity: 0;
+            animation: holoSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes holoSheen {
+            0%, 15% {
+                background-position: 160% 160%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            45% {
+                background-position: -40% -40%;
+                opacity: 0.85;
+            }
+            50%, 100% {
+                background-position: -40% -40%;
+                opacity: 0;
+            }
+        }
+
+        /* Different Holographic Light Sheen Timings on Different Boxes */
+        .timeline-item:nth-child(1) .schedule-card-face::after { animation-duration: 4.2s; animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) .schedule-card-face::after { animation-duration: 5.5s; animation-delay: 2.1s; }
+        .timeline-item:nth-child(3) .schedule-card-face::after { animation-duration: 3.8s; animation-delay: 1.0s; }
+        .timeline-item:nth-child(4) .schedule-card-face::after { animation-duration: 6.2s; animation-delay: 3.4s; }
+        .timeline-item:nth-child(5) .schedule-card-face::after { animation-duration: 4.6s; animation-delay: 0.6s; }
+        .timeline-item:nth-child(6) .schedule-card-face::after { animation-duration: 5.2s; animation-delay: 2.8s; }
+        .timeline-item:nth-child(7) .schedule-card-face::after { animation-duration: 4.0s; animation-delay: 1.5s; }
+        .timeline-item:nth-child(8) .schedule-card-face::after { animation-duration: 5.9s; animation-delay: 4.0s; }
+        .timeline-item:nth-child(9) .schedule-card-face::after { animation-duration: 4.7s; animation-delay: 0.8s; }
+        .timeline-item:nth-child(10) .schedule-card-face::after { animation-duration: 5.4s; animation-delay: 3.0s; }
+
+        /* Reverse Face Sheen Timing Offsets */
+        .timeline-item:nth-child(1) .schedule-card-back::after { animation-delay: 2.3s; }
+        .timeline-item:nth-child(2) .schedule-card-back::after { animation-delay: 4.8s; }
+        .timeline-item:nth-child(3) .schedule-card-back::after { animation-delay: 2.9s; }
+        .timeline-item:nth-child(4) .schedule-card-back::after { animation-delay: 6.5s; }
+        .timeline-item:nth-child(5) .schedule-card-back::after { animation-delay: 2.8s; }
+        .timeline-item:nth-child(6) .schedule-card-back::after { animation-delay: 5.4s; }
+        .timeline-item:nth-child(7) .schedule-card-back::after { animation-delay: 3.5s; }
+        .timeline-item:nth-child(8) .schedule-card-back::after { animation-delay: 7.0s; }
+        .timeline-item:nth-child(9) .schedule-card-back::after { animation-delay: 3.1s; }
+        .timeline-item:nth-child(10) .schedule-card-back::after { animation-delay: 5.6s; }
+
+        /* Subtle glowing top accent lines */
+        .schedule-card-front::before, .schedule-card-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--poster-blue), #ffffff, var(--poster-blue), transparent);
+            opacity: 0.85;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+            transition: 0.3s;
+            z-index: 4;
+        }
+
+        .schedule-card-back::before {
+            background: linear-gradient(90deg, transparent, var(--poster-pink), #ffffff, var(--poster-pink), transparent);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+
+        .card-back-action {
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            margin-top: 10px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 800;
             color: #04070c;
-            background: linear-gradient(135deg, var(--poster-mint), var(--poster-blue));
-            padding: 5px 14px;
+            background: linear-gradient(135deg, var(--poster-pink), var(--poster-blue));
+            padding: 5px 12px;
             border-radius: 6px;
             text-decoration: none;
-            transition: all 0.2s ease;
-            box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
-        }
-        .btn-card-action:hover {
-            color: #04070c;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.7);
-            transform: scale(1.04);
+            width: fit-content;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.35);
+            transition: 0.2s;
         }
 
+        .card-back-action:hover {
+            color: #04070c;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.7);
+        }
+
+        .schedule-time {
+            position: relative;
+            z-index: 6;
+            color: var(--poster-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.28);
+            padding: 5px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Live beacon dot inside schedule-time */
+        .schedule-time::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--poster-pink);
+            box-shadow: 0 0 8px var(--poster-pink);
+            animation: beaconBlink 1.4s ease-in-out infinite;
+        }
+
+        @keyframes beaconBlink {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .schedule-title {
+            position: relative;
+            z-index: 6;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .schedule-venue {
+            position: relative;
+            z-index: 6;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .venue-icon {
+            width: 14px;
+            height: 14px;
+            fill: var(--poster-blue);
+        }
+
+        /* Mobile Responsive 3D Central-Pole Schedule Tree - Full Screen Fit */
+        @media screen and (max-width: 768px) {
+            .swipe-indicator {
+                display: none !important;
+            }
+
+            .schedule-section {
+                overflow: hidden; /* Keep 3D revolving cards safely contained */
+                padding: 30px 0 60px 0;
+            }
+
+            .timeline-wrapper {
+                overflow: visible !important;
+                padding: 10px 4px 30px 4px;
+                width: 100%;
+            }
+
+            .timeline {
+                min-width: 0 !important;
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 10px auto 0 auto;
+                perspective: 900px;
+                transform-style: preserve-3d;
+                overflow: visible !important;
+            }
+
+            .timeline::after {
+                width: 4px;
+                margin-left: -2px;
+            }
+
+            .timeline-item {
+                padding: 16px 0;
+                overflow: visible !important;
+            }
+
+            .timeline-item.left {
+                left: 6px;
+                width: calc(50% - 6px);
+                padding-right: 14px;
+                transform-origin: 100% 50%;
+            }
+
+            .timeline-item.right {
+                left: 50%;
+                width: calc(50% - 6px);
+                padding-left: 14px;
+                transform-origin: 0% 50%;
+            }
+
+            .left .timeline-branch {
+                width: 14px;
+            }
+
+            .right .timeline-branch {
+                width: 14px;
+            }
+
+            .timeline-branch::after {
+                height: 4px;
+                width: 8px;
+            }
+
+            .left .timeline-branch::after {
+                animation: laserStreamLeftMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            .right .timeline-branch::after {
+                animation: laserStreamRightMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            @keyframes laserStreamLeftMobile {
+                0% { right: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { right: 11px; opacity: 0; }
+            }
+
+            @keyframes laserStreamRightMobile {
+                0% { left: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { left: 11px; opacity: 0; }
+            }
+
+            .schedule-card-face {
+                padding: 12px 10px;
+                border-radius: 12px;
+            }
+
+            .schedule-card-face::after {
+                border-radius: 12px;
+            }
+
+            .schedule-time {
+                font-size: 0.68rem;
+                padding: 3px 8px;
+                margin-bottom: 6px;
+                gap: 4px;
+                letter-spacing: 0;
+            }
+
+            .schedule-time::before {
+                width: 5px;
+                height: 5px;
+            }
+
+            .schedule-title {
+                font-size: 0.88rem;
+                line-height: 1.25;
+                margin-bottom: 5px;
+                letter-spacing: 0.3px;
+                word-break: break-word;
+            }
+
+            .schedule-venue {
+                font-size: 0.72rem;
+                gap: 5px;
+                line-height: 1.2;
+            }
+
+            .venue-icon {
+                width: 11px;
+                height: 11px;
+                flex-shrink: 0;
+            }
+
+
+            .card-back-action {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+                margin-top: 6px;
+                gap: 4px;
+            }
+
+        }
+
+        
         /* --- CYBERPUNK COMPREHENSIVE FOOTER --- */
         .cyber-footer {
             position: relative;
@@ -2628,15 +4231,6 @@
     <section id="events" class="poster-gallery-section">
         <h2 class="section-title">Explore <span>Events</span></h2>
 
-        <!-- Event Category Filter Pills -->
-        <div class="event-filter-bar">
-            <button class="filter-pill active" onclick="filterCategory('all', this)">ALL (10)</button>
-            <button class="filter-pill" onclick="filterCategory('tech', this)">💻 CODING &amp; AI</button>
-            <button class="filter-pill" onclick="filterCategory('hardware', this)">⚡ CIRCUITS &amp; IOT</button>
-            <button class="filter-pill" onclick="filterCategory('gaming', this)">🎮 GAMING</button>
-            <button class="filter-pill" onclick="filterCategory('mgmt', this)">📊 MANAGEMENT &amp; DESIGN</button>
-        </div>
-        
         <div class="swiper mySwiper">
             <div class="swiper-wrapper">
                 <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Idea Forum')"><img src="poster (1).jpeg" alt="Idea Forum"></div>
@@ -2656,195 +4250,244 @@
 
         <section id="schedule" class="schedule-section">
         <h2 class="section-title">Event <span>Schedule</span></h2>
+        
 
-        <!-- DAY 1 / DAY 2 TABS -->
-        <div class="schedule-tabs-container">
-            <button class="sched-tab-btn active" onclick="switchScheduleDay(1, this)">
-                <span class="tab-day">DAY 01</span>
-                <span class="tab-date">THU, 28 JAN 2027</span>
-            </button>
-            <button class="sched-tab-btn" onclick="switchScheduleDay(2, this)">
-                <span class="tab-day">DAY 02</span>
-                <span class="tab-date">FRI, 29 JAN 2027</span>
-            </button>
-            <button class="sched-tab-btn" onclick="switchScheduleDay('all', this)">
-                <span class="tab-day">ALL EVENTS</span>
-                <span class="tab-date">COMPLETE TIMELINE</span>
-            </button>
+        <div class="swipe-indicator d-md-none">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+            <span>Swipe Horizontally</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>
         </div>
 
-        <div class="timeline-container">
-            <div class="circuit-timeline">
+        <div class="timeline-wrapper" id="timeline-wrapper">
+            <div class="timeline">
                 
-                <!-- === DAY 1 EVENTS === -->
-                <!-- 1. Project Expo -->
-                <div class="circuit-event-card left" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 09:00 AM - 04:00 PM</span>
-                            <span class="cat-pill cat-hardware">EXHIBITION • DAY 1</span>
+                <div class="timeline-item left">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">09:00 AM to 04:00 PM</span>
+                            <div class="schedule-title">Project Expo</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                S6 EC & CT Class Rooms
+                            </div>
                         </div>
-                        <h4 class="event-name">Project Expo</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            S6 EC &amp; CT Class Rooms
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">09:00 AM to 04:00 PM</span>
+                            <div class="schedule-title">Project Expo</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                S6 EC & CT Class Rooms
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 2. Pixel Clash -->
-                <div class="circuit-event-card right" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 10:00 AM - 11:30 AM</span>
-                            <span class="cat-pill cat-mgmt">DESIGN • DAY 1</span>
+                <div class="timeline-item right">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">10:00 AM to 11:00 AM</span>
+                            <div class="schedule-title">Pixel Clash</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                CABM Lab
+                            </div>
                         </div>
-                        <h4 class="event-name">Pixel Clash</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            CABM Lab
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">10:00 AM to 11:00 AM</span>
+                            <div class="schedule-title">Pixel Clash</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                CABM Lab
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 3. Glow Craft -->
-                <div class="circuit-event-card left" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 10:00 AM - 12:30 PM</span>
-                            <span class="cat-pill cat-hardware">EMBEDDED • DAY 1</span>
+                <div class="timeline-item left">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
+                            <div class="schedule-title">Glow Craft</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Embedded System Lab
+                            </div>
                         </div>
-                        <h4 class="event-name">Glow Craft</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            S3 CT Lab
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
+                            <div class="schedule-title">Glow Craft</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Embedded System Lab
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 4. Play Villa -->
-                <div class="circuit-event-card right" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 10:00 AM - 01:00 PM</span>
-                            <span class="cat-pill cat-gaming">E-SPORTS • DAY 1</span>
+                <div class="timeline-item right">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
+                            <div class="schedule-title">TrailBlaze : Decode the Clues</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 2
+                            </div>
                         </div>
-                        <h4 class="event-name">Play Villa</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            S6 IE Class Room
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
+                            <div class="schedule-title">TrailBlaze : Decode the Clues</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 2
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 5. Idea Forum -->
-                <div class="circuit-event-card left" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 11:30 AM - 01:30 PM</span>
-                            <span class="cat-pill">SEMINAR • DAY 1</span>
+                <div class="timeline-item left">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">10:00 AM to 01:00 PM</span>
+                            <div class="schedule-title">Play Villa</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                S6 IE Class Room
+                            </div>
                         </div>
-                        <h4 class="event-name">Idea Forum : Seminar</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Mini Auditorium
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">10:00 AM to 01:00 PM</span>
+                            <div class="schedule-title">Play Villa</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                S6 IE Class Room
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 6. InnoSense -->
-                <div class="circuit-event-card right" data-day="1">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 02:00 PM - 04:00 PM</span>
-                            <span class="cat-pill cat-hardware">IOT &amp; SENSORS • DAY 1</span>
+                <div class="timeline-item right">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">11:00 AM to 04:00 PM</span>
+                            <div class="schedule-title">The Titan Trials</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Resource Centre
+                            </div>
                         </div>
-                        <h4 class="event-name">InnoSense</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Software Lab
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">11:00 AM to 04:00 PM</span>
+                            <div class="schedule-title">The Titan Trials</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Resource Centre
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- === DAY 2 EVENTS === -->
-                <!-- 7. TrailBlaze -->
-                <div class="circuit-event-card left" data-day="2">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 09:30 AM - 12:30 PM</span>
-                            <span class="cat-pill">CYBER HUNT • DAY 2</span>
+                <div class="timeline-item left">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">11:30 AM</span>
+                            <div class="schedule-title">Idea Forum: Seminar</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Mini Auditorium
+                            </div>
                         </div>
-                        <h4 class="event-name">TrailBlaze : Decode the Clues</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Software Lab 2
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">11:30 AM</span>
+                            <div class="schedule-title">Idea Forum: Seminar</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Mini Auditorium
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 8. The Titan Trials -->
-                <div class="circuit-event-card right" data-day="2">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 10:00 AM - 01:00 PM</span>
-                            <span class="cat-pill cat-mgmt">MANAGEMENT • DAY 2</span>
+                <div class="timeline-item right">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">01:00 PM to 02:00 PM</span>
+                            <div class="schedule-title">Brain2Bot</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 1
+                            </div>
                         </div>
-                        <h4 class="event-name">The Titan Trials</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Resource Centre
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">01:00 PM to 02:00 PM</span>
+                            <div class="schedule-title">Brain2Bot</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 1
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 9. Brain 2 Bot -->
-                <div class="circuit-event-card left" data-day="2">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 11:00 AM - 01:00 PM</span>
-                            <span class="cat-pill">AI PROMPTING • DAY 2</span>
+                <div class="timeline-item left">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">01:00 PM to 03:00 PM</span>
+                            <div class="schedule-title">ReverseX</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Basic Electronics Lab
+                            </div>
                         </div>
-                        <h4 class="event-name">Brain 2 Bot</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            S5 CT Lab
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">01:00 PM to 03:00 PM</span>
+                            <div class="schedule-title">ReverseX</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Basic Electronics Lab
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 10. ReverseX -->
-                <div class="circuit-event-card right" data-day="2">
-                    <div class="circuit-node"></div>
-                    <div class="circuit-box">
-                        <div class="circuit-header">
-                            <span class="time-badge"><span class="time-dot"></span> 01:30 PM - 03:30 PM</span>
-                            <span class="cat-pill cat-hardware">HARDWARE • DAY 2</span>
+                <div class="timeline-item right">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <span class="schedule-time">02:00 PM to 04:00 PM</span>
+                            <div class="schedule-title">InnoSense</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab
+                            </div>
                         </div>
-                        <h4 class="event-name">ReverseX</h4>
-                        <p class="event-venue">
-                            <svg class="pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Basic Electronics Lab
-                        </p>
-                        <a href="registration.html" class="btn-card-action">REGISTER &rarr;</a>
+                        <div class="schedule-card-face schedule-card-back">
+                            <span class="schedule-time">02:00 PM to 04:00 PM</span>
+                            <div class="schedule-title">InnoSense</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab
+                            </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -3782,44 +5425,6 @@
             }
         }
     
-        // --- SCHEDULE DAY SWITCHER ---
-        function switchScheduleDay(day, btn) {
-            document.querySelectorAll('.sched-tab-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            const cards = document.querySelectorAll('.circuit-event-card');
-            cards.forEach(card => {
-                if (day === 'all' || card.getAttribute('data-day') === String(day)) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
-        // Initialize with Day 1 active
-        document.addEventListener('DOMContentLoaded', () => {
-            switchScheduleDay(1, document.querySelector('.sched-tab-btn'));
-        });
-
-        // --- EVENT CATEGORY FILTER ---
-        function filterCategory(cat, btn) {
-            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            const slides = document.querySelectorAll('.swiper-slide');
-            slides.forEach((slide, idx) => {
-                const sCat = slide.getAttribute('data-category');
-                if (cat === 'all' || sCat === cat) {
-                    slide.style.display = '';
-                } else {
-                    slide.style.display = 'none';
-                }
-            });
-            if (window.mySwiperInstance) {
-                window.mySwiperInstance.update();
-            }
-        }
-
         // --- POSTER MODAL DATA & CONTROLLER ---
         const eventModalData = {
             "Idea Forum": {
