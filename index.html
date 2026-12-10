@@ -3969,7 +3969,7 @@
         }
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+            grid-template-columns: 1.5fr 1fr 1.3fr;
             gap: 35px;
             margin-bottom: 40px;
         }
@@ -4190,29 +4190,8 @@
                 transition: transform 0.3s ease, border-color 0.3s ease;
             }
             .footer-col:active, .footer-col:hover {
-                border-color: var(--poster-mint) !important;
-            }
-            .footer-swipe-guide {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                font-family: 'Orbitron', sans-serif;
-                font-size: 0.72rem;
-                font-weight: 700;
-                letter-spacing: 1.5px;
-                color: var(--poster-mint);
-                margin-bottom: 12px;
-                text-align: center;
-                animation: swipeGuidePulse 2s infinite ease-in-out;
-            }
-            @keyframes swipeGuidePulse {
-                0%, 100% { opacity: 0.55; transform: scale(0.98); }
-                50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 12px rgba(0, 255, 136, 0.7); }
-            }
-            .swipe-pulse-arrow {
-                font-size: 1.1rem;
-                color: var(--poster-cyan);
+                border-color: var(--poster-blue) !important;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 229, 255, 0.3) !important;
             }
             .footer-scroll-dots {
                 display: flex;
@@ -5180,15 +5159,8 @@
         <!-- COMPREHENSIVE CYBER FESTIVAL FOOTER -->
     <footer class="cyber-footer">
         <div class="container">
-            <!-- Mobile Horizontal Swipe Guidance & Indicator -->
-            <div class="footer-swipe-guide d-md-none">
-                <span class="swipe-pulse-arrow">‹</span>
-                <span>SWIPE DETAILS HORIZONTALLY</span>
-                <span class="swipe-pulse-arrow">›</span>
-            </div>
             <div class="footer-scroll-dots d-md-none" id="footerDots">
                 <span class="f-dot active"></span>
-                <span class="f-dot"></span>
                 <span class="f-dot"></span>
                 <span class="f-dot"></span>
             </div>
@@ -5200,7 +5172,7 @@
                     <p class="footer-tagline">Annual State-Level Technical Symposium of E.K.N.M. Govt. Polytechnic College Trikaripur. Connecting ideas, creating innovation.</p>
                     <div class="footer-badges">
                         <span class="f-badge">🏛️ GOVT POLYTECHNIC</span>
-                        <span class="f-badge">⚡ DEPT. CT &amp; EC</span>
+                        <span class="f-badge">⚡ ALL DEPARTMENTS</span>
                     </div>
                 </div>
 
@@ -5221,7 +5193,7 @@
                     <h5 class="footer-col-title">COORDINATORS</h5>
                     <div class="coord-item">
                         <span class="coord-role">Staff Convenor:</span>
-                        <span class="coord-name">Dept. of Computer Engineering</span>
+                        <span class="coord-name">College Techfest Council &amp; Faculty</span>
                     </div>
                     <div class="coord-item">
                         <span class="coord-role">Campus Venue:</span>
@@ -5232,17 +5204,6 @@
                         <a href="mailto:technova.eknm.2027@gmail.com" class="coord-link">technova.eknm.2027@gmail.com</a>
                     </div>
                 </div>
-
-                <!-- Col 4: Operations & Portals -->
-                <div class="footer-col">
-                    <h5 class="footer-col-title">ORGANIZER PORTALS</h5>
-                    <ul class="footer-links">
-                        <li><a href="command_center.html" class="portal-link">🛡️ Command Center</a></li>
-                        <li><a href="dashboard.html" class="portal-link">📊 Live Data Dashboard</a></li>
-                        <li><a href="scanner.html" class="portal-link">🎟️ Gate QR Scanner</a></li>
-                        <li><a href="spot_registration.html" class="portal-link">📝 Spot Registration</a></li>
-                    </ul>
-                </div>
             </div>
 
             <!-- Bottom Copyright & Credit -->
@@ -5251,7 +5212,7 @@
                     &copy; 2027 TECHNOVA 3.0 &bull; EKNM Govt. Polytechnic College Trikaripur. All Rights Reserved.
                 </div>
                 <div class="dev-credit">
-                    Engineered with <span class="heart-pulse">💚</span> by Team CT &amp; EC
+                    Engineered with <span class="heart-pulse">💚</span> by Team Technova (All Departments)
                 </div>
             </div>
         </div>
@@ -5396,22 +5357,68 @@
             posterObserver.observe(posterSection);
         }
 
-        // Mobile Horizontal Footer Scroll Indicator Sync
+        // Mobile Horizontal Footer Auto-Scroll & Indicator Controller
         const footerGrid = document.querySelector('.footer-grid');
         const fDots = document.querySelectorAll('.f-dot');
-        if (footerGrid && fDots.length > 0) {
+        let footerAutoScrollTimer = null;
+        let isUserInteractingWithFooter = false;
+
+        function startFooterAutoScroll() {
+            if (!footerGrid) return;
+            stopFooterAutoScroll();
+            footerAutoScrollTimer = setInterval(() => {
+                if (isUserInteractingWithFooter) return;
+                // Only scroll if container has horizontal overflow (e.g. mobile/tablet)
+                if (footerGrid.scrollWidth <= footerGrid.clientWidth + 15) return;
+
+                const cols = footerGrid.querySelectorAll('.footer-col');
+                if (!cols.length) return;
+
+                const colWidth = cols[0].offsetWidth + 16;
+                const maxScroll = footerGrid.scrollWidth - footerGrid.clientWidth;
+
+                let nextScroll = footerGrid.scrollLeft + colWidth;
+                if (nextScroll >= maxScroll + 20) {
+                    nextScroll = 0; // Smooth loop back to first column
+                }
+
+                footerGrid.scrollTo({
+                    left: nextScroll,
+                    behavior: 'smooth'
+                });
+            }, 3000);
+        }
+
+        function stopFooterAutoScroll() {
+            if (footerAutoScrollTimer) {
+                clearInterval(footerAutoScrollTimer);
+                footerAutoScrollTimer = null;
+            }
+        }
+
+        if (footerGrid) {
+            // Pause auto-scroll on touch/hover, resume after pause
+            footerGrid.addEventListener('touchstart', () => { isUserInteractingWithFooter = true; }, { passive: true });
+            footerGrid.addEventListener('touchend', () => {
+                setTimeout(() => { isUserInteractingWithFooter = false; }, 2500);
+            }, { passive: true });
+            footerGrid.addEventListener('mouseenter', () => { isUserInteractingWithFooter = true; });
+            footerGrid.addEventListener('mouseleave', () => { isUserInteractingWithFooter = false; });
+
+            // Sync indicator dots smoothly
             footerGrid.addEventListener('scroll', () => {
                 const scrollLeft = footerGrid.scrollLeft;
-                const width = footerGrid.clientWidth;
-                const activeIdx = Math.round(scrollLeft / (width * 0.85));
-                fDots.forEach((dot, idx) => {
-                    if (idx === Math.min(activeIdx, fDots.length - 1)) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
+                const cols = footerGrid.querySelectorAll('.footer-col');
+                if (cols.length && fDots.length) {
+                    const colWidth = cols[0].offsetWidth + 16;
+                    const activeIdx = Math.round(scrollLeft / colWidth);
+                    fDots.forEach((dot, idx) => {
+                        dot.classList.toggle('active', idx === Math.min(activeIdx, fDots.length - 1));
+                    });
+                }
             }, { passive: true });
+
+            startFooterAutoScroll();
         }
 
 
