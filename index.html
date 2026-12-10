@@ -552,10 +552,10 @@
             box-shadow: 0 15px 40px rgba(0, 229, 255, 0.35);
         }
 
-        /* Dynamic 3D Active Slide Floating & Neon Pulse */
+        /* Dynamic 3D Active Slide Floating & Cyan Glow */
         .swiper-slide-active {
-            border-color: var(--poster-mint) !important;
-            box-shadow: 0 0 35px rgba(0, 255, 136, 0.6), 0 0 70px rgba(0, 229, 255, 0.35) !important;
+            border-color: var(--poster-blue) !important;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), 0 15px 40px rgba(0, 0, 0, 0.8) !important;
             animation: activeSlideFloat 4s ease-in-out infinite alternate;
         }
         @keyframes activeSlideFloat {
@@ -563,7 +563,7 @@
                 transform: translateY(0) scale(1.04);
             }
             100% {
-                transform: translateY(-10px) scale(1.06);
+                transform: translateY(-8px) scale(1.06);
             }
         }
 
@@ -578,9 +578,8 @@
             background: linear-gradient(
                 60deg,
                 transparent 40%,
-                rgba(0, 229, 255, 0.2) 48%,
-                rgba(0, 255, 136, 0.35) 50%,
-                transparent 55%
+                rgba(0, 229, 255, 0.25) 50%,
+                transparent 60%
             );
             transform: rotate(25deg);
             pointer-events: none;
@@ -612,7 +611,7 @@
         }
         .poster-card-pill {
             background: rgba(5, 12, 20, 0.9);
-            border: 1px solid var(--poster-mint);
+            border: 1px solid var(--poster-blue);
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.72rem;
@@ -620,7 +619,7 @@
             letter-spacing: 1.2px;
             padding: 6px 14px;
             border-radius: 20px;
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
             backdrop-filter: blur(6px);
         }
 
@@ -1823,8 +1822,8 @@
         }
 
         .swiper-slide-active {
-            border-color: var(--poster-mint);
-            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 12px rgba(0, 229, 255, 0.3);
+            border-color: var(--poster-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 229, 255, 0.3);
         }
 
         .swiper-slide img {
