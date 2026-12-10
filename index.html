@@ -483,61 +483,199 @@
             60% { transform: translateY(-10px) translateX(-50%); }
         }
 
-        /* --- 3D POSTER GALLERY --- */
+        /* --- 3D POSTER GALLERY WITH OUTSTANDING FLY-IN ANIMATIONS --- */
         .poster-gallery-section {
             position: relative;
             z-index: 10;
-            padding: 60px 0 20px 0;
+            padding: 65px 0 30px 0;
             width: 100%;
             overflow: hidden;
-            scroll-margin-top: 70px; 
+            scroll-margin-top: 70px;
+            opacity: 0;
+            transform: translateY(50px) scale(0.97);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .poster-gallery-section.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .section-title {
             font-family: 'Orbitron', sans-serif;
             color: white;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 3px;
             font-size: clamp(1.5rem, 5vw, 2.5rem);
+            position: relative;
         }
-        
         .section-title span {
             color: var(--poster-blue);
             text-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+        }
+
+        .swiper-outer-container {
+            position: relative;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .cyber-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 25;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(6, 13, 22, 0.88);
+            border: 1.5px solid rgba(0, 229, 255, 0.45);
+            color: var(--poster-mint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .cyber-nav-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 2.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .cyber-nav-prev {
+            left: 8px;
+        }
+        .cyber-nav-next {
+            right: 8px;
+        }
+        .cyber-nav-btn:hover {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: var(--poster-mint);
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+            transform: translateY(-50%) scale(1.12);
+        }
+
+        @media (max-width: 820px) {
+            .cyber-nav-btn {
+                display: none;
+            }
         }
 
         .swiper {
             width: 100%;
             padding-top: 30px;
             padding-bottom: 60px;
+            perspective: 1200px;
         }
 
         .swiper-slide {
+            position: relative;
             background-position: center;
             background-size: cover;
             width: 260px; 
             height: 390px; 
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
             border: 2px solid rgba(0, 229, 255, 0.25);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            transition: 0.4s;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
         }
 
         @media (min-width: 768px) {
             .swiper-slide {
-                width: 320px;
-                height: 480px;
-                border-radius: 15px;
+                width: 310px;
+                height: 465px;
+                border-radius: 16px;
             }
         }
 
+        .swiper-slide:hover {
+            transform: scale(1.03) translateY(-6px);
+            border-color: var(--poster-blue);
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.35);
+        }
+
+        /* Dynamic 3D Active Slide Floating & Neon Pulse */
         .swiper-slide-active {
-            border-color: var(--poster-mint);
-            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 12px rgba(0, 229, 255, 0.3);
+            border-color: var(--poster-mint) !important;
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.6), 0 0 70px rgba(0, 229, 255, 0.35) !important;
+            animation: activeSlideFloat 4s ease-in-out infinite alternate;
+        }
+        @keyframes activeSlideFloat {
+            0% {
+                transform: translateY(0) scale(1.04);
+            }
+            100% {
+                transform: translateY(-10px) scale(1.06);
+            }
+        }
+
+        /* Luminous Laser Scanline across Active Poster */
+        .swiper-slide-active::after {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: linear-gradient(
+                60deg,
+                transparent 40%,
+                rgba(0, 229, 255, 0.2) 48%,
+                rgba(0, 255, 136, 0.35) 50%,
+                transparent 55%
+            );
+            transform: rotate(25deg);
+            pointer-events: none;
+            animation: laserSheen 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes laserSheen {
+            0% { transform: translateY(-120%) rotate(25deg); }
+            45%, 100% { transform: translateY(120%) rotate(25deg); }
+        }
+
+        /* Interactive Floating Pill on Poster */
+        .poster-card-overlay {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 5;
+        }
+        .swiper-slide-active .poster-card-overlay,
+        .swiper-slide:hover .poster-card-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .poster-card-pill {
+            background: rgba(5, 12, 20, 0.9);
+            border: 1px solid var(--poster-mint);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            backdrop-filter: blur(6px);
         }
 
         .swiper-slide img {
@@ -550,11 +688,14 @@
         .swiper-pagination-bullet {
             background: var(--poster-blue);
             opacity: 0.5;
+            transition: all 0.3s ease;
         }
 
         .swiper-pagination-bullet-active {
             background: var(--poster-pink);
             opacity: 1;
+            width: 24px;
+            border-radius: 4px;
             box-shadow: 0 0 12px var(--poster-pink);
         }
 
@@ -4020,42 +4161,96 @@
                 max-height: 260px;
             }
 
-            /* Single-Rail Left Timeline on Mobile */
-            .circuit-timeline::before {
-                left: 18px;
+            /* --- MOBILE HORIZONTAL SCROLLING FOOTER --- */
+            .footer-grid {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                scroll-snap-type: x mandatory !important;
+                -webkit-overflow-scrolling: touch !important;
+                gap: 16px !important;
+                padding: 12px 10px 24px 10px !important;
+                margin-bottom: 16px !important;
+                scrollbar-width: thin;
+                scrollbar-color: var(--poster-blue) rgba(255, 255, 255, 0.05);
             }
-            .circuit-event-card {
-                width: 100% !important;
-                left: 0 !important;
-                padding-left: 42px !important;
-                padding-right: 0 !important;
+            .footer-grid::-webkit-scrollbar {
+                height: 5px;
+            }
+            .footer-grid::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 10px;
+            }
+            .footer-grid::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, var(--poster-mint), var(--poster-cyan));
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            }
+            .footer-col {
+                flex: 0 0 85% !important;
+                min-width: 280px !important;
+                max-width: 320px !important;
+                scroll-snap-align: center !important;
+                background: rgba(8, 16, 26, 0.9) !important;
+                border: 1.5px solid rgba(0, 229, 255, 0.35) !important;
+                border-radius: 18px !important;
+                padding: 24px 20px !important;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 229, 255, 0.05) !important;
+                backdrop-filter: blur(14px) !important;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+            }
+            .footer-col:active, .footer-col:hover {
+                border-color: var(--poster-mint) !important;
+            }
+            .footer-swipe-guide {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                font-family: 'Orbitron', sans-serif;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                color: var(--poster-mint);
+                margin-bottom: 12px;
+                text-align: center;
+                animation: swipeGuidePulse 2s infinite ease-in-out;
+            }
+            @keyframes swipeGuidePulse {
+                0%, 100% { opacity: 0.55; transform: scale(0.98); }
+                50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 12px rgba(0, 255, 136, 0.7); }
+            }
+            .swipe-pulse-arrow {
+                font-size: 1.1rem;
+                color: var(--poster-cyan);
+            }
+            .footer-scroll-dots {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
                 margin-bottom: 22px;
             }
-            .circuit-event-card .circuit-node {
-                left: 11px !important;
-                right: auto !important;
+            .f-dot {
+                width: 22px;
+                height: 4px;
+                border-radius: 2px;
+                background: rgba(0, 229, 255, 0.2);
+                transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             }
-            .circuit-box {
-                padding: 15px 14px;
-            }
-            .event-name {
-                font-size: 1rem;
-            }
-            .time-badge {
-                font-size: 0.7rem;
-                padding: 3px 8px;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
+            .f-dot.active {
+                background: linear-gradient(90deg, var(--poster-mint), var(--poster-cyan));
+                box-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+                width: 36px;
             }
             .footer-bottom {
                 flex-direction: column;
                 text-align: center;
             }
         }
-
-    </style>
+    
+</style>
 </head>
 <body>
 
@@ -4170,10 +4365,7 @@
                 </div>
                 
                 <div class="hero-btn-group">
-                    <a href="registration.html" class="btn-cyber-primary">
-                        <span class="btn-cyber-text">🚀 REGISTER NOW</span>
-                    </a>
-                    <a href="#events" class="btn-cyber-secondary">
+                    <a href="#events" class="btn-cyber-primary">
                         <span class="btn-cyber-text">⚡ EXPLORE EVENTS</span>
                     </a>
                 </div>
@@ -4231,20 +4423,61 @@
     <section id="events" class="poster-gallery-section">
         <h2 class="section-title">Explore <span>Events</span></h2>
 
-        <div class="swiper mySwiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Idea Forum')"><img src="poster (1).jpeg" alt="Idea Forum"></div>
-                <div class="swiper-slide" data-category="tech" onclick="openPosterModal('TrailBlaze')"><img src="poster (2).jpeg" alt="TrailBlaze"></div>
-                <div class="swiper-slide" data-category="gaming" onclick="openPosterModal('Play Villa')"><img src="poster (3).jpeg" alt="Play Villa"></div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Project Expo')"><img src="poster (4).jpeg" alt="Project Expo"></div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('ReverseX')"><img src="poster (5).jpeg" alt="ReverseX"></div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Glow Craft')"><img src="poster (6).jpeg" alt="Glow Craft"></div>
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('The Titan Trials')"><img src="poster (7).jpeg" alt="The Titan Trials"></div>
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Pixel Clash')"><img src="poster (8).jpeg" alt="Pixel Clash"></div>
-		<div class="swiper-slide" data-category="tech" onclick="openPosterModal('Brain 2 Bot')"><img src="poster10.jpeg" alt="Brain 2 Bot"></div>
-		<div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Innosense')"><img src="poster11.jpg" alt="Innosense"></div>
+        <!-- 3D Swiper Carousel Container with Dynamic Navigation -->
+        <div class="swiper-outer-container">
+            <button class="cyber-nav-btn cyber-nav-prev" id="galleryPrevBtn" aria-label="Previous Poster">
+                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Idea Forum')">
+                        <img src="poster (1).jpeg" alt="Idea Forum">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="tech" onclick="openPosterModal('TrailBlaze')">
+                        <img src="poster (2).jpeg" alt="TrailBlaze">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="gaming" onclick="openPosterModal('Play Villa')">
+                        <img src="poster (3).jpeg" alt="Play Villa">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Project Expo')">
+                        <img src="poster (4).jpeg" alt="Project Expo">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('ReverseX')">
+                        <img src="poster (5).jpeg" alt="ReverseX">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Glow Craft')">
+                        <img src="poster (6).jpeg" alt="Glow Craft">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('The Titan Trials')">
+                        <img src="poster (7).jpeg" alt="The Titan Trials">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Pixel Clash')">
+                        <img src="poster (8).jpeg" alt="Pixel Clash">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="tech" onclick="openPosterModal('Brain 2 Bot')">
+                        <img src="poster10.jpeg" alt="Brain 2 Bot">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                    <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Innosense')">
+                        <img src="poster11.jpg" alt="Innosense">
+                        <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
             </div>
-            <div class="swiper-pagination"></div>
+
+            <button class="cyber-nav-btn cyber-nav-next" id="galleryNextBtn" aria-label="Next Poster">
+                <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
         </div>
     </section>
 
@@ -4949,6 +5182,19 @@
         <!-- COMPREHENSIVE CYBER FESTIVAL FOOTER -->
     <footer class="cyber-footer">
         <div class="container">
+            <!-- Mobile Horizontal Swipe Guidance & Indicator -->
+            <div class="footer-swipe-guide d-md-none">
+                <span class="swipe-pulse-arrow">‹</span>
+                <span>SWIPE DETAILS HORIZONTALLY</span>
+                <span class="swipe-pulse-arrow">›</span>
+            </div>
+            <div class="footer-scroll-dots d-md-none" id="footerDots">
+                <span class="f-dot active"></span>
+                <span class="f-dot"></span>
+                <span class="f-dot"></span>
+                <span class="f-dot"></span>
+            </div>
+
             <div class="footer-grid">
                 <!-- Col 1: Branding -->
                 <div class="footer-col branding-col">
@@ -5062,29 +5308,66 @@
             }
         });
 
-        // Initialize Swiper
+        // Initialize Swiper with Enhanced 3D Coverflow & Navigation
         var swiper = window.mySwiperInstance = new Swiper(".mySwiper", {
             effect: "coverflow",
             grabCursor: true,
             centeredSlides: true,
             slidesPerView: "auto",
+            speed: 700,
             coverflowEffect: {
-                rotate: 20,       
-                stretch: 0,       
-                depth: 150,       
-                modifier: 1,      
+                rotate: 28,       
+                stretch: 15,       
+                depth: 220,       
+                modifier: 1.15,      
                 slideShadows: true, 
             },
             loop: true,           
             autoplay: {
-                delay: 2500,      
-                disableOnInteraction: false, 
+                delay: 2800,      
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
             },
             pagination: {
                 el: ".swiper-pagination",
                 clickable: true,
             },
+            navigation: {
+                prevEl: "#galleryPrevBtn",
+                nextEl: "#galleryNextBtn",
+            }
         });
+
+        // Trigger dynamic fly-in animation when scrolling to Explore Events section
+        const posterSection = document.querySelector('.poster-gallery-section');
+        if (posterSection) {
+            const posterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        posterSection.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.15 });
+            posterObserver.observe(posterSection);
+        }
+
+        // Mobile Horizontal Footer Scroll Indicator Sync
+        const footerGrid = document.querySelector('.footer-grid');
+        const fDots = document.querySelectorAll('.f-dot');
+        if (footerGrid && fDots.length > 0) {
+            footerGrid.addEventListener('scroll', () => {
+                const scrollLeft = footerGrid.scrollLeft;
+                const width = footerGrid.clientWidth;
+                const activeIdx = Math.round(scrollLeft / (width * 0.85));
+                fDots.forEach((dot, idx) => {
+                    if (idx === Math.min(activeIdx, fDots.length - 1)) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }, { passive: true });
+        }
 
 
         // Timeline Scroll Animation Observer & 5-Second Click Pause Controller
