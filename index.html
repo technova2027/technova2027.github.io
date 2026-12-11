@@ -792,18 +792,12 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        /* Hover & interaction pauses rotation solidly via controlled 5-second timer */
+        .timeline-item.is-paused,
         .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
             z-index: 50;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused !important;
-                z-index: 50;
-            }
         }
 
         /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
@@ -811,15 +805,10 @@
             animation: counterOrbit 16s linear infinite;
         }
 
+        .timeline-item.is-paused .schedule-card,
         .timeline-item.is-hovered .schedule-card,
         .timeline-item.paused-manual .schedule-card {
             animation-play-state: paused !important;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover .schedule-card {
-                animation-play-state: paused !important;
-            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -937,13 +926,15 @@
         }
 
         .schedule-card:hover,
-        .timeline-item.is-hovered .schedule-card {
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.is-paused .schedule-card {
             box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
             filter: brightness(1.06);
         }
 
         .schedule-card:hover .schedule-card-face,
-        .timeline-item.is-hovered .schedule-card-face {
+        .timeline-item.is-hovered .schedule-card-face,
+        .timeline-item.is-paused .schedule-card-face {
             border-color: rgba(0, 229, 255, 0.6);
         }
 
@@ -2023,18 +2014,12 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        /* Hover & interaction pauses rotation solidly via controlled 5-second timer */
+        .timeline-item.is-paused,
         .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
             z-index: 50;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused !important;
-                z-index: 50;
-            }
         }
 
         /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
@@ -2042,15 +2027,10 @@
             animation: counterOrbit 16s linear infinite;
         }
 
+        .timeline-item.is-paused .schedule-card,
         .timeline-item.is-hovered .schedule-card,
         .timeline-item.paused-manual .schedule-card {
             animation-play-state: paused !important;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover .schedule-card {
-                animation-play-state: paused !important;
-            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -2168,13 +2148,15 @@
         }
 
         .schedule-card:hover,
-        .timeline-item.is-hovered .schedule-card {
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.is-paused .schedule-card {
             box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
             filter: brightness(1.06);
         }
 
         .schedule-card:hover .schedule-card-face,
-        .timeline-item.is-hovered .schedule-card-face {
+        .timeline-item.is-hovered .schedule-card-face,
+        .timeline-item.is-paused .schedule-card-face {
             border-color: rgba(0, 229, 255, 0.6);
         }
 
@@ -3595,18 +3577,12 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        /* Hover & interaction pauses rotation solidly via controlled 5-second timer */
+        .timeline-item.is-paused,
         .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
             z-index: 50;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused !important;
-                z-index: 50;
-            }
         }
 
         /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
@@ -3614,15 +3590,10 @@
             animation: counterOrbit 16s linear infinite;
         }
 
+        .timeline-item.is-paused .schedule-card,
         .timeline-item.is-hovered .schedule-card,
         .timeline-item.paused-manual .schedule-card {
             animation-play-state: paused !important;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover .schedule-card {
-                animation-play-state: paused !important;
-            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -3740,13 +3711,15 @@
         }
 
         .schedule-card:hover,
-        .timeline-item.is-hovered .schedule-card {
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.is-paused .schedule-card {
             box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
             filter: brightness(1.06);
         }
 
         .schedule-card:hover .schedule-card-face,
-        .timeline-item.is-hovered .schedule-card-face {
+        .timeline-item.is-hovered .schedule-card-face,
+        .timeline-item.is-paused .schedule-card-face {
             border-color: rgba(0, 229, 255, 0.6);
         }
 
@@ -5620,9 +5593,10 @@
         }
 
 
-        // Timeline Scroll Animation Observer & 5-Second Click Pause Controller
-        document.addEventListener("DOMContentLoaded", function() {
+        // Timeline Scroll Animation Observer & 5-Second Hover/Click Pause Controller
+        function initTimelineController() {
             const timelineItems = document.querySelectorAll('.timeline-item');
+            if (!timelineItems.length) return;
             
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -5637,49 +5611,82 @@
             timelineItems.forEach(item => {
                 observer.observe(item);
 
-                // Robust Hover State Latching: avoids 60fps hover raycast jitter across 3D bounds and child elements
-                item.addEventListener('mouseenter', () => {
-                    item.classList.add('is-hovered');
-                });
-                item.addEventListener('mouseleave', () => {
-                    item.classList.remove('is-hovered');
-                });
-
-                // Auto-resume after 5 seconds when card or "Explore Event" is clicked/tapped
                 let pauseTimer = null;
-                const pauseForFiveSeconds = () => {
+
+                const pauseCard = (durationMs = 5000) => {
                     if (pauseTimer) clearTimeout(pauseTimer);
-                    
-                    item.classList.add('paused-manual');
+
+                    item.classList.add('is-paused', 'is-hovered', 'paused-manual');
                     item.style.setProperty('animation-play-state', 'paused', 'important');
                     const card = item.querySelector('.schedule-card');
                     if (card) card.style.setProperty('animation-play-state', 'paused', 'important');
 
+                    // All paused cards (when mouse over or clicked) strictly resume rotating after 5 seconds
                     pauseTimer = setTimeout(() => {
-                        item.classList.remove('paused-manual');
-                        item.style.removeProperty('animation-play-state');
-                        if (card) card.style.removeProperty('animation-play-state');
-                        if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                            document.activeElement.blur();
-                        }
-                        pauseTimer = null;
-                    }, 5000);
+                        resumeCard();
+                    }, durationMs);
                 };
 
-                item.addEventListener('click', pauseForFiveSeconds);
-                item.addEventListener('touchend', pauseForFiveSeconds, { passive: true });
+                const resumeCard = () => {
+                    if (pauseTimer) {
+                        clearTimeout(pauseTimer);
+                        pauseTimer = null;
+                    }
+                    item.classList.remove('is-paused', 'is-hovered', 'paused-manual');
+                    item.style.removeProperty('animation-play-state');
+                    const card = item.querySelector('.schedule-card');
+                    if (card) card.style.removeProperty('animation-play-state');
+                    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                        document.activeElement.blur();
+                    }
+                };
+
+                // Trigger 5-second pause on mouse enter / hover
+                item.addEventListener('mouseenter', () => {
+                    pauseCard(5000);
+                });
+
+                // Resume immediately when mouse leaves
+                item.addEventListener('mouseleave', () => {
+                    resumeCard();
+                });
+
+                // Trigger 5-second pause on click or mobile tap
+                item.addEventListener('click', () => {
+                    pauseCard(5000);
+                });
+                item.addEventListener('touchend', () => {
+                    pauseCard(5000);
+                }, { passive: true });
             });
 
-            // Ensure cards resume when navigating back from events page
+            // Ensure cards resume when navigating back from events page or visibility change
             window.addEventListener('pageshow', () => {
                 timelineItems.forEach(item => {
-                    item.classList.remove('paused-manual');
+                    item.classList.remove('is-paused', 'is-hovered', 'paused-manual');
                     item.style.removeProperty('animation-play-state');
                     const card = item.querySelector('.schedule-card');
                     if (card) card.style.removeProperty('animation-play-state');
                 });
             });
-        });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    timelineItems.forEach(item => {
+                        item.classList.remove('is-paused', 'is-hovered', 'paused-manual');
+                        item.style.removeProperty('animation-play-state');
+                        const card = item.querySelector('.schedule-card');
+                        if (card) card.style.removeProperty('animation-play-state');
+                    });
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initTimelineController);
+        } else {
+            initTimelineController();
+        }
 
         // --- NEW: Horizontal Auto-Scroll Logic for Timeline ---
         const timelineWrapper = document.getElementById('timeline-wrapper');
