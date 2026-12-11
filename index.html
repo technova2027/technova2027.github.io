@@ -806,6 +806,22 @@
             }
         }
 
+        /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
+        .timeline-item.in-view .schedule-card {
+            animation: counterOrbit 16s linear infinite;
+        }
+
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.paused-manual .schedule-card {
+            animation-play-state: paused !important;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover .schedule-card {
+                animation-play-state: paused !important;
+            }
+        }
+
         /* Staggered spiral flow of branches around the central pole */
         .timeline-item:nth-child(1) { animation-delay: 0s; }
         .timeline-item:nth-child(2) { animation-delay: -1.6s; }
@@ -818,12 +834,32 @@
         .timeline-item:nth-child(9) { animation-delay: -12.8s; }
         .timeline-item:nth-child(10) { animation-delay: -14.4s; }
 
+        .timeline-item:nth-child(1) .schedule-card { animation-delay: 0s; }
+        .timeline-item:nth-child(2) .schedule-card { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) .schedule-card { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) .schedule-card { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) .schedule-card { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) .schedule-card { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) .schedule-card { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) .schedule-card { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) .schedule-card { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) .schedule-card { animation-delay: -14.4s; }
+
         @keyframes poleOrbit {
             0% {
                 transform: rotateY(0deg);
             }
             100% {
                 transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes counterOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(-360deg);
             }
         }
 
@@ -927,23 +963,12 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(2px);
-            -webkit-transform: rotateY(0deg) translateZ(2px);
+            transform: none;
+            -webkit-transform: none;
         }
 
         .schedule-card-back {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(6, 18, 26, 0.98);
-            border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(2px);
-            -webkit-transform: rotateY(180deg) translateZ(2px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            display: none !important;
         }
 
         /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
@@ -2012,6 +2037,22 @@
             }
         }
 
+        /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
+        .timeline-item.in-view .schedule-card {
+            animation: counterOrbit 16s linear infinite;
+        }
+
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.paused-manual .schedule-card {
+            animation-play-state: paused !important;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover .schedule-card {
+                animation-play-state: paused !important;
+            }
+        }
+
         /* Staggered spiral flow of branches around the central pole */
         .timeline-item:nth-child(1) { animation-delay: 0s; }
         .timeline-item:nth-child(2) { animation-delay: -1.6s; }
@@ -2024,12 +2065,32 @@
         .timeline-item:nth-child(9) { animation-delay: -12.8s; }
         .timeline-item:nth-child(10) { animation-delay: -14.4s; }
 
+        .timeline-item:nth-child(1) .schedule-card { animation-delay: 0s; }
+        .timeline-item:nth-child(2) .schedule-card { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) .schedule-card { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) .schedule-card { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) .schedule-card { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) .schedule-card { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) .schedule-card { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) .schedule-card { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) .schedule-card { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) .schedule-card { animation-delay: -14.4s; }
+
         @keyframes poleOrbit {
             0% {
                 transform: rotateY(0deg);
             }
             100% {
                 transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes counterOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(-360deg);
             }
         }
 
@@ -2133,23 +2194,12 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(2px);
-            -webkit-transform: rotateY(0deg) translateZ(2px);
+            transform: none;
+            -webkit-transform: none;
         }
 
         .schedule-card-back {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(6, 18, 26, 0.98);
-            border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(2px);
-            -webkit-transform: rotateY(180deg) translateZ(2px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            display: none !important;
         }
 
         /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
@@ -3559,6 +3609,22 @@
             }
         }
 
+        /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
+        .timeline-item.in-view .schedule-card {
+            animation: counterOrbit 16s linear infinite;
+        }
+
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.paused-manual .schedule-card {
+            animation-play-state: paused !important;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover .schedule-card {
+                animation-play-state: paused !important;
+            }
+        }
+
         /* Staggered spiral flow of branches around the central pole */
         .timeline-item:nth-child(1) { animation-delay: 0s; }
         .timeline-item:nth-child(2) { animation-delay: -1.6s; }
@@ -3571,12 +3637,32 @@
         .timeline-item:nth-child(9) { animation-delay: -12.8s; }
         .timeline-item:nth-child(10) { animation-delay: -14.4s; }
 
+        .timeline-item:nth-child(1) .schedule-card { animation-delay: 0s; }
+        .timeline-item:nth-child(2) .schedule-card { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) .schedule-card { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) .schedule-card { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) .schedule-card { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) .schedule-card { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) .schedule-card { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) .schedule-card { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) .schedule-card { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) .schedule-card { animation-delay: -14.4s; }
+
         @keyframes poleOrbit {
             0% {
                 transform: rotateY(0deg);
             }
             100% {
                 transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes counterOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(-360deg);
             }
         }
 
@@ -3680,23 +3766,12 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(2px);
-            -webkit-transform: rotateY(0deg) translateZ(2px);
+            transform: none;
+            -webkit-transform: none;
         }
 
         .schedule-card-back {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(6, 18, 26, 0.98);
-            border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(2px);
-            -webkit-transform: rotateY(180deg) translateZ(2px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            display: none !important;
         }
 
         /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
@@ -4557,6 +4632,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 S6 EC & CT Class Rooms
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">09:00 AM to 04:00 PM</span>
@@ -4580,6 +4656,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 CABM Lab
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">10:00 AM to 11:00 AM</span>
@@ -4603,6 +4680,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Embedded System Lab
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">10:00 AM to 12:00 PM</span>
@@ -4626,6 +4704,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 2
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">10:00 AM to 12:00 PM</span>
@@ -4649,6 +4728,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 S6 IE Class Room
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">10:00 AM to 01:00 PM</span>
@@ -4672,6 +4752,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Resource Centre
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">11:00 AM to 04:00 PM</span>
@@ -4695,6 +4776,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Mini Auditorium
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">11:30 AM</span>
@@ -4718,6 +4800,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 1
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">01:00 PM to 02:00 PM</span>
@@ -4741,6 +4824,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Basic Electronics Lab
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">01:00 PM to 03:00 PM</span>
@@ -4764,6 +4848,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab
                             </div>
+                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
                             <span class="schedule-time">02:00 PM to 04:00 PM</span>
@@ -5567,10 +5652,13 @@
                     
                     item.classList.add('paused-manual');
                     item.style.setProperty('animation-play-state', 'paused', 'important');
+                    const card = item.querySelector('.schedule-card');
+                    if (card) card.style.setProperty('animation-play-state', 'paused', 'important');
 
                     pauseTimer = setTimeout(() => {
                         item.classList.remove('paused-manual');
                         item.style.removeProperty('animation-play-state');
+                        if (card) card.style.removeProperty('animation-play-state');
                         if (document.activeElement && typeof document.activeElement.blur === 'function') {
                             document.activeElement.blur();
                         }
@@ -5587,6 +5675,8 @@
                 timelineItems.forEach(item => {
                     item.classList.remove('paused-manual');
                     item.style.removeProperty('animation-play-state');
+                    const card = item.querySelector('.schedule-card');
+                    if (card) card.style.removeProperty('animation-play-state');
                 });
             });
         });
