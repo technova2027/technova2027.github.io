@@ -792,18 +792,18 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover pauses rotation on desktop with mouse pointer */
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused;
-                z-index: 100;
-            }
-        }
-
-        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
-            z-index: 100;
+            z-index: 50;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused !important;
+                z-index: 50;
+            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -896,13 +896,19 @@
             z-index: 3;
             transform-style: preserve-3d;
             cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            transition: box-shadow 0.3s ease, filter 0.3s ease;
             overflow: visible;
         }
 
-        .schedule-card:hover {
-            transform: scale(1.04) translateZ(12px);
-            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), 0 0 50px rgba(0, 255, 136, 0.35);
+        .schedule-card:hover,
+        .timeline-item.is-hovered .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
+            filter: brightness(1.06);
+        }
+
+        .schedule-card:hover .schedule-card-face,
+        .timeline-item.is-hovered .schedule-card-face {
+            border-color: rgba(0, 229, 255, 0.6);
         }
 
         /* Dual-Faced 3D Rectangle Card Faces */
@@ -921,8 +927,8 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(1px);
-            -webkit-transform: rotateY(0deg) translateZ(1px);
+            transform: rotateY(0deg) translateZ(2px);
+            -webkit-transform: rotateY(0deg) translateZ(2px);
         }
 
         .schedule-card-back {
@@ -933,8 +939,8 @@
             bottom: 0;
             background: rgba(6, 18, 26, 0.98);
             border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(1px);
-            -webkit-transform: rotateY(180deg) translateZ(1px);
+            transform: rotateY(180deg) translateZ(2px);
+            -webkit-transform: rotateY(180deg) translateZ(2px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -1992,18 +1998,18 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover pauses rotation on desktop with mouse pointer */
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused;
-                z-index: 100;
-            }
-        }
-
-        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
-            z-index: 100;
+            z-index: 50;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused !important;
+                z-index: 50;
+            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -2096,13 +2102,19 @@
             z-index: 3;
             transform-style: preserve-3d;
             cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            transition: box-shadow 0.3s ease, filter 0.3s ease;
             overflow: visible;
         }
 
-        .schedule-card:hover {
-            transform: scale(1.04) translateZ(12px);
-            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), 0 0 50px rgba(0, 255, 136, 0.35);
+        .schedule-card:hover,
+        .timeline-item.is-hovered .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
+            filter: brightness(1.06);
+        }
+
+        .schedule-card:hover .schedule-card-face,
+        .timeline-item.is-hovered .schedule-card-face {
+            border-color: rgba(0, 229, 255, 0.6);
         }
 
         /* Dual-Faced 3D Rectangle Card Faces */
@@ -2121,8 +2133,8 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(1px);
-            -webkit-transform: rotateY(0deg) translateZ(1px);
+            transform: rotateY(0deg) translateZ(2px);
+            -webkit-transform: rotateY(0deg) translateZ(2px);
         }
 
         .schedule-card-back {
@@ -2133,8 +2145,8 @@
             bottom: 0;
             background: rgba(6, 18, 26, 0.98);
             border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(1px);
-            -webkit-transform: rotateY(180deg) translateZ(1px);
+            transform: rotateY(180deg) translateZ(2px);
+            -webkit-transform: rotateY(180deg) translateZ(2px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -3533,18 +3545,18 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover pauses rotation on desktop with mouse pointer */
-        @media (hover: hover) and (pointer: fine) {
-            .timeline-item:hover {
-                animation-play-state: paused;
-                z-index: 100;
-            }
-        }
-
-        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        /* Hover & interaction pauses rotation solidly without boundary jitter */
+        .timeline-item.is-hovered,
         .timeline-item.paused-manual {
             animation-play-state: paused !important;
-            z-index: 100;
+            z-index: 50;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused !important;
+                z-index: 50;
+            }
         }
 
         /* Staggered spiral flow of branches around the central pole */
@@ -3637,13 +3649,19 @@
             z-index: 3;
             transform-style: preserve-3d;
             cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            transition: box-shadow 0.3s ease, filter 0.3s ease;
             overflow: visible;
         }
 
-        .schedule-card:hover {
-            transform: scale(1.04) translateZ(12px);
-            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), 0 0 50px rgba(0, 255, 136, 0.35);
+        .schedule-card:hover,
+        .timeline-item.is-hovered .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
+            filter: brightness(1.06);
+        }
+
+        .schedule-card:hover .schedule-card-face,
+        .timeline-item.is-hovered .schedule-card-face {
+            border-color: rgba(0, 229, 255, 0.6);
         }
 
         /* Dual-Faced 3D Rectangle Card Faces */
@@ -3662,8 +3680,8 @@
         .schedule-card-front {
             position: relative;
             background: rgba(7, 14, 22, 0.96);
-            transform: rotateY(0deg) translateZ(1px);
-            -webkit-transform: rotateY(0deg) translateZ(1px);
+            transform: rotateY(0deg) translateZ(2px);
+            -webkit-transform: rotateY(0deg) translateZ(2px);
         }
 
         .schedule-card-back {
@@ -3674,8 +3692,8 @@
             bottom: 0;
             background: rgba(6, 18, 26, 0.98);
             border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg) translateZ(1px);
-            -webkit-transform: rotateY(180deg) translateZ(1px);
+            transform: rotateY(180deg) translateZ(2px);
+            -webkit-transform: rotateY(180deg) translateZ(2px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -5534,6 +5552,14 @@
             timelineItems.forEach(item => {
                 observer.observe(item);
 
+                // Robust Hover State Latching: avoids 60fps hover raycast jitter across 3D bounds and child elements
+                item.addEventListener('mouseenter', () => {
+                    item.classList.add('is-hovered');
+                });
+                item.addEventListener('mouseleave', () => {
+                    item.classList.remove('is-hovered');
+                });
+
                 // Auto-resume after 5 seconds when card or "Explore Event" is clicked/tapped
                 let pauseTimer = null;
                 const pauseForFiveSeconds = () => {
@@ -5600,6 +5626,7 @@
                 }, 3000); 
             };
 
+            timelineWrapper.addEventListener('mouseenter', pauseScroll);
             timelineWrapper.addEventListener('touchstart', pauseScroll, {passive: true});
             timelineWrapper.addEventListener('mousedown', pauseScroll);
             timelineWrapper.addEventListener('wheel', pauseScroll, {passive: true});
