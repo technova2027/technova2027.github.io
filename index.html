@@ -1265,233 +1265,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -1501,8 +1498,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -1522,9 +1519,28 @@
             }
 
             .schedule-day-nav {
-                gap: 8px;
-                padding: 6px;
-                margin: 15px 8px 25px 8px;
+                display: flex;
+                gap: 3px;
+                padding: 3px;
+                margin: 10px auto 20px auto;
+                width: calc(100% - 24px);
+                max-width: 360px;
+            }
+            .day-nav-btn {
+                padding: 5px 4px;
+                gap: 4px;
+                flex: 1;
+            }
+            .day-nav-btn .day-dot {
+                display: none;
+            }
+            .day-nav-btn .day-nav-title {
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
+            }
+            .day-nav-btn .day-nav-count {
+                font-size: 0.55rem;
+                padding: 1px 4px;
             }
             .day-nav-btn {
                 padding: 8px 6px;
@@ -1751,233 +1767,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -1987,8 +2000,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -3246,233 +3259,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -3482,8 +3492,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -3503,9 +3513,28 @@
             }
 
             .schedule-day-nav {
-                gap: 8px;
-                padding: 6px;
-                margin: 15px 8px 25px 8px;
+                display: flex;
+                gap: 3px;
+                padding: 3px;
+                margin: 10px auto 20px auto;
+                width: calc(100% - 24px);
+                max-width: 360px;
+            }
+            .day-nav-btn {
+                padding: 5px 4px;
+                gap: 4px;
+                flex: 1;
+            }
+            .day-nav-btn .day-dot {
+                display: none;
+            }
+            .day-nav-btn .day-nav-title {
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
+            }
+            .day-nav-btn .day-nav-count {
+                font-size: 0.55rem;
+                padding: 1px 4px;
             }
             .day-nav-btn {
                 padding: 8px 6px;
@@ -3732,233 +3761,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -3968,8 +3994,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -5568,233 +5594,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -5804,8 +5827,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -5825,9 +5848,28 @@
             }
 
             .schedule-day-nav {
-                gap: 8px;
-                padding: 6px;
-                margin: 15px 8px 25px 8px;
+                display: flex;
+                gap: 3px;
+                padding: 3px;
+                margin: 10px auto 20px auto;
+                width: calc(100% - 24px);
+                max-width: 360px;
+            }
+            .day-nav-btn {
+                padding: 5px 4px;
+                gap: 4px;
+                flex: 1;
+            }
+            .day-nav-btn .day-dot {
+                display: none;
+            }
+            .day-nav-btn .day-nav-title {
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
+            }
+            .day-nav-btn .day-nav-count {
+                font-size: 0.55rem;
+                padding: 1px 4px;
             }
             .day-nav-btn {
                 padding: 8px 6px;
@@ -6054,233 +6096,230 @@
             line-height: 1.25;
         }
 
-        /* --- SCHEDULE DAY NAV SELECTOR CONSOLE --- */
+        /* --- SLEEK COMPACT CYBER DAY SELECTOR CAPSULE --- */
         .schedule-day-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin: 20px auto 35px auto;
-            max-width: 780px;
-            padding: 8px;
-            background: rgba(8, 16, 26, 0.85);
-            backdrop-filter: blur(12px);
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 28px auto;
+            padding: 4px;
+            width: fit-content;
+            max-width: calc(100% - 24px);
+            background: rgba(8, 16, 26, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 229, 255, 0.06);
             position: relative;
             z-index: 20;
         }
 
         .day-nav-btn {
-            flex: 1;
-            position: relative;
-            background: rgba(14, 22, 34, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 6px 12px; flex: 1;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             font-family: 'Orbitron', sans-serif;
             color: #94a3b8;
             outline: none;
+            white-space: nowrap;
         }
 
         .day-nav-btn:hover {
-            border-color: rgba(0, 229, 255, 0.45);
             color: #f1f5f9;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .day-nav-btn .day-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #64748b;
+            transition: all 0.25s ease;
         }
 
         .day-nav-btn .day-nav-title {
-            font-size: 1rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .day-nav-btn .day-nav-title svg {
-            transition: transform 0.3s ease;
-        }
-
-        .day-nav-btn:hover .day-nav-title svg {
-            transform: scale(1.15);
-        }
-
-        .day-nav-btn .day-nav-date {
-            font-size: 0.72rem;
+        .day-nav-btn .day-nav-count {
+            font-size: 0.65rem;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.85;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            transition: all 0.25s ease;
         }
 
-        .day-nav-btn .day-nav-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-top: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        /* Day 1 Active Button (Cyan / Emerald Glow) */
+        /* Day 1 Active Button (Cyber Cyan / Emerald Mint Glow) */
         .day-nav-btn[data-day="day-1"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.12));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 255, 136, 0.12));
             border-color: #00e5ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45), inset 0 0 15px rgba(0, 229, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+        .day-nav-btn[data-day="day-1"].active .day-dot {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
         .day-nav-btn[data-day="day-1"].active .day-nav-title {
             color: #00f0ff;
-            text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
         }
-        .day-nav-btn[data-day="day-1"].active .day-nav-tag {
+        .day-nav-btn[data-day="day-1"].active .day-nav-count {
             background: rgba(0, 229, 255, 0.25);
             color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        /* Day 2 Active Button (Violet / Magenta Glow) */
+        /* Day 2 Active Button (Electric / Cyber Blue Glow) */
         .day-nav-btn[data-day="day-2"].active {
-            background: linear-gradient(135deg, rgba(191, 0, 255, 0.22), rgba(255, 0, 128, 0.15));
-            border-color: #bf00ff;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.24), rgba(0, 195, 255, 0.14));
+            border-color: #0088ff;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(191, 0, 255, 0.45), inset 0 0 15px rgba(191, 0, 255, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(0, 136, 255, 0.45), inset 0 0 10px rgba(0, 136, 255, 0.18);
+        }
+        .day-nav-btn[data-day="day-2"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="day-2"].active .day-nav-title {
-            color: #d946ef;
-            text-shadow: 0 0 12px rgba(191, 0, 255, 0.8);
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
-        .day-nav-btn[data-day="day-2"].active .day-nav-tag {
-            background: rgba(191, 0, 255, 0.28);
-            color: #ff3366;
-            border: 1px solid rgba(255, 51, 102, 0.4);
+        .day-nav-btn[data-day="day-2"].active .day-nav-count {
+            background: rgba(0, 136, 255, 0.28);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.35);
         }
 
-        /* All Active Button */
+        /* All Active Button (Prismatic Cyan-Blue Glow) */
         .day-nav-btn[data-day="all"].active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(191, 0, 255, 0.16));
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(0, 136, 255, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45), inset 0 0 15px rgba(56, 189, 248, 0.2);
-            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.15);
+        }
+        .day-nav-btn[data-day="all"].active .day-dot {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
         }
         .day-nav-btn[data-day="all"].active .day-nav-title {
             color: #38bdf8;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
         }
-        .day-nav-btn[data-day="all"].active .day-nav-tag {
+        .day-nav-btn[data-day="all"].active .day-nav-count {
             background: rgba(56, 189, 248, 0.22);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
 
-        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Neon Violet / Electric Magenta) --- */
+        /* --- DISTINCT DAY 2 EVENT COLOR THEME (Electric Blue / Sapphire Glow) --- */
         .timeline-item[data-day="day-2"] .schedule-card-face {
-            background: rgba(13, 8, 22, 0.96);
-            border-color: rgba(191, 0, 255, 0.38);
+            background: rgba(8, 14, 28, 0.96);
+            border-color: rgba(0, 136, 255, 0.42);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card-front::before {
-            background: linear-gradient(90deg, transparent, #bf00ff, #ffffff, #ff007f, transparent);
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.85);
+            background: linear-gradient(90deg, transparent, #0088ff, #ffffff, #00c3ff, transparent);
+            box-shadow: 0 0 12px rgba(0, 136, 255, 0.85);
         }
 
         .timeline-item[data-day="day-2"] .schedule-icon-badge {
-            background: rgba(191, 0, 255, 0.1);
-            border-color: rgba(191, 0, 255, 0.45);
-            color: #d946ef;
-            box-shadow: 0 0 14px rgba(191, 0, 255, 0.25);
+            background: rgba(0, 136, 255, 0.12);
+            border-color: rgba(0, 136, 255, 0.45);
+            color: #38bdf8;
+            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-hovered .schedule-icon-badge,
         .timeline-item[data-day="day-2"].is-paused .schedule-icon-badge {
-            border-color: #ff007f;
-            color: #ff007f;
-            box-shadow: 0 0 20px rgba(255, 0, 128, 0.55);
+            border-color: #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
         }
 
         .schedule-day-badge.day-2,
         .timeline-item[data-day="day-2"] .schedule-day-badge {
-            background: rgba(191, 0, 255, 0.2);
-            color: #e879f9;
-            border: 1px solid rgba(191, 0, 255, 0.6);
-            box-shadow: 0 0 10px rgba(191, 0, 255, 0.4);
+            background: rgba(0, 136, 255, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(0, 136, 255, 0.6);
+            box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time {
-            color: #ff3366;
-            background: rgba(255, 51, 102, 0.1);
-            border-color: rgba(255, 51, 102, 0.35);
+            color: #38bdf8;
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.35);
         }
 
         .timeline-item[data-day="day-2"] .schedule-time::before {
-            background-color: #ff3366;
-            box-shadow: 0 0 8px #ff3366;
+            background-color: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff;
         }
 
         .timeline-item[data-day="day-2"] .schedule-tagline {
-            color: #f472b6;
+            color: #93c5fd;
         }
 
         .timeline-item[data-day="day-2"] .venue-icon {
-            fill: #d946ef;
+            fill: #38bdf8;
         }
 
         .timeline-item[data-day="day-2"] .card-back-action {
-            background: linear-gradient(135deg, #bf00ff, #ff007f);
+            background: linear-gradient(135deg, #0066ff, #00c3ff);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(191, 0, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 102, 255, 0.45);
         }
 
         .timeline-item[data-day="day-2"] .card-back-action:hover {
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(255, 0, 128, 0.75);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.75);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card,
         .timeline-item[data-day="day-2"].is-paused .schedule-card {
-            box-shadow: 0 0 35px rgba(191, 0, 255, 0.5), 0 0 50px rgba(255, 0, 128, 0.38);
+            box-shadow: 0 0 35px rgba(0, 102, 255, 0.5), 0 0 50px rgba(0, 195, 255, 0.38);
         }
 
         .timeline-item[data-day="day-2"] .schedule-card:hover .schedule-card-face,
         .timeline-item[data-day="day-2"].is-hovered .schedule-card-face,
         .timeline-item[data-day="day-2"].is-paused .schedule-card-face {
-            border-color: rgba(255, 0, 128, 0.65);
+            border-color: rgba(0, 195, 255, 0.65);
         }
 
-        /* Day 2 Laser Stream Branches */
+        /* Day 2 Laser Stream Branches (Electric Blue) */
         .timeline-item[data-day="day-2"].left .timeline-branch {
-            background: linear-gradient(90deg, rgba(191, 0, 255, 0.2), #bf00ff);
-            box-shadow: 0 0 8px rgba(191, 0, 255, 0.65);
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), #0088ff);
+            box-shadow: 0 0 8px rgba(0, 136, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].left .timeline-branch::after {
-            background: linear-gradient(90deg, transparent, #ffffff, #bf00ff);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #bf00ff;
+            background: linear-gradient(90deg, transparent, #ffffff, #0088ff);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #0088ff;
         }
 
         .timeline-item[data-day="day-2"].right .timeline-branch {
-            background: linear-gradient(90deg, #ff007f, rgba(191, 0, 255, 0.2));
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.65);
+            background: linear-gradient(90deg, #00c3ff, rgba(0, 102, 255, 0.2));
+            box-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
         }
         .timeline-item[data-day="day-2"].right .timeline-branch::after {
-            background: linear-gradient(90deg, #ff007f, #ffffff, transparent);
-            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff007f;
+            background: linear-gradient(90deg, #00c3ff, #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00c3ff;
         }
 
         /* Trunk glowing beam adapting to selected day */
@@ -6290,8 +6329,8 @@
         }
 
         .timeline[data-active-day="day-2"]::after {
-            background: linear-gradient(180deg, #bf00ff 0%, #ff007f 50%, #7928ca 100%);
-            box-shadow: 0 0 18px rgba(191, 0, 255, 0.9), 0 0 36px rgba(255, 0, 128, 0.5);
+            background: linear-gradient(180deg, #00c3ff 0%, #0066ff 50%, #1d4ed8 100%);
+            box-shadow: 0 0 18px rgba(0, 195, 255, 0.9), 0 0 36px rgba(0, 102, 255, 0.6);
         }
 
         .timeline-item.filter-hidden {
@@ -6863,30 +6902,22 @@
         <h2 class="section-title">Event <span>Schedule</span></h2>
 
         <!-- Cyber Day Selector Console -->
+        <!-- Cyber Day Selector Capsule -->
         <div class="schedule-day-nav" id="scheduleDayNav">
-            <button type="button" class="day-nav-btn day-nav-btn-day1 active" data-day="day-1" aria-label="Filter Day 1 Events">
-                <span class="day-nav-title">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    DAY 01
-                </span>
-                <span class="day-nav-date">28 JAN 2027</span>
-                <span class="day-nav-tag">8 EVENTS</span>
+            <button type="button" class="day-nav-btn active" data-day="day-1" aria-label="Filter Day 1 Events">
+                <span class="day-dot"></span>
+                <span class="day-nav-title">DAY 1</span>
+                <span class="day-nav-count">8</span>
             </button>
-            <button type="button" class="day-nav-btn day-nav-btn-day2" data-day="day-2" aria-label="Filter Day 2 Events">
-                <span class="day-nav-title">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-                    DAY 02
-                </span>
-                <span class="day-nav-date">29 JAN 2027</span>
-                <span class="day-nav-tag">10 EVENTS</span>
+            <button type="button" class="day-nav-btn" data-day="day-2" aria-label="Filter Day 2 Events">
+                <span class="day-dot"></span>
+                <span class="day-nav-title">DAY 2</span>
+                <span class="day-nav-count">10</span>
             </button>
-            <button type="button" class="day-nav-btn day-nav-btn-all" data-day="all" aria-label="Show All Events">
-                <span class="day-nav-title">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    ALL DAYS
-                </span>
-                <span class="day-nav-date">FULL FESTIVAL</span>
-                <span class="day-nav-tag">18 EVENTS</span>
+            <button type="button" class="day-nav-btn" data-day="all" aria-label="Show All Events">
+                <span class="day-dot"></span>
+                <span class="day-nav-title">ALL DAYS</span>
+                <span class="day-nav-count">18</span>
             </button>
         </div>
 
