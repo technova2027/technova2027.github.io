@@ -720,29 +720,31 @@
         /* Banner Poster in Modal */
         .sheet-poster-wrapper {
             width: 100%;
-            height: 180px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            max-height: 270px;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 16px;
             position: relative;
-            border: 1px solid var(--border-glass);
-            background: #000;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            background: #060a14;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
         }
 
         .sheet-poster-wrapper img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
+            object-fit: contain;
+            background: #060a14;
+            display: block;
         }
 
         .sheet-poster-overlay {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(15, 15, 27, 0.95) 100%);
-            padding: 20px 14px 8px;
+            top: 10px;
+            right: 10px;
+            pointer-events: none;
         }
 
         /* Live Status Hero Box */
@@ -1443,78 +1445,244 @@
         }
     
         /* --- TECHNOVA 3.0 EVENT RULES & MODAL ENHANCEMENTS --- */
-        .prize-matrix-card {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(0, 229, 255, 0.03) 100%);
-            border: 1px solid rgba(255, 215, 0, 0.3) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        /* --- DYNAMIC CYBER PODIUM PRIZE POOL MATRIX --- */
+        .cyber-prize-card {
+            background: linear-gradient(135deg, rgba(16, 24, 44, 0.9) 0%, rgba(8, 14, 28, 0.95) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.35) !important;
+            box-shadow: 0 6px 26px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
         }
 
-        .prize-matrix-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 10px;
+        .prize-header-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        @media (max-width: 480px) {
-            .prize-matrix-grid {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
+        .prize-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .prize-podium-card {
-            border-radius: 12px;
-            padding: 12px 10px;
-            text-align: center;
-            background: rgba(10, 16, 28, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.25s ease;
+        .prize-trophy-icon {
+            font-size: 1.15rem;
+            filter: drop-shadow(0 0 8px #ffd700);
         }
 
-        .prize-podium-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .prize-podium-card.gold {
-            border-color: rgba(255, 215, 0, 0.55);
-            background: linear-gradient(180deg, rgba(255, 215, 0, 0.14) 0%, rgba(10, 16, 28, 0.85) 100%);
-            box-shadow: 0 0 16px rgba(255, 215, 0, 0.15);
-        }
-
-        .prize-podium-card.silver {
-            border-color: rgba(203, 213, 225, 0.5);
-            background: linear-gradient(180deg, rgba(203, 213, 225, 0.12) 0%, rgba(10, 16, 28, 0.85) 100%);
-        }
-
-        .prize-podium-card.bronze {
-            border-color: rgba(245, 158, 11, 0.5);
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, rgba(10, 16, 28, 0.85) 100%);
-        }
-
-        .prize-rank-badge {
+        .prize-main-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.85rem;
             font-weight: 800;
-            letter-spacing: 0.8px;
-            margin-bottom: 5px;
+            letter-spacing: 1px;
+            color: #fff;
+            text-transform: uppercase;
         }
 
-        .prize-podium-card.gold .prize-rank-badge { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
-        .prize-podium-card.silver .prize-rank-badge { color: #e2e8f0; }
-        .prize-podium-card.bronze .prize-rank-badge { color: #fbbf24; }
-
-        .prize-amount {
+        .prize-total-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 178, 0.1);
+            border: 1px solid rgba(0, 255, 178, 0.4);
+            border-radius: 20px;
+            padding: 3px 10px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: #ffffff;
+        }
+
+        .prize-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00ffb2;
+            box-shadow: 0 0 8px #00ffb2;
+            animation: liveBeacon 1.6s ease-in-out infinite;
+        }
+
+        @keyframes liveBeacon {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
+        }
+
+        .total-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #94a3b8;
             letter-spacing: 0.5px;
         }
 
-        .prize-podium-card.gold .prize-amount {
+        .total-val {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #00ffb2;
+            letter-spacing: 0.6px;
+            text-shadow: 0 0 8px rgba(0, 255, 178, 0.4);
+        }
+
+        /* 3-Slot Podium Horizontal Grid */
+        .cyber-prize-podium {
+            display: grid;
+            grid-template-columns: 1fr 1.12fr 1fr;
+            gap: 8px;
+            align-items: flex-end;
+            margin-top: 6px;
+        }
+
+        .podium-tier {
+            position: relative;
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            background: rgba(13, 20, 36, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .podium-tier:hover {
+            transform: translateY(-3px);
+        }
+
+        .podium-rank-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .podium-medal {
+            font-size: 1.2rem;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+
+        .podium-cash {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .podium-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* 1st Place Champion Elevation */
+        .tier-gold {
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.16) 0%, rgba(18, 26, 46, 0.95) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.7);
+            padding: 14px 8px 12px;
+            animation: goldPulse 3.5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes goldPulse {
+            0%, 100% {
+                box-shadow: 0 0 16px rgba(255, 215, 0, 0.22), inset 0 0 12px rgba(255, 215, 0, 0.1);
+                border-color: rgba(255, 215, 0, 0.65);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(255, 215, 0, 0.45), inset 0 0 18px rgba(255, 215, 0, 0.22);
+                border-color: rgba(255, 235, 120, 0.95);
+            }
+        }
+
+        .tier-gold .gold-tag {
+            color: #ffd700;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            letter-spacing: 1.2px;
+            font-size: 0.62rem;
+        }
+
+        .tier-gold .gold-medal {
+            font-size: 1.45rem;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+        }
+
+        .tier-gold .gold-cash {
             color: #ffe57f;
-            text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+            font-size: 1.25rem;
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
+        }
+
+        .tier-gold .gold-sub {
+            color: #ffd700;
+            font-weight: 800;
+        }
+
+        /* 2nd Place Silver */
+        .tier-silver {
+            border-color: rgba(203, 213, 225, 0.45);
+            background: linear-gradient(180deg, rgba(203, 213, 225, 0.12) 0%, rgba(13, 20, 36, 0.85) 100%);
+        }
+        .tier-silver .podium-rank-tag { color: #e2e8f0; }
+        .tier-silver .podium-cash { color: #f8fafc; }
+        .tier-silver .podium-sub { color: #94a3b8; }
+
+        /* 3rd Place Bronze */
+        .tier-bronze {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, rgba(13, 20, 36, 0.85) 100%);
+        }
+        .tier-bronze .podium-rank-tag { color: #f59e0b; }
+        .tier-bronze .podium-cash { color: #fed7aa; }
+        .tier-bronze .podium-sub { color: #d97706; }
+
+        /* Mobile Responsive Podium Optimization */
+        @media (max-width: 480px) {
+            .prize-header-strip {
+                margin-bottom: 8px;
+            }
+            .prize-main-title {
+                font-size: 0.78rem;
+            }
+            .cyber-prize-podium {
+                grid-template-columns: 1fr 1.15fr 1fr;
+                gap: 5px;
+            }
+            .podium-tier {
+                padding: 8px 4px;
+                border-radius: 9px;
+            }
+            .tier-gold {
+                padding: 10px 5px 8px;
+            }
+            .podium-rank-tag {
+                font-size: 0.52rem;
+                letter-spacing: 0.4px;
+            }
+            .tier-gold .gold-tag {
+                font-size: 0.55rem;
+            }
+            .podium-medal {
+                font-size: 1.05rem;
+            }
+            .tier-gold .gold-medal {
+                font-size: 1.25rem;
+            }
+            .podium-cash {
+                font-size: 0.88rem;
+            }
+            .tier-gold .gold-cash {
+                font-size: 1.02rem;
+            }
+            .podium-sub {
+                font-size: 0.48rem;
+            }
         }
 
         /* Rules Container */
@@ -1887,7 +2055,7 @@
                         "venue": "Central Space",
                         "floor": "Central Atrium / Quadrangle",
                         "directions": "Enter through the main porch into the grand central open space exhibition area.",
-                        "poster": "poster (1).jpeg",
+                        "poster": "assets/event_posters/poster_prayukthi.png",
                         "description": "A technology-based project demonstration contest. Projects may involve hardware, software or a combination of both.",
                         "guidelines": "Open to students of all branches; interdisciplinary teams are encouraged.",
                         "prizes": {
@@ -1924,7 +2092,7 @@
                         "venue": "SW Lab 1",
                         "floor": "Computer Block • 1st Floor",
                         "directions": "Take the main staircase of Computer Block to the 1st floor; Software Lab 1 is on the right.",
-                        "poster": "poster (2).jpeg",
+                        "poster": "assets/event_posters/poster_pyquest.png",
                         "description": "An individual Python 3 coding contest. The preliminary round consists of short-answer and outputprediction questions.",
                         "guidelines": "Contest duration is 45 minutes. Only Python 3 may be used.",
                         "prizes": {
@@ -1960,7 +2128,7 @@
                         "venue": "Seminar Hall",
                         "floor": "Main Academic Block • 2nd Floor",
                         "directions": "Climb the central staircase to the 2nd floor, head past the Dean's corridor into Seminar Hall.",
-                        "poster": "poster (3).jpeg",
+                        "poster": "assets/event_posters/poster_execora.png",
                         "description": "A multi-round contest assessing participants' managerial and professional skills.",
                         "guidelines": "The event will have multiple rounds; only selected participants will advance.",
                         "prizes": {
@@ -1993,7 +2161,7 @@
                         "venue": "Main Stage",
                         "floor": "Open Air Auditorium",
                         "directions": "Follow the illuminated neon fest gateway straight to the central Open Air Main Stage.",
-                        "poster": "poster (4).jpeg",
+                        "poster": "assets/event_posters/poster_techvista.png",
                         "description": "A technology-talk event for students studying up to Plus Two level. Talks should focus on Artificial Intelligence, Energy, Agriculture, Health or Environment.",
                         "guidelines": "Each talk must not exceed 7 minutes.",
                         "prizes": {
@@ -2027,7 +2195,7 @@
                         "venue": "Seminar Hall",
                         "floor": "Main Academic Block • 2nd Floor",
                         "directions": "Climb the central staircase to the 2nd floor, head past the Dean's corridor into Seminar Hall.",
-                        "poster": "poster (5).jpeg",
+                        "poster": "assets/event_posters/poster_sci-nova.png",
                         "description": "A science quiz for students from Classes IX to XII, covering basic and contemporary science.",
                         "guidelines": "Students from Classes IX to XII are eligible.",
                         "prizes": {
@@ -2057,7 +2225,7 @@
                         "venue": "SW Lab 2",
                         "floor": "Computer Block • 2nd Floor",
                         "directions": "Ascend to the 2nd floor of Computer Block; Software Lab 2 is the second door on your left.",
-                        "poster": "poster (6).jpeg",
+                        "poster": "assets/event_posters/poster_prompt-2-play.png",
                         "description": "An individual AI-based web game development competition. Participants build a game on a theme announced on the event day, using the provided workstation and internet access.",
                         "guidelines": "Individual participation only.",
                         "prizes": {
@@ -2097,7 +2265,7 @@
                         "venue": "Main Stage",
                         "floor": "Open Air Auditorium",
                         "directions": "Head directly to the central Open Air Main Stage.",
-                        "poster": "poster (7).jpeg",
+                        "poster": "assets/event_posters/poster_mic-drop.png",
                         "description": "A stand-up comedy performance suitable for a college audience.",
                         "guidelines": "Abusive, offensive or inappropriate language is strictly prohibited.",
                         "prizes": {
@@ -2132,7 +2300,7 @@
                         "venue": "Main Stage",
                         "floor": "Open Air Auditorium",
                         "directions": "Main Stage central podium for the executive stress interview & grand finale.",
-                        "poster": "poster (8).jpeg",
+                        "poster": "assets/event_posters/poster_execora-finale.png",
                         "description": "A multi-round contest assessing participants' managerial and professional skills.",
                         "guidelines": "The event will have multiple rounds; only selected participants will advance.",
                         "prizes": {
@@ -2165,7 +2333,7 @@
                         "venue": "Room 204",
                         "floor": "Academic Block • 2nd Floor",
                         "directions": "Take the staircase in the Academic Block to Room 204.",
-                        "poster": "poster (1).jpeg",
+                        "poster": "assets/event_posters/poster_qubix.png",
                         "description": "A science/technology-based project demonstration contest for school students.",
                         "guidelines": "Each team may have a maximum of four members from the same school.",
                         "prizes": {
@@ -2201,7 +2369,7 @@
                         "venue": "Drawing Hall",
                         "floor": "Mechanical Block • 1st Floor",
                         "directions": "Walk past the department library to the spacious Drawing Hall arena.",
-                        "poster": "poster (2).jpeg",
+                        "poster": "assets/event_posters/poster_technobots.png",
                         "description": "A hands-on robotics exhibition for school students to present original robotic creations, demonstrate live functionality and explain the engineering behind their systems.",
                         "guidelines": "Team event with up to four members per team.",
                         "prizes": {
@@ -2233,7 +2401,7 @@
                         "venue": "Language Lab",
                         "floor": "Computer Block • Ground Floor",
                         "directions": "Ground floor corridor of Computer Block, first room on your left.",
-                        "poster": "poster (3).jpeg",
+                        "poster": "assets/event_posters/poster_idea-spark.png",
                         "description": "An idea-pitching contest in which teams present a startup idea.",
                         "guidelines": "Each team may have a maximum of four students.",
                         "prizes": {
@@ -2265,7 +2433,7 @@
                         "venue": "SW Lab 1",
                         "floor": "Computer Block • 1st Floor",
                         "directions": "Computer Block 1st floor, Software Lab 1.",
-                        "poster": "poster (4).jpeg",
+                        "poster": "assets/event_posters/poster_webnova.png",
                         "description": "A website design and development competition requiring participants to create a responsive, interactive website.",
                         "guidelines": "HTML, CSS and JavaScript must all be used.",
                         "prizes": {
@@ -2304,7 +2472,7 @@
                         "venue": "Room 105",
                         "floor": "Academic Block • 1st Floor",
                         "directions": "Academic Block 1st floor, Room 105.",
-                        "poster": "poster (5).jpeg",
+                        "poster": "assets/event_posters/poster_tech-forum.png",
                         "description": "An individual seminar competition where participants present innovative concepts, research, or emerging trends in engineering, science, and technology.",
                         "guidelines": "Each participant may present only one seminar. Topics may cover engineering, science, technology or recent technological developments.",
                         "prizes": {
@@ -2347,7 +2515,7 @@
                         "venue": "Circuit Lab",
                         "floor": "ECE Block • Ground Floor",
                         "directions": "ECE Block Ground floor, enter the Analog and Digital Circuit Design Lab.",
-                        "poster": "poster (6).jpeg",
+                        "poster": "assets/event_posters/poster_cirqstorm.png",
                         "description": "A team-based circuit-making contest. Circuit construction is allotted 45 minutes, followed by 20 minutes for evaluation. A 15-minute preliminary round may be held if applicable.",
                         "guidelines": "Each team must consist of two students from the same college.",
                         "prizes": {
@@ -2388,7 +2556,7 @@
                         "venue": "Main Stage",
                         "floor": "Open Air Auditorium",
                         "directions": "Open Air Auditorium main amphitheatre stage.",
-                        "poster": "poster (7).jpeg",
+                        "poster": "assets/event_posters/poster_fame-mirror.png",
                         "description": "An individual contest in which each participant assumes the role of a real, well-known personality.",
                         "guidelines": "Each participant gets 2 to 3 minutes for the introduction.",
                         "prizes": {
@@ -2423,7 +2591,7 @@
                         "venue": "SW Lab 2",
                         "floor": "Computer Block • 2nd Floor",
                         "directions": "2nd floor of Computer Block into SW Lab 2.",
-                        "poster": "poster (8).jpeg",
+                        "poster": "assets/event_posters/poster_bug-busters.png",
                         "description": "An individual C code-debugging competition. The preliminary round consists of short-answer questions on C syntax and output prediction.",
                         "guidelines": "Participation is strictly individual.",
                         "prizes": {
@@ -2459,7 +2627,7 @@
                         "venue": "Main Stage",
                         "floor": "Open Air Auditorium",
                         "directions": "Open Air Main Stage arena.",
-                        "poster": "poster10.jpeg",
+                        "poster": "assets/event_posters/poster_sparq.png",
                         "description": "An institutional team quiz. Each institution selects one two-member team through an institution-level quiz to represent it at the main quiz.",
                         "guidelines": "Each institution must conduct an institution-level quiz to select one team of two students.",
                         "prizes": {
@@ -2493,7 +2661,7 @@
                         "venue": "Central Space & Online",
                         "floor": "Central Atrium & Remote Terminal",
                         "directions": "Reporting and mentor desks inside the Central Open Atrium and online sync channel.",
-                        "poster": "poster11.jpg",
+                        "poster": "assets/event_posters/poster_solvx.png",
                         "description": "An online team competition in which participants analyse a real-time problem statement and propose an innovative, practical solution with potential for startup development.",
                         "guidelines": "Each team must consist of exactly two students.",
                         "prizes": {
@@ -2984,24 +3152,48 @@
                     </div>
                 </div>
 
-                <!-- 🏆 OFFICIAL PRIZE POOL MATRIX -->
-                <div class="sheet-info-card prize-matrix-card">
-                    <div class="info-card-header">
-                        <span>🏆</span>
-                        <span>OFFICIAL PRIZE POOL</span>
+                <!-- 🏆 DYNAMIC CYBER PODIUM PRIZE MATRIX -->
+                <div class="sheet-info-card cyber-prize-card">
+                    <div class="prize-header-strip">
+                        <div class="prize-title-group">
+                            <span class="prize-trophy-icon">🏆</span>
+                            <span class="prize-main-title">OFFICIAL PRIZE POOL</span>
+                        </div>
+                        <div class="prize-total-chip">
+                            <span class="prize-live-dot"></span>
+                            <span class="total-label">POOL:</span>
+                            <span class="total-val">${(() => {
+                                const p1 = evt.prizes && evt.prizes.first ? parseInt(evt.prizes.first.replace(/[^0-9]/g, ''), 10) || 0 : 2000;
+                                const p2 = evt.prizes && evt.prizes.second ? parseInt(evt.prizes.second.replace(/[^0-9]/g, ''), 10) || 0 : 1500;
+                                const p3 = evt.prizes && evt.prizes.third ? parseInt(evt.prizes.third.replace(/[^0-9]/g, ''), 10) || 0 : 1000;
+                                return '₹' + (p1 + p2 + p3).toLocaleString('en-IN');
+                            })()}</span>
+                        </div>
                     </div>
-                    <div class="prize-matrix-grid">
-                        <div class="prize-podium-card gold">
-                            <div class="prize-rank-badge">🥇 1ST PRIZE</div>
-                            <div class="prize-amount">${evt.prizes ? evt.prizes.first : '₹2,000'}</div>
+                    
+                    <div class="cyber-prize-podium">
+                        <!-- 2ND PLACE (SILVER) -->
+                        <div class="podium-tier tier-silver">
+                            <div class="podium-rank-tag">2ND PLACE</div>
+                            <div class="podium-medal">🥈</div>
+                            <div class="podium-cash">${evt.prizes ? evt.prizes.second : '₹1,500'}</div>
+                            <div class="podium-sub">RUNNER UP</div>
                         </div>
-                        <div class="prize-podium-card silver">
-                            <div class="prize-rank-badge">🥈 2ND PRIZE</div>
-                            <div class="prize-amount">${evt.prizes ? evt.prizes.second : '₹1,500'}</div>
+
+                        <!-- 1ST PLACE (GOLD - ELEVATED CHAMPION PODIUM) -->
+                        <div class="podium-tier tier-gold">
+                            <div class="podium-rank-tag gold-tag">CHAMPION</div>
+                            <div class="podium-medal gold-medal">🥇</div>
+                            <div class="podium-cash gold-cash">${evt.prizes ? evt.prizes.first : '₹2,000'}</div>
+                            <div class="podium-sub gold-sub">1ST PRIZE</div>
                         </div>
-                        <div class="prize-podium-card bronze">
-                            <div class="prize-rank-badge">🥉 3RD PRIZE</div>
-                            <div class="prize-amount">${evt.prizes ? evt.prizes.third : '₹1,000'}</div>
+
+                        <!-- 3RD PLACE (BRONZE) -->
+                        <div class="podium-tier tier-bronze">
+                            <div class="podium-rank-tag">3RD PLACE</div>
+                            <div class="podium-medal">🥉</div>
+                            <div class="podium-cash">${evt.prizes ? evt.prizes.third : '₹1,000'}</div>
+                            <div class="podium-sub">2ND RUNNER UP</div>
                         </div>
                     </div>
                 </div>
