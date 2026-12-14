@@ -1441,7 +1441,271 @@
             font-weight: 700;
             letter-spacing: 0.5px;
         }
-    </style>
+    
+        /* --- TECHNOVA 3.0 EVENT RULES & MODAL ENHANCEMENTS --- */
+        .prize-matrix-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(0, 229, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .prize-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .prize-matrix-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        .prize-podium-card {
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            background: rgba(10, 16, 28, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.25s ease;
+        }
+
+        .prize-podium-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .prize-podium-card.gold {
+            border-color: rgba(255, 215, 0, 0.55);
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.14) 0%, rgba(10, 16, 28, 0.85) 100%);
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.15);
+        }
+
+        .prize-podium-card.silver {
+            border-color: rgba(203, 213, 225, 0.5);
+            background: linear-gradient(180deg, rgba(203, 213, 225, 0.12) 0%, rgba(10, 16, 28, 0.85) 100%);
+        }
+
+        .prize-podium-card.bronze {
+            border-color: rgba(245, 158, 11, 0.5);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, rgba(10, 16, 28, 0.85) 100%);
+        }
+
+        .prize-rank-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            margin-bottom: 5px;
+        }
+
+        .prize-podium-card.gold .prize-rank-badge { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
+        .prize-podium-card.silver .prize-rank-badge { color: #e2e8f0; }
+        .prize-podium-card.bronze .prize-rank-badge { color: #fbbf24; }
+
+        .prize-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .prize-podium-card.gold .prize-amount {
+            color: #ffe57f;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+        }
+
+        /* Rules Container */
+        .rules-card {
+            border-color: rgba(0, 229, 255, 0.3) !important;
+            background: rgba(8, 16, 28, 0.65) !important;
+        }
+
+        .cyber-rules-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .cyber-rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 9px;
+            border-left: 3px solid rgba(0, 229, 255, 0.45);
+            transition: all 0.2s ease;
+        }
+
+        .cyber-rule-item:hover {
+            background: rgba(0, 229, 255, 0.06);
+            border-left-color: #00f0ff;
+        }
+
+        .rule-num-badge {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #00f0ff;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 2px 7px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .rule-text {
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            line-height: 1.45;
+        }
+
+        /* Evaluation Criteria */
+        .eval-card {
+            border-color: rgba(0, 255, 136, 0.25) !important;
+        }
+
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .eval-criterion-pill {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.22);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.35;
+        }
+
+        .eval-check {
+            color: #00ff88;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* Coordinators Card */
+        .coordinators-card {
+            border-color: rgba(56, 189, 248, 0.28) !important;
+        }
+
+        .coordinators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .coordinator-box {
+            background: rgba(8, 14, 24, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .coord-role {
+            font-size: 0.65rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            color: #94a3b8;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .coord-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .coord-phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            color: #00f0ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            width: fit-content;
+            transition: all 0.2s ease;
+        }
+
+        .coord-phone-btn:hover {
+            background: #00f0ff;
+            color: #04070c;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+        }
+
+        .sheet-day-pill {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            letter-spacing: 0.8px;
+            vertical-align: middle;
+        }
+
+        .sheet-day-pill.day-1 {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        .sheet-day-pill.day-2 {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        /* Card Prize Pool Preview */
+        .card-prize-preview {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 6px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .card-prize-preview strong {
+            color: #fff;
+            letter-spacing: 0.3px;
+        }
+
+</style>
     <!-- jsPDF and Official Certificate Engine -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="certificate.js"></script>
@@ -1476,7 +1740,9 @@
 
     <!-- HORIZONTAL FILTER PILLS -->
     <div class="filter-strip" id="filterStrip">
-        <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">⚡ ALL (<span id="countAll">10</span>)</button>
+        <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">⚡ ALL (<span id="countAll">18</span>)</button>
+        <button class="filter-chip" data-filter="day-1" onclick="setFilter('day-1', this)">📅 DAY 1 (<span id="countDay1">8</span>)</button>
+        <button class="filter-chip" data-filter="day-2" onclick="setFilter('day-2', this)">📅 DAY 2 (<span id="countDay2">10</span>)</button>
         <button class="filter-chip" data-filter="ongoing" onclick="setFilter('ongoing', this)">🔥 ONGOING (<span id="countOngoing">0</span>)</button>
         <button class="filter-chip" data-filter="entry" onclick="setFilter('entry', this)">🟢 ENTRY OPEN (<span id="countEntry">0</span>)</button>
         <button class="filter-chip" data-filter="upcoming" onclick="setFilter('upcoming', this)">⏳ UPCOMING (<span id="countUpcoming">0</span>)</button>
@@ -1611,136 +1877,653 @@
         // Master Event Catalogue with Locations, Floor info, Posters, and Timings
         const masterEvents = [
             {
-                id: "glow-craft",
-                name: "Glow Craft",
-                category: "INDIVIDUAL",
-                tagline: "LED Pattern Programming & Arduino Circuitry",
-                time: "10:00 AM - 12:00 PM",
-                venue: "Embedded System Lab",
-                floor: "Main Academic Block • Ground Floor (East Wing)",
-                directions: "Walk past the central open-air atrium, take the ground-floor right corridor straight to Embedded Systems Lab.",
-                poster: "poster (6).jpeg",
-                description: "Design and program dynamic LED choreography using Arduino microcontrollers on spot technical prompts within the given time limit. Hardware kits provided.",
-                guidelines: "Bring your laptop with Arduino IDE pre-installed if possible. Microcontroller development boards and jumper kits will be provided at your desk."
+                        "id": "prayukthi",
+                        "name": "Prayukthi",
+                        "tagline": "The Project Demo Contest",
+                        "category": "TEAM (UP TO 4)",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "10:45 AM",
+                        "venue": "Central Space",
+                        "floor": "Central Atrium / Quadrangle",
+                        "directions": "Enter through the main porch into the grand central open space exhibition area.",
+                        "poster": "poster (1).jpeg",
+                        "description": "A technology-based project demonstration contest. Projects may involve hardware, software or a combination of both.",
+                        "guidelines": "Open to students of all branches; interdisciplinary teams are encouraged.",
+                        "prizes": {
+                                    "first": "₹4,000",
+                                    "second": "₹2,500",
+                                    "third": "₹1,500"
+                        },
+                        "rules": [
+                                    "Open to students of all branches; interdisciplinary teams are encouraged.",
+                                    "Each team may have a maximum of four members.",
+                                    "Teams must bring the equipment and accessories required for their demonstration and must set up and dismantle their exhibits within the allotted time.",
+                                    "Each participant must present a valid College ID or Student ID card.",
+                                    "A participant may be part of only one project entry.",
+                                    "Each team must arrange a project display board or poster and submit a project abstract at the time of registration."
+                        ],
+                        "evaluation": [
+                                    "Innovation and originality",
+                                    "Technical implementation, working prototype and technical knowledge",
+                                    "Feasibility and cost-effectiveness",
+                                    "Potential impact and real-world applicability",
+                                    "Clarity of presentation, demonstration and answers to judges' questions"
+                        ],
+                        "staff": "Renya Raveendran, 9746607323",
+                        "student": "Sidharth Suresh, 9961373945"
             },
             {
-                id: "pixel-clash",
-                name: "Pixel Clash",
-                category: "INDIVIDUAL",
-                tagline: "Creative Digital Poster & Vector Designing",
-                time: "10:00 AM - 11:00 AM",
-                venue: "CABM Lab",
-                floor: "Computer Block • 1st Floor",
-                directions: "Climb the staircase near Computer Technology department and enter the second lab on your left (CABM Lab).",
-                poster: "poster (8).jpeg",
-                description: "Unleash your visual imagination! Design a high-impact festival or technological graphic poster in Photoshop / Canva on a surprise topic revealed on spot.",
-                guidelines: "Internet access provided for assets. Time limit strictly 1 hour. Submission format: JPG/PNG and editable source file."
+                        "id": "pyquest",
+                        "name": "PyQuest",
+                        "tagline": "Python Coding Contest",
+                        "category": "INDIVIDUAL",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "10:45 AM",
+                        "venue": "SW Lab 1",
+                        "floor": "Computer Block • 1st Floor",
+                        "directions": "Take the main staircase of Computer Block to the 1st floor; Software Lab 1 is on the right.",
+                        "poster": "poster (2).jpeg",
+                        "description": "An individual Python 3 coding contest. The preliminary round consists of short-answer and outputprediction questions.",
+                        "guidelines": "Contest duration is 45 minutes. Only Python 3 may be used.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Contest duration is 45 minutes. Only Python 3 may be used.",
+                                    "Only built-in functions and the Python standard library are allowed; external packages such as NumPy and pandas are prohibited.",
+                                    "Code must be original. Mobile phones, internet, AI tools, notes and books are not allowed.",
+                                    "Participants must bring a valid college ID card.",
+                                    "Malpractice or copying results in immediate disqualification.",
+                                    "The top participants in the preliminary round advance to the final round.",
+                                    "Ties are broken by fewer attempts and then by earlier submission time.",
+                                    "The judges' decision is final."
+                        ],
+                        "evaluation": [
+                                    "Accuracy, Code efficiency, Number of attempts, Submission time.",
+                                    "Tie-breaking is based on fewer attempts, followed by earlier submission time."
+                        ],
+                        "staff": "Shaiju K Nair, 98954 36426",
+                        "student": "Hrithik Babu, 94956 00755"
             },
             {
-                id: "trail-blaze",
-                name: "Trail Blaze",
-                category: "GROUP (TEAM)",
-                tagline: "Decode the Clues • Tech Treasure Hunt",
-                time: "10:00 AM - 12:00 PM",
-                venue: "Software Lab 2",
-                floor: "Computer Block • 2nd Floor",
-                directions: "Proceed to the top floor of Computer Block. Initial briefing and terminal unlocking will commence inside Software Lab 2.",
-                poster: "poster (2).jpeg",
-                description: "Decipher encrypted ciphers, hunt secret QR clues across campus landmarks, and race against the clock to unlock the final server flag!",
-                guidelines: "Teams of up to 4 members. Ensure at least one member has an active smartphone with camera QR scanner and mobile data."
+                        "id": "execora",
+                        "name": "ExecORA",
+                        "tagline": "Best Manager Contest (Prelims)",
+                        "category": "INDIVIDUAL",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "10:45 AM",
+                        "venue": "Seminar Hall",
+                        "floor": "Main Academic Block • 2nd Floor",
+                        "directions": "Climb the central staircase to the 2nd floor, head past the Dean's corridor into Seminar Hall.",
+                        "poster": "poster (3).jpeg",
+                        "description": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "guidelines": "The event will have multiple rounds; only selected participants will advance.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "The event will have multiple rounds; only selected participants will advance.",
+                                    "Participants must follow all time limits and coordinators' instructions.",
+                                    "Participants must bring a printed copy of their resume.",
+                                    "Organisers reserve the right to modify the rules or event structure if required."
+                        ],
+                        "evaluation": [
+                                    "Leadership",
+                                    "Communication skills",
+                                    "Decision-making skills"
+                        ],
+                        "staff": "Nazmina M, 99472 58367",
+                        "student": "Rahul C R, 88489 57223"
             },
             {
-                id: "play-villa",
-                name: "Play Villa",
-                category: "SOLO / DUO",
-                tagline: "High-Energy Multiplayer Gaming Arena",
-                time: "10:00 AM - 01:00 PM",
-                venue: "S6 IE Class Room",
-                floor: "Instrumentation Department • Ground Floor",
-                directions: "Located adjacent to the Electronics department quadrangle inside the S6 IE hall.",
-                poster: "poster (3).jpeg",
-                description: "Fast-paced tournament battles, arcade challenges, and crowd gaming vibes. Compete for ultimate bragging rights and spot prizes!",
-                guidelines: "Headphones and controllers permitted for mobile titles. Tournament bracket rules explained before each round."
+                        "id": "techvista",
+                        "name": "TechVista",
+                        "tagline": "Tech Talk for School Students",
+                        "category": "SCHOOL LEVEL",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "11:00 AM",
+                        "venue": "Main Stage",
+                        "floor": "Open Air Auditorium",
+                        "directions": "Follow the illuminated neon fest gateway straight to the central Open Air Main Stage.",
+                        "poster": "poster (4).jpeg",
+                        "description": "A technology-talk event for students studying up to Plus Two level. Talks should focus on Artificial Intelligence, Energy, Agriculture, Health or Environment.",
+                        "guidelines": "Each talk must not exceed 7 minutes.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each talk must not exceed 7 minutes.",
+                                    "Talks may be delivered in Malayalam, English or Hindi.",
+                                    "Slides are mandatory. Short demo videos and props are permitted.",
+                                    "Speakers must present independently and must not read the full speech from paper or phone."
+                        ],
+                        "evaluation": [
+                                    "Clarity and relevance of content",
+                                    "Response to questions",
+                                    "Voice, eye contact and body language",
+                                    "Stage presence"
+                        ],
+                        "staff": "Rivya M, 96459 30121",
+                        "student": "Naisham Naseer, 85908 89829"
             },
             {
-                id: "titan-trials",
-                name: "Titan Trials",
-                category: "GROUP (TEAM)",
-                tagline: "Best Management Team • Corporate Strategy Battle",
-                time: "11:00 AM - 04:00 PM",
-                venue: "Resource Centre",
-                floor: "Central Library Block • 1st Floor",
-                directions: "Enter the Library complex, ascend to the 1st floor conference hall inside Resource Centre.",
-                poster: "poster (7).jpeg",
-                description: "A battle of wits, executive leadership, crisis management, stress interviews, and corporate bidding designed to test real-world acumen.",
-                guidelines: "Formal or smart-casual attire recommended. Multi-stage rounds throughout the day including auction and crisis survival."
+                        "id": "sci-nova",
+                        "name": "Sci-Nova",
+                        "tagline": "Science Quiz for School Students",
+                        "category": "TEAMS OF 2 (SCHOOL)",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "01:30 PM",
+                        "venue": "Seminar Hall",
+                        "floor": "Main Academic Block • 2nd Floor",
+                        "directions": "Climb the central staircase to the 2nd floor, head past the Dean's corridor into Seminar Hall.",
+                        "poster": "poster (5).jpeg",
+                        "description": "A science quiz for students from Classes IX to XII, covering basic and contemporary science.",
+                        "guidelines": "Students from Classes IX to XII are eligible.",
+                        "prizes": {
+                                    "first": "₹2,500",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Students from Classes IX to XII are eligible.",
+                                    "A maximum of two teams may participate from each institution.",
+                                    "Each team must consist of two participants.",
+                                    "Participants must bring their school ID cards.",
+                                    "The quiz master's decision is final in all quiz-related matters."
+                        ],
+                        "evaluation": [],
+                        "staff": "Rajeev P, 94476 87552",
+                        "student": "Vaishna V Kumar, 9946831339"
             },
             {
-                id: "seminar-presentation",
-                name: "Seminar Presentation",
-                category: "INDIVIDUAL",
-                tagline: "Idea Forum • Paper & Innovation Showcase",
-                time: "11:30 AM - 01:30 PM",
-                venue: "Mini Auditorium",
-                floor: "Main Academic Block • 2nd Floor",
-                directions: "Head up the grand staircase to the 2nd floor, opposite the Principal's chamber entrance.",
-                poster: "poster (1).jpeg",
-                description: "Present your technical research, emerging AI paradigms, or engineering breakthroughs before an expert jury with live Q&A.",
-                guidelines: "Maximum 10 slides. 8 minutes presentation + 2 minutes jury questions. Load your PPTX on a pen drive beforehand."
+                        "id": "prompt-2-play",
+                        "name": "Prompt 2 Play",
+                        "tagline": "Game Design Using AI",
+                        "category": "INDIVIDUAL / PAIR",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "01:30 PM",
+                        "venue": "SW Lab 2",
+                        "floor": "Computer Block • 2nd Floor",
+                        "directions": "Ascend to the 2nd floor of Computer Block; Software Lab 2 is the second door on your left.",
+                        "poster": "poster (6).jpeg",
+                        "description": "An individual AI-based web game development competition. Participants build a game on a theme announced on the event day, using the provided workstation and internet access.",
+                        "guidelines": "Individual participation only.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Individual participation only.",
+                                    "Maximum duration is 2 hours from the official start signal to final submission.",
+                                    "Organisers provide a desktop PC with internet access. Personal laptops, external storage drives and mobile devices are not permitted at the workstation.",
+                                    "The exact theme, permitted technologies, mandatory mechanics and technical constraints will be announced immediately before the event.",
+                                    "All code, prompts and assets must be created during the 2-hour event. Pre-built templates, personal code repositories and games started before the event are prohibited.",
+                                    "Publicly accessible generative AI tools may be used for code generation, debugging, game logic, UI design and assets. Participants must use their own accounts and log out before leaving.",
+                                    "Submissions must include a brief log or README listing the AI tools used and key prompts.",
+                                    "Plagiarising complete existing games, copying another participant's work or tampering with system/network configurations results in immediate disqualification.",
+                                    "Save all files in the designated local folder or submit through the official portal before the deadline. Late submissions are not accepted.",
+                                    "Report to the assigned workstation at least 15 minutes before the scheduled start."
+                        ],
+                        "evaluation": [
+                                    "Theme adherence",
+                                    "Playability and fun",
+                                    "Prompt engineering and AI integration",
+                                    "Visual and user-interface polish"
+                        ],
+                        "staff": "Sarang Sukumar A, 94005 47253",
+                        "student": "Sourav Ravi A C, 90741 02624"
             },
             {
-                id: "brain-2-bot",
-                name: "Brain 2 Bot",
-                category: "INDIVIDUAL",
-                tagline: "Smart AI Prompt Engineering & Automation",
-                time: "01:00 PM - 02:00 PM",
-                venue: "Software Lab 1",
-                floor: "Computer Block • 1st Floor",
-                directions: "Enter Computer Block, ascend to the 1st floor; Software Lab 1 is on the immediate right.",
-                poster: "poster10.jpeg",
-                description: "Craft surgical AI prompts to solve multi-layered engineering logic puzzles, generate functional code, and automate complex workflows.",
-                guidelines: "AI tools provided on lab workstations. Participants judged on prompt efficiency, token economy, and solution accuracy."
+                        "id": "mic-drop",
+                        "name": "Mic Drop",
+                        "tagline": "Stand Up Comedy Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "floor": "Open Air Auditorium",
+                        "directions": "Head directly to the central Open Air Main Stage.",
+                        "poster": "poster (7).jpeg",
+                        "description": "A stand-up comedy performance suitable for a college audience.",
+                        "guidelines": "Abusive, offensive or inappropriate language is strictly prohibited.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Abusive, offensive or inappropriate language is strictly prohibited.",
+                                    "Jokes targeting religion, caste, gender or any individual are not allowed.",
+                                    "Content must be decent, respectful and suitable for a college audience.",
+                                    "Props, costumes and other supporting materials are not permitted during the performance."
+                        ],
+                        "evaluation": [
+                                    "Humour and entertainment",
+                                    "Creativity and originality",
+                                    "Presentation and confidence",
+                                    "Audience engagement",
+                                    "Time management"
+                        ],
+                        "staff": "Siraj A, 82812 01582",
+                        "student": "Sudhishna KP, 8590368405"
             },
             {
-                id: "reverse-x",
-                name: "Reverse X",
-                category: "INDIVIDUAL",
-                tagline: "Hardware Disassembly to Schematic Blueprint",
-                time: "01:00 PM - 03:00 PM",
-                venue: "Basic Electronics Lab",
-                floor: "Electronics Block • Ground Floor",
-                directions: "Ground floor of Electronics & Communication wing, next to the workshop corridor.",
-                poster: "poster (5).jpeg",
-                description: "Reverse engineer practical physical electronic circuits, decode mystery components, and sketch the functional schematic diagram.",
-                guidelines: "Multimeters, breadboards, and mystery test circuit boards provided at your workstation."
+                        "id": "execora-finale",
+                        "name": "ExecORA: Grand Finale",
+                        "tagline": "Best Manager Contest (Final Round)",
+                        "category": "FINALISTS ONLY",
+                        "day": "DAY 1 • 28 JAN",
+                        "day_num": 1,
+                        "time": "02:30 PM",
+                        "venue": "Main Stage",
+                        "floor": "Open Air Auditorium",
+                        "directions": "Main Stage central podium for the executive stress interview & grand finale.",
+                        "poster": "poster (8).jpeg",
+                        "description": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "guidelines": "The event will have multiple rounds; only selected participants will advance.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "The event will have multiple rounds; only selected participants will advance.",
+                                    "Participants must follow all time limits and coordinators' instructions.",
+                                    "Participants must bring a printed copy of their resume.",
+                                    "Organisers reserve the right to modify the rules or event structure if required."
+                        ],
+                        "evaluation": [
+                                    "Leadership",
+                                    "Communication skills",
+                                    "Decision-making skills"
+                        ],
+                        "staff": "Nazmina M, 99472 58367",
+                        "student": "Rahul C R, 88489 57223"
             },
             {
-                id: "innosense",
-                name: "InnoSense",
-                category: "GROUP (TEAM)",
-                tagline: "Sensors Make the Sense • IoT Prototyping",
-                time: "02:00 PM - 04:00 PM",
-                venue: "Software Lab",
-                floor: "Computer Block • Ground Floor",
-                directions: "Ground floor lab on the left wing of the Computer Technology complex.",
-                poster: "poster11.jpg",
-                description: "Interface real-world physical sensors (ultrasonic, temperature, light, motion) to build intelligent responsive IoT systems.",
-                guidelines: "Sensor modules and microcontrollers available. Teams of 2 to 3 members."
+                        "id": "qubix",
+                        "name": "QuBiX",
+                        "tagline": "Project Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:00 AM",
+                        "venue": "Room 204",
+                        "floor": "Academic Block • 2nd Floor",
+                        "directions": "Take the staircase in the Academic Block to Room 204.",
+                        "poster": "poster (1).jpeg",
+                        "description": "A science/technology-based project demonstration contest for school students.",
+                        "guidelines": "Each team may have a maximum of four members from the same school.",
+                        "prizes": {
+                                    "first": "₹2,500",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each team may have a maximum of four members from the same school.",
+                                    "Teams must bring the equipment and accessories required for their demonstration and must set up and dismantle their exhibits within the allotted time.",
+                                    "Each participant must present a valid Student ID card.",
+                                    "A participant may be part of only one project entry.",
+                                    "Each team must arrange a project display board or poster and submit a project abstract at the time of registration."
+                        ],
+                        "evaluation": [
+                                    "Innovation and originality",
+                                    "Implementation, working prototype and its knowledge",
+                                    "Feasibility and cost-effectiveness",
+                                    "Potential impact and real-world applicability",
+                                    "Clarity of presentation, demonstration and answers to judges' questions"
+                        ],
+                        "staff": "Renya Raveendran, 9746607323",
+                        "student": "Sidharth Suresh, 9961373945"
             },
             {
-                id: "project-expo",
-                name: "Project Expo",
-                category: "EXHIBITION",
-                tagline: "Interactive All-Day Engineering Capstone Showcase",
-                time: "09:00 AM - 04:00 PM",
-                venue: "S6 EC & CT Class Rooms",
-                floor: "EC & CT Block • 2nd Floor",
-                directions: "Follow the expo signs up to the 2nd floor classrooms of Electronics & Computer Technology.",
-                poster: "poster (4).jpeg",
-                description: "Open public exhibition showcasing working hardware models, embedded robotics, software systems, and AI capstone projects.",
-                guidelines: "Open to all attendees and visitors throughout the day. Interact with project creators and cast your audience vote."
+                        "id": "technobots",
+                        "name": "TechnoBots",
+                        "tagline": "A Robo Demo Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:00 AM",
+                        "venue": "Drawing Hall",
+                        "floor": "Mechanical Block • 1st Floor",
+                        "directions": "Walk past the department library to the spacious Drawing Hall arena.",
+                        "poster": "poster (2).jpeg",
+                        "description": "A hands-on robotics exhibition for school students to present original robotic creations, demonstrate live functionality and explain the engineering behind their systems.",
+                        "guidelines": "Team event with up to four members per team.",
+                        "prizes": {
+                                    "first": "₹2,500",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Team event with up to four members per team.",
+                                    "The robot must be built by the participating students.",
+                                    "Teams must demonstrate the working of their robot during the exhibition.",
+                                    "Every team member should be prepared to explain clearly how the robot works."
+                        ],
+                        "evaluation": [
+                                    "Live demonstration: functionality, stability and execution of the robot",
+                                    "Panel interaction: clarity of explanation, design rationale and ability to answer questions"
+                        ],
+                        "staff": "Sreekanth Prabhakar, 8891669771",
+                        "student": "Reeshma M, 8078302338"
+            },
+            {
+                        "id": "idea-spark",
+                        "name": "Idea Spark",
+                        "tagline": "Startup Idea Presentation Contest",
+                        "category": "TEAMS OF 2-4",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:00 AM",
+                        "venue": "Language Lab",
+                        "floor": "Computer Block • Ground Floor",
+                        "directions": "Ground floor corridor of Computer Block, first room on your left.",
+                        "poster": "poster (3).jpeg",
+                        "description": "An idea-pitching contest in which teams present a startup idea.",
+                        "guidelines": "Each team may have a maximum of four students.",
+                        "prizes": {
+                                    "first": "₹2,500",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each team may have a maximum of four students.",
+                                    "Teams must present their idea through slides within 6 minutes, followed by a brief question-andanswer session."
+                        ],
+                        "evaluation": [
+                                    "Innovation",
+                                    "Startup feasibility",
+                                    "Problem-solving impact",
+                                    "Clarity of presentation"
+                        ],
+                        "staff": "Aneesh A K, 94474 36546",
+                        "student": "Viswajith MV, 7306461559"
+            },
+            {
+                        "id": "webnova",
+                        "name": "WebNova",
+                        "tagline": "Web Designing Contest",
+                        "category": "INDIVIDUAL",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:00 AM",
+                        "venue": "SW Lab 1",
+                        "floor": "Computer Block • 1st Floor",
+                        "directions": "Computer Block 1st floor, Software Lab 1.",
+                        "poster": "poster (4).jpeg",
+                        "description": "A website design and development competition requiring participants to create a responsive, interactive website.",
+                        "guidelines": "HTML, CSS and JavaScript must all be used.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "HTML, CSS and JavaScript must all be used.",
+                                    "Ready-made templates and downloaded website projects are strictly prohibited.",
+                                    "Participants must create their own designs and write their own code.",
+                                    "The website must be user-friendly and responsive on mobile, tablet and desktop.",
+                                    "At least one interactive JavaScript feature must be included.",
+                                    "All buttons, links and navigation must work properly; participants should test the website before submission.",
+                                    "Use only images and icons provided by the organisers.",
+                                    "Organisers may modify the rules if required.",
+                                    "Plagiarism or use of templates will lead to disqualification."
+                        ],
+                        "evaluation": [
+                                    "Design & Visual Appeal",
+                                    "Usability & UX",
+                                    "Technical Execution & Functionality",
+                                    "Creativity & Originality"
+                        ],
+                        "staff": "Ramesh M, 88916 02509",
+                        "student": "Sanay Raj P, 7012002644"
+            },
+            {
+                        "id": "tech-forum",
+                        "name": "Tech-Forum",
+                        "tagline": "Seminar Contest",
+                        "category": "INDIVIDUAL",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:30 AM",
+                        "venue": "Room 105",
+                        "floor": "Academic Block • 1st Floor",
+                        "directions": "Academic Block 1st floor, Room 105.",
+                        "poster": "poster (5).jpeg",
+                        "description": "An individual seminar competition where participants present innovative concepts, research, or emerging trends in engineering, science, and technology.",
+                        "guidelines": "Each participant may present only one seminar. Topics may cover engineering, science, technology or recent technological developments.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each participant may present only one seminar. Topics may cover engineering, science, technology or recent technological developments.",
+                                    "Each presentation is limited to 10 minutes, followed by a suggested 2-minute question-and-answer session.",
+                                    "A warning bell is given at 8 minutes and a final bell at 10 minutes; exceeding the time may result in mark deductions.",
+                                    "PowerPoint or other suitable visual aids may be used.",
+                                    "Presentations must be original; participants should not read directly from slides or notes.",
+                                    "Slides must be clear, informative and technically accurate.",
+                                    "Acknowledge external information, images and diagrams; plagiarism or misrepresentation is prohibited.",
+                                    "Submit the presentation file before the competition and report at the venue at the time specified.",
+                                    "The judges' and organizing committee's decisions are final.",
+                                    "In the event of a tie, the participant with the higher technical-content score receives preference."
+                        ],
+                        "evaluation": [
+                                    "Technical content: accuracy, depth and relevance (30 marks)",
+                                    "Organisation of presentation: introduction, logical sequence and conclusion (10 marks)",
+                                    "Presentation skills: confidence, communication, voice modulation and body language (30 marks)",
+                                    "Visual aids: quality and effective use of slides, diagrams and images (10 marks)",
+                                    "Time management (5 marks)",
+                                    "Question-and-answer session (10 marks)",
+                                    "Originality and acknowledgement of sources (5 marks)"
+                        ],
+                        "staff": "Sugunan M, 99464 88266",
+                        "student": "Yadhu Krishna V V, 9496259649"
+            },
+            {
+                        "id": "cirqstorm",
+                        "name": "CirQstorm",
+                        "tagline": "Circuit Making Contest",
+                        "category": "TEAMS OF 2",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "10:30 AM",
+                        "venue": "Circuit Lab",
+                        "floor": "ECE Block • Ground Floor",
+                        "directions": "ECE Block Ground floor, enter the Analog and Digital Circuit Design Lab.",
+                        "poster": "poster (6).jpeg",
+                        "description": "A team-based circuit-making contest. Circuit construction is allotted 45 minutes, followed by 20 minutes for evaluation. A 15-minute preliminary round may be held if applicable.",
+                        "guidelines": "Each team must consist of two students from the same college.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each team must consist of two students from the same college.",
+                                    "Participants should report 15 minutes before the event. There are no restrictions based on branch or level of study.",
+                                    "Organisers will supply all components, equipment and tools. Participants must bring college ID cards, pens and stationery.",
+                                    "A preliminary round will be conducted if the number of participants exceeds 10.",
+                                    "Internet, AI tools, mobile phones and books are prohibited.",
+                                    "Participants may communicate only with authorised officials and may ask questions only to event volunteers.",
+                                    "Personal tools, equipment, batteries and electronic components are not permitted.",
+                                    "Direct AC mains supply and voltages above 15 V are prohibited.",
+                                    "Participants must avoid damage to equipment through negligence or improper use.",
+                                    "Judges' decision is final; no appeal will be entertained."
+                        ],
+                        "evaluation": [
+                                    "Functionality",
+                                    "Creativity",
+                                    "Design",
+                                    "Completion within the allotted time",
+                                    "Clarity, neatness and correctness of the work"
+                        ],
+                        "staff": "Sukhdev K, 94954 61015",
+                        "student": "Niranjan Acharya, 75109 20070"
+            },
+            {
+                        "id": "fame-mirror",
+                        "name": "Fame Mirror",
+                        "tagline": "Press Conference Imitation Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "11:30 AM",
+                        "venue": "Main Stage",
+                        "floor": "Open Air Auditorium",
+                        "directions": "Open Air Auditorium main amphitheatre stage.",
+                        "poster": "poster (7).jpeg",
+                        "description": "An individual contest in which each participant assumes the role of a real, well-known personality.",
+                        "guidelines": "Each participant gets 2 to 3 minutes for the introduction.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each participant gets 2 to 3 minutes for the introduction.",
+                                    "A query session with the audience and judges' panel will follow.",
+                                    "The organisers will inform participants of their character role in advance.",
+                                    "Offensive or disrespectful remarks are prohibited.",
+                                    "Participants must adhere to the time limits."
+                        ],
+                        "evaluation": [
+                                    "Creativity",
+                                    "Spontaneity",
+                                    "Communication skills",
+                                    "Ability to stay in character"
+                        ],
+                        "staff": "Nithya G R, 95675 42212",
+                        "student": "Shibin P, 8590341231"
+            },
+            {
+                        "id": "bug-busters",
+                        "name": "Bug Busters",
+                        "tagline": "Debugging Contest",
+                        "category": "INDIVIDUAL",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "12:00 PM",
+                        "venue": "SW Lab 2",
+                        "floor": "Computer Block • 2nd Floor",
+                        "directions": "2nd floor of Computer Block into SW Lab 2.",
+                        "poster": "poster (8).jpeg",
+                        "description": "An individual C code-debugging competition. The preliminary round consists of short-answer questions on C syntax and output prediction.",
+                        "guidelines": "Participation is strictly individual.",
+                        "prizes": {
+                                    "first": "₹2,000",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Participation is strictly individual.",
+                                    "Programming language: C",
+                                    "Round 1 (Prelims): 15-minute C syntax and output prediction quiz.",
+                                    "Round 2 (Finals): 45-minute live hands-on code debugging.",
+                                    "Fix the existing bugs (syntax, runtime, and logical) without rewriting the entire program or changing its core algorithm.",
+                                    "Internet access, mobile phones, AI tools, and external notes are strictly prohibited.",
+                                    "Use only the provided IDE and GCC compiler.",
+                                    "Plagiarism, cross-team communication, or tampering with system files leads to immediate disqualification.",
+                                    "Judges' decisions are final."
+                        ],
+                        "evaluation": [
+                                    "Ranked by the number of test cases passed, followed by the fastest submission time."
+                        ],
+                        "staff": "Samyuktha M, 94004 08466",
+                        "student": "Sneha K, 9539910912"
+            },
+            {
+                        "id": "sparq",
+                        "name": "SparQ",
+                        "tagline": "The Quiz Contest",
+                        "category": "TEAMS OF 2",
+                        "day": "DAY 2 • 29 JAN",
+                        "day_num": 2,
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "floor": "Open Air Auditorium",
+                        "directions": "Open Air Main Stage arena.",
+                        "poster": "poster10.jpeg",
+                        "description": "An institutional team quiz. Each institution selects one two-member team through an institution-level quiz to represent it at the main quiz.",
+                        "guidelines": "Each institution must conduct an institution-level quiz to select one team of two students.",
+                        "prizes": {
+                                    "first": "₹2,500",
+                                    "second": "₹1,500",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each institution must conduct an institution-level quiz to select one team of two students.",
+                                    "Each team must have exactly two members from the same institution; members may be from the same or different programmes/departments.",
+                                    "A student may belong to only one team. Team members cannot be changed after registration without written approval from the Institution Coordinator.",
+                                    "Every participant must carry a valid college identity card.",
+                                    "Teams must report at least 15 minutes before the start. Late teams will not be admitted after the written round begins.",
+                                    "Mobile phones, smartwatches, calculators, books, notes, internet and other external aids are prohibited.",
+                                    "Discussion is allowed only between team members. Communication with another team or the audience cancels the question; repeated violation leads to disqualification.",
+                                    "Answers after the time limit will not be considered. The marking scheme and time limit for each round will be announced before that round.",
+                                    "The Quizmaster’s decisions are final and binding."
+                        ],
+                        "evaluation": [],
+                        "staff": "Jeethu Raveendran, 81222 83477",
+                        "student": "Niranjana K, 90744 94700"
+            },
+            {
+                        "id": "solvx",
+                        "name": "SolvX",
+                        "tagline": "From Problem to Solution (Continuous Hackathon)",
+                        "category": "TEAMS (UP TO 4)",
+                        "day": "28 & 29 JAN",
+                        "day_num": 2,
+                        "time": "Continuous Hackathon",
+                        "venue": "Central Space & Online",
+                        "floor": "Central Atrium & Remote Terminal",
+                        "directions": "Reporting and mentor desks inside the Central Open Atrium and online sync channel.",
+                        "poster": "poster11.jpg",
+                        "description": "An online team competition in which participants analyse a real-time problem statement and propose an innovative, practical solution with potential for startup development.",
+                        "guidelines": "Each team must consist of exactly two students.",
+                        "prizes": {
+                                    "first": "₹3,000",
+                                    "second": "₹2,000",
+                                    "third": "₹1,000"
+                        },
+                        "rules": [
+                                    "Each team must consist of exactly two students.",
+                                    "Students from any Polytechnic or Engineering College in India may form a team.",
+                                    "The competition will be conducted entirely online. A real-time problem statement will be announced at the beginning.",
+                                    "Teams must identify and analyse the problem and propose an innovative, practical solution demonstrating technical feasibility, originality and startup potential.",
+                                    "Teams may use sketches, flowcharts, presentations, simulations or prototype demonstrations.",
+                                    "Solutions must be submitted digitally within the stipulated time.",
+                                    "Final presentations and interaction with the judging panel will be conducted online. Both team members must actively participate.",
+                                    "AI tools are permitted, but teams must demonstrate originality and understanding of the proposed solution.",
+                                    "The judging panel's decision is final."
+                        ],
+                        "evaluation": [
+                                    "Problem understanding",
+                                    "Innovation",
+                                    "Technical feasibility",
+                                    "Practical applicability",
+                                    "Startup potential",
+                                    "Presentation"
+                        ],
+                        "staff": "Vinod K, 94476 86003",
+                        "student": "Sneha K, 9539910912"
             }
-        ];
+];
 
         // State Store
         let liveStatusMap = {};
@@ -1920,16 +2703,34 @@
                 totalReported += s.attendees.length;
             });
 
-            document.getElementById('countAll').innerText = masterEvents.length;
-            document.getElementById('countOngoing').innerText = ongoing;
-            document.getElementById('countEntry').innerText = entry;
-            document.getElementById('countUpcoming').innerText = upcoming;
-            document.getElementById('countCompleted').innerText = completed;
+            const day1Count = masterEvents.filter(e => e.day_num === 1).length;
+            const day2Count = masterEvents.filter(e => e.day_num === 2).length;
 
-            document.getElementById('statOngoingCount').innerText = ongoing;
-            document.getElementById('statEntryCount').innerText = entry;
-            document.getElementById('statDoneCount').innerText = completed;
-            document.getElementById('statTotalReported').innerText = totalReported;
+            const cAll = document.getElementById('countAll');
+            const cD1 = document.getElementById('countDay1');
+            const cD2 = document.getElementById('countDay2');
+            const cOng = document.getElementById('countOngoing');
+            const cEnt = document.getElementById('countEntry');
+            const cUpc = document.getElementById('countUpcoming');
+            const cCmp = document.getElementById('countCompleted');
+
+            if (cAll) cAll.innerText = masterEvents.length;
+            if (cD1) cD1.innerText = day1Count;
+            if (cD2) cD2.innerText = day2Count;
+            if (cOng) cOng.innerText = ongoing;
+            if (cEnt) cEnt.innerText = entry;
+            if (cUpc) cUpc.innerText = upcoming;
+            if (cCmp) cCmp.innerText = completed;
+
+            const statOng = document.getElementById('statOngoingCount');
+            const statEnt = document.getElementById('statEntryCount');
+            const statDone = document.getElementById('statDoneCount');
+            const statRep = document.getElementById('statTotalReported');
+
+            if (statOng) statOng.innerText = ongoing;
+            if (statEnt) statEnt.innerText = entry;
+            if (statDone) statDone.innerText = completed;
+            if (statRep) statRep.innerText = totalReported;
         }
 
         // Filter and Search logic
@@ -2008,11 +2809,10 @@
                 const attendeeCount = s.attendees.length;
                 const airportText = getAirportMarqueeText(evt, s, winners);
 
-                // Speed calculation based on text length for a smooth airport scroll
                 const duration = Math.max(14, Math.round(airportText.length / 5.5));
 
                 return `
-                    <div class="event-card ${s.statusClass}" onclick="openEventSheet('${evt.id}')">
+                    <div class="event-card ${s.statusClass}" id="card-${evt.id}" onclick="openEventSheet('${evt.id}')">
                         <div class="card-header-row">
                             <div class="event-title-wrap">
                                 <span class="event-category-pill">${evt.category}</span>
@@ -2022,6 +2822,16 @@
                         </div>
 
                         <p class="card-tagline">${evt.tagline}</p>
+
+                        <!-- Prize Pool Preview -->
+                        <div class="card-prize-preview">
+                            <span>🏆 PRIZE:</span>
+                            <strong>${evt.prizes ? evt.prizes.first : '₹2,000'}</strong>
+                            <span style="opacity:0.65;">(1st)</span>
+                            <span style="opacity:0.4;">•</span>
+                            <span>${evt.prizes ? evt.prizes.second : '₹1,500'}</span>
+                            <span style="opacity:0.65;">(2nd)</span>
+                        </div>
 
                         <!-- Airport Departure Marquee Strip -->
                         <div class="airport-ticker-strip ${s.pillClass}">
@@ -2047,7 +2857,7 @@
                             <div class="meta-chip">
                                 <span class="meta-chip-icon">🕒</span>
                                 <div class="meta-chip-content">
-                                    <span class="meta-chip-label">SCHEDULED TIME</span>
+                                    <span class="meta-chip-label">TIME & DAY</span>
                                     <span class="meta-chip-val highlight-time">${evt.time}</span>
                                 </div>
                             </div>
@@ -2055,11 +2865,11 @@
 
                         <div class="card-footer-row">
                             <div class="attendee-count-badge">
-                                <span>👥</span>
-                                <span><strong>${attendeeCount}</strong> Reported</span>
+                                <span>📅</span>
+                                <span><strong>${evt.day}</strong></span>
                             </div>
                             <div class="tap-action-hint">
-                                <span>TAP FOR DIRECTIONS</span>
+                                <span>VIEW RULES & DETAILS</span>
                                 <span>→</span>
                             </div>
                         </div>
@@ -2128,18 +2938,24 @@
                 `;
             }
 
+            const isDay1 = (evt.day_num === 1);
+            const dayClass = isDay1 ? 'day-1' : 'day-2';
+
             sheetBody.innerHTML = `
                 <div class="sheet-header">
                     <div>
-                        <div class="sheet-category">${evt.category}</div>
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+                            <span class="sheet-category">${evt.category}</span>
+                            <span class="sheet-day-pill ${dayClass}">${evt.day}</span>
+                        </div>
                         <h2 class="sheet-title">${evt.name}</h2>
                     </div>
-                    <button class="sheet-close-btn" onclick="closeEventSheet()">✕</button>
+                    <button class="sheet-close-btn" onclick="closeEventSheet()" aria-label="Close dialog">✕</button>
                 </div>
 
                 <!-- Event Poster Banner -->
                 <div class="sheet-poster-wrapper">
-                    <img src="${encodeURI(evt.poster)}" alt="${evt.name}" onerror="this.src='synapse-poster.jpeg'">
+                    <img src="${encodeURI(evt.poster)}" alt="${evt.name}" onerror="this.src='poster (1).jpeg'">
                     <div class="sheet-poster-overlay">
                         <span class="status-pill ${s.pillClass}">${s.pillText}</span>
                     </div>
@@ -2168,7 +2984,29 @@
                     </div>
                 </div>
 
-                <!-- LOCATION & VENUE DETAILS (CLICK REQUIREMENT) -->
+                <!-- 🏆 OFFICIAL PRIZE POOL MATRIX -->
+                <div class="sheet-info-card prize-matrix-card">
+                    <div class="info-card-header">
+                        <span>🏆</span>
+                        <span>OFFICIAL PRIZE POOL</span>
+                    </div>
+                    <div class="prize-matrix-grid">
+                        <div class="prize-podium-card gold">
+                            <div class="prize-rank-badge">🥇 1ST PRIZE</div>
+                            <div class="prize-amount">${evt.prizes ? evt.prizes.first : '₹2,000'}</div>
+                        </div>
+                        <div class="prize-podium-card silver">
+                            <div class="prize-rank-badge">🥈 2ND PRIZE</div>
+                            <div class="prize-amount">${evt.prizes ? evt.prizes.second : '₹1,500'}</div>
+                        </div>
+                        <div class="prize-podium-card bronze">
+                            <div class="prize-rank-badge">🥉 3RD PRIZE</div>
+                            <div class="prize-amount">${evt.prizes ? evt.prizes.third : '₹1,000'}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOCATION & VENUE DETAILS -->
                 <div class="sheet-info-card">
                     <div class="info-card-header">
                         <span>📍</span>
@@ -2181,27 +3019,101 @@
                     </div>
                 </div>
 
-                <!-- SCHEDULED TIME (CLICK REQUIREMENT) -->
+                <!-- SCHEDULED TIME -->
                 <div class="sheet-info-card">
                     <div class="info-card-header">
                         <span>🕒</span>
-                        <span>SCHEDULED TIME</span>
+                        <span>SCHEDULED TIME & DATE</span>
                     </div>
                     <div class="time-display-big">${evt.time}</div>
                     <div class="time-state-tag">
-                        ${s.completed ? '✅ Concluded' : s.started ? '⚡ Currently in progress' : s.entry ? '🟢 Reporting in progress' : '⏳ Scheduled for today'}
+                        📅 <strong>${evt.day}</strong> • ${s.completed ? '✅ Concluded' : s.started ? '⚡ Currently in progress' : s.entry ? '🟢 Reporting in progress' : '⏳ Scheduled for event days'}
                     </div>
                 </div>
 
-                <!-- EVENT OVERVIEW & RULES -->
+                <!-- EVENT OVERVIEW -->
                 <div class="sheet-info-card">
                     <div class="info-card-header">
                         <span>📝</span>
                         <span>EVENT OVERVIEW</span>
                     </div>
-                    <p style="font-size:0.85rem; color:#eee; line-height:1.4; margin-bottom:8px;">${evt.description}</p>
-                    <p style="font-size:0.78rem; color:#aaa; line-height:1.3; font-style:italic;">⚠️ ${evt.guidelines}</p>
+                    <p style="font-size:0.88rem; color:#e2e8f0; line-height:1.45; margin-bottom:8px;">${evt.description}</p>
+                    <p style="font-size:0.8rem; color:#94a3b8; line-height:1.35; font-style:italic;">⚠️ ${evt.guidelines}</p>
                 </div>
+
+                <!-- 📜 OFFICIAL COMPETITION RULES -->
+                <div class="sheet-info-card rules-card">
+                    <div class="info-card-header">
+                        <span>📜</span>
+                        <span>OFFICIAL COMPETITION RULES</span>
+                    </div>
+                    ${evt.rules && evt.rules.length > 0 ? `
+                        <ul class="cyber-rules-list">
+                            ${evt.rules.map((rule, idx) => `
+                                <li class="cyber-rule-item">
+                                    <span class="rule-num-badge">${String(idx + 1).padStart(2, '0')}</span>
+                                    <span class="rule-text">${rule}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    ` : `
+                        <p style="font-size:0.85rem; color:#94a3b8; font-style:italic;">College ID card required. Standard Technova 3.0 fest regulations apply.</p>
+                    `}
+                </div>
+
+                <!-- ⚖️ EVALUATION CRITERIA -->
+                ${evt.evaluation && evt.evaluation.length > 0 ? `
+                    <div class="sheet-info-card eval-card">
+                        <div class="info-card-header">
+                            <span>⚖️</span>
+                            <span>JUDGING & EVALUATION CRITERIA</span>
+                        </div>
+                        <div class="eval-grid">
+                            ${evt.evaluation.map(crit => `
+                                <div class="eval-criterion-pill">
+                                    <span class="eval-check">✓</span>
+                                    <span>${crit}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- 📞 EVENT COORDINATORS -->
+                ${(evt.staff || evt.student) ? `
+                    <div class="sheet-info-card coordinators-card">
+                        <div class="info-card-header">
+                            <span>📞</span>
+                            <span>EVENT COORDINATORS (DIRECT CONTACT)</span>
+                        </div>
+                        <div class="coordinators-grid">
+                            ${evt.staff ? `
+                                <div class="coordinator-box">
+                                    <div>
+                                        <div class="coord-role">FACULTY IN-CHARGE</div>
+                                        <div class="coord-name">${evt.staff.split(',')[0]}</div>
+                                    </div>
+                                    <a href="tel:${(evt.staff.split(',')[1] || '').replace(/[^0-9+]/g, '')}" class="coord-phone-btn">
+                                        <span>📞</span>
+                                        <span>${(evt.staff.split(',')[1] || '').trim()}</span>
+                                    </a>
+                                </div>
+                            ` : ''}
+                            ${evt.student ? `
+                                <div class="coordinator-box">
+                                    <div>
+                                        <div class="coord-role">STUDENT CONVENOR</div>
+                                        <div class="coord-name">${evt.student.split(',')[0]}</div>
+                                    </div>
+                                    <a href="tel:${(evt.student.split(',')[1] || '').replace(/[^0-9+]/g, '')}" class="coord-phone-btn">
+                                        <span>📞</span>
+                                        <span>${(evt.student.split(',')[1] || '').trim()}</span>
+                                    </a>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                ` : ''}
 
                 <!-- WINNERS / ATTENDEES -->
                 ${winnersHtml}
@@ -2209,7 +3121,7 @@
 
                 <!-- ACTIONS -->
                 <div class="sheet-btn-row">
-                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('TECHNOVA 3.0 Live Status: ' + evt.name + ' happening at ' + evt.venue + ' (' + evt.time + '). Check live status: ' + window.location.origin + '/events.html')}" target="_blank" class="action-btn-secondary">
+                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('TECHNOVA 3.0: ' + evt.name + ' (' + evt.tagline + ') happening at ' + evt.venue + ' on ' + evt.day + '. First Prize: ' + (evt.prizes ? evt.prizes.first : '') + '! Check rules: ' + window.location.origin + '/events.html?event=' + evt.id)}" target="_blank" class="action-btn-secondary">
                         <span>📤</span>
                         <span>SHARE</span>
                     </a>
@@ -2261,6 +3173,22 @@
             const mobileParam = urlParams.get('mobile') || urlParams.get('phone');
             if (mobileParam || urlParams.get('cert') === '1' || window.location.hash === '#certificate' || window.location.hash === '#certificates') {
                 openCertModal(mobileParam || '');
+            }
+
+            // Auto-open event rules modal if linked with ?event= or #<event-id>
+            const eventParam = urlParams.get('event') || (window.location.hash ? window.location.hash.replace('#', '') : null);
+            if (eventParam && eventParam !== 'certificate' && eventParam !== 'certificates') {
+                const cleanParam = eventParam.trim().toLowerCase();
+                const targetEvt = masterEvents.find(e => e.id.toLowerCase() === cleanParam || e.name.toLowerCase() === cleanParam);
+                if (targetEvt) {
+                    setTimeout(() => {
+                        openEventSheet(targetEvt.id);
+                        const cardEl = document.getElementById(`card-${targetEvt.id}`);
+                        if (cardEl) {
+                            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }, 200);
+                }
             }
         });
 

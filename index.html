@@ -1272,9 +1272,10 @@
             justify-content: center;
             gap: 6px;
             margin: 14px auto 28px auto;
-            padding: 4px;
+            padding: 5px;
             width: fit-content;
-            max-width: calc(100% - 24px);
+            min-width: 220px;
+            max-width: 280px;
             background: rgba(8, 16, 26, 0.88);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 229, 255, 0.22);
@@ -6907,20 +6908,12 @@
             <button type="button" class="day-nav-btn active" data-day="day-1" aria-label="Filter Day 1 Events">
                 <span class="day-dot"></span>
                 <span class="day-nav-title">DAY 1</span>
-                <span class="day-nav-count">8</span>
             </button>
             <button type="button" class="day-nav-btn" data-day="day-2" aria-label="Filter Day 2 Events">
                 <span class="day-dot"></span>
                 <span class="day-nav-title">DAY 2</span>
-                <span class="day-nav-count">10</span>
-            </button>
-            <button type="button" class="day-nav-btn" data-day="all" aria-label="Show All Events">
-                <span class="day-dot"></span>
-                <span class="day-nav-title">ALL DAYS</span>
-                <span class="day-nav-count">18</span>
             </button>
         </div>
-
         <div class="swipe-indicator d-md-none">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
             <span>Swipe Horizontally</span>
@@ -6949,7 +6942,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=prayukthi" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -6973,7 +6966,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 SW Lab 1
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=pyquest" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -6997,7 +6990,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=execora" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7021,7 +7014,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=techvista" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7045,7 +7038,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=sci-nova" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7069,7 +7062,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 SW Lab 2
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=prompt-2-play" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7093,7 +7086,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=mic-drop" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7117,7 +7110,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=execora-finale" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7141,7 +7134,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=qubix" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7165,7 +7158,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=technobots" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7189,7 +7182,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=idea-spark" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7213,7 +7206,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 SW Lab 1
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=webnova" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7237,7 +7230,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=tech-forum" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7261,7 +7254,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Circuits Lab
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=cirqstorm" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7285,7 +7278,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=fame-mirror" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7309,7 +7302,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 SW Lab 2
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=bug-busters" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7333,7 +7326,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=sparq" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -7357,7 +7350,7 @@
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space & Online
                             </div>
-                            <a href="events.html" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                            <a href="events.html?event=solvx" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
                     </div>
                 </div>
