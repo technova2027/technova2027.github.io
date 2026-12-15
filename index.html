@@ -6662,10 +6662,20 @@
         }
 
         /* --- BULLETPROOF EXPLORE EVENT BUTTON & CARD HIT-TESTING --- */
+        .schedule-card-front {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .schedule-venue {
+            margin-bottom: 2px !important;
+        }
+
         .card-back-action {
             position: relative !important;
             z-index: 9999 !important;
-            transform: translateZ(40px) !important;
+            transform: none !important;
+            -webkit-transform: none !important;
             pointer-events: auto !important;
             cursor: pointer !important;
             display: inline-flex !important;
@@ -6694,10 +6704,14 @@
         }
 
         @media (max-width: 480px) {
+            .schedule-venue {
+                margin-bottom: 2px !important;
+                font-size: 0.82rem !important;
+            }
             .card-back-action {
-                padding: 7px 14px !important;
+                padding: 6px 14px !important;
                 font-size: 0.72rem !important;
-                margin-top: 8px !important;
+                margin-top: 10px !important;
             }
         }
     
