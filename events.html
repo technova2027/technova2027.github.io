@@ -722,14 +722,21 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             height: auto;
-            max-height: 270px;
+            max-height: 420px;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 16px;
             position: relative;
-            border: 1px solid rgba(0, 229, 255, 0.25);
+            border: 1px solid rgba(0, 229, 255, 0.35);
             background: #060a14;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.65);
+            cursor: zoom-in;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .sheet-poster-wrapper:hover {
+            border-color: rgba(0, 229, 255, 0.7);
+            box-shadow: 0 8px 36px rgba(0, 229, 255, 0.25);
         }
 
         .sheet-poster-wrapper img {
@@ -738,13 +745,117 @@
             object-fit: contain;
             background: #060a14;
             display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .sheet-poster-wrapper:hover img {
+            transform: scale(1.015);
         }
 
         .sheet-poster-overlay {
             position: absolute;
             top: 10px;
             right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             pointer-events: none;
+        }
+
+        .poster-enlarge-pill {
+            background: rgba(4, 7, 12, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.6);
+            color: #00ffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            pointer-events: auto;
+        }
+
+        /* Lightbox Fullscreen Poster Viewer */
+        .poster-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 14, 0.96);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .poster-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .poster-lightbox img {
+            max-width: min(1100px, 94vw);
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            box-shadow: 0 0 50px rgba(0, 229, 255, 0.3), 0 20px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.95);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .poster-lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 1.3rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            transition: all 0.2s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--pink);
+            border-color: var(--pink);
+            transform: scale(1.1);
+        }
+
+        @media (min-width: 768px) {
+            .bottom-sheet {
+                left: 50% !important;
+                transform: translate(-50%, 100%) !important;
+                width: min(840px, 92vw) !important;
+                max-height: 90vh !important;
+                border-radius: 24px 24px 0 0 !important;
+                box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 229, 255, 0.2) !important;
+            }
+            .bottom-sheet.active {
+                transform: translate(-50%, 0) !important;
+            }
+            .sheet-poster-wrapper {
+                max-height: 440px !important;
+            }
         }
 
         /* Live Status Hero Box */
@@ -1644,6 +1755,19 @@
 
         /* Mobile Responsive Podium Optimization */
         @media (max-width: 480px) {
+            .sheet-poster-wrapper {
+                max-height: 250px;
+                margin-left: -18px;
+                margin-right: -18px;
+                width: calc(100% + 36px);
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+            }
+            .poster-enlarge-pill {
+                font-size: 0.54rem;
+                padding: 4px 7px;
+            }
             .prize-header-strip {
                 margin-bottom: 8px;
             }
@@ -1962,6 +2086,12 @@
         <div class="sheet-scroll-body" id="sheetBodyContent">
             <!-- Injected dynamically on tap -->
         </div>
+    </div>
+
+    <!-- POSTER LIGHTBOX FULLSCREEN MODAL -->
+    <div id="posterLightbox" class="poster-lightbox" onclick="closeFullscreenPoster()">
+        <button class="lightbox-close" onclick="closeFullscreenPoster()" aria-label="Close Fullscreen Poster">✕</button>
+        <img id="lightboxImg" src="" alt="Full Event Poster" onclick="event.stopPropagation()">
     </div>
 
     <!-- CERTIFICATE DOWNLOAD MODAL -->
@@ -3067,6 +3197,39 @@
             document.body.style.overflow = '';
         }
 
+        // Open & Close Fullscreen Poster Lightbox
+        function openFullscreenPoster(imgUrl) {
+            const lb = document.getElementById('posterLightbox');
+            const img = document.getElementById('lightboxImg');
+            if (lb && img && imgUrl) {
+                img.src = imgUrl;
+                lb.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeFullscreenPoster() {
+            const lb = document.getElementById('posterLightbox');
+            if (lb) {
+                lb.classList.remove('active');
+                if (!document.getElementById('eventSheet').classList.contains('active')) {
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+
+        // Close lightbox or sheet on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const lb = document.getElementById('posterLightbox');
+                if (lb && lb.classList.contains('active')) {
+                    closeFullscreenPoster();
+                } else if (document.getElementById('eventSheet').classList.contains('active')) {
+                    closeEventSheet();
+                }
+            }
+        });
+
         // Populate Modal Details
         function populateSheetModal(evt) {
             const s = getEventStatus(evt);
@@ -3122,10 +3285,11 @@
                 </div>
 
                 <!-- Event Poster Banner -->
-                <div class="sheet-poster-wrapper">
+                <div class="sheet-poster-wrapper" onclick="openFullscreenPoster('${encodeURI(evt.poster)}')" title="Tap or click to enlarge poster">
                     <img src="${encodeURI(evt.poster)}" alt="${evt.name}" onerror="this.src='poster (1).jpeg'">
                     <div class="sheet-poster-overlay">
                         <span class="status-pill ${s.pillClass}">${s.pillText}</span>
+                        <span class="poster-enlarge-pill">🔍 TAP TO ENLARGE</span>
                     </div>
                 </div>
 

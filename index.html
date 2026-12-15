@@ -1085,6 +1085,7 @@
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
             transition: 0.3s;
             z-index: 4;
+            pointer-events: none !important;
         }
 
         .schedule-card-back::before {
@@ -3080,6 +3081,7 @@
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
             transition: 0.3s;
             z-index: 4;
+            pointer-events: none !important;
         }
 
         .schedule-card-back::before {
@@ -5415,6 +5417,7 @@
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
             transition: 0.3s;
             z-index: 4;
+            pointer-events: none !important;
         }
 
         .schedule-card-back::before {
@@ -6655,6 +6658,46 @@
             .footer-bottom {
                 flex-direction: column;
                 text-align: center;
+            }
+        }
+
+        /* --- BULLETPROOF EXPLORE EVENT BUTTON & CARD HIT-TESTING --- */
+        .card-back-action {
+            position: relative !important;
+            z-index: 9999 !important;
+            transform: translateZ(40px) !important;
+            pointer-events: auto !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin-top: 12px !important;
+            padding: 8px 18px !important;
+            font-size: 0.8rem !important;
+            font-weight: 900 !important;
+            letter-spacing: 0.5px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: rgba(0, 255, 136, 0.3) !important;
+        }
+
+        .timeline-item[data-day="day-2"] .card-back-action {
+            box-shadow: 0 0 16px rgba(0, 195, 255, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        }
+
+        .schedule-card {
+            cursor: pointer !important;
+            touch-action: manipulation !important;
+        }
+
+        @media (max-width: 480px) {
+            .card-back-action {
+                padding: 7px 14px !important;
+                font-size: 0.72rem !important;
+                margin-top: 8px !important;
             }
         }
     
@@ -8176,13 +8219,72 @@
                     resumeCard();
                 });
 
-                // Trigger 5-second pause on click or mobile tap
-                item.addEventListener('click', () => {
-                    pauseCard(5000);
-                });
-                item.addEventListener('touchend', () => {
+                // Freeze card immediately on pointerdown/touchstart so it doesn't drift during tap
+                item.addEventListener('pointerdown', () => {
                     pauseCard(5000);
                 }, { passive: true });
+
+                // Instant 100% reliable navigation on clicking action button or entire card
+                const actionLink = item.querySelector('.card-back-action');
+                const targetUrl = actionLink ? actionLink.getAttribute('href') : null;
+
+                if (targetUrl) {
+                    item.style.cursor = 'pointer';
+
+                    let touchStartX = 0;
+                    let touchStartY = 0;
+                    let isTouchScroll = false;
+
+                    item.addEventListener('touchstart', (e) => {
+                        if (e.touches && e.touches[0]) {
+                            touchStartX = e.touches[0].clientX;
+                            touchStartY = e.touches[0].clientY;
+                            isTouchScroll = false;
+                        }
+                        pauseCard(5000);
+                    }, { passive: true });
+
+                    item.addEventListener('touchmove', (e) => {
+                        if (e.touches && e.touches[0]) {
+                            const dx = Math.abs(e.touches[0].clientX - touchStartX);
+                            const dy = Math.abs(e.touches[0].clientY - touchStartY);
+                            if (dx > 12 || dy > 12) {
+                                isTouchScroll = true;
+                            }
+                        }
+                    }, { passive: true });
+
+                    item.addEventListener('touchend', (e) => {
+                        if (!isTouchScroll) {
+                            e.preventDefault();
+                            window.location.href = targetUrl;
+                        }
+                    });
+
+                    item.addEventListener('click', () => {
+                        window.location.href = targetUrl;
+                    });
+
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            window.location.href = targetUrl;
+                        }
+                    });
+
+                    if (actionLink) {
+                        actionLink.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.location.href = targetUrl;
+                        });
+                        actionLink.addEventListener('touchend', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.location.href = targetUrl;
+                        });
+                    }
+                }
             });
 
             // Ensure cards resume when navigating back from events page or visibility change
