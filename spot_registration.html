@@ -2198,10 +2198,35 @@
                                 </div>
                             </div>
 
+                            <!-- Live Registration Desk Counter Fee Card -->
+                            <div class="counter-payment-summary-card mb-3 p-3 rounded" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.12) 0%, rgba(0, 229, 255, 0.08) 100%); border: 1.5px solid rgba(255, 193, 7, 0.45); box-shadow: 0 0 25px rgba(255, 193, 7, 0.18);">
+                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="badge bg-warning text-dark fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.68rem; letter-spacing:0.5px;">
+                                                <i class="fas fa-hand-holding-usd me-1"></i> DESK PAYMENT
+                                            </span>
+                                            <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.85rem; letter-spacing:0.5px;">
+                                                TOTAL AMOUNT TO PAY AT COUNTER
+                                            </span>
+                                        </div>
+                                        <div class="text-secondary small mt-1" id="termsCounterFeeNote" style="font-size:0.76rem;">
+                                            <i class="fas fa-info-circle text-warning me-1"></i> ₹50 × <span id="termsCountNum" class="text-white fw-bold">0</span> event(s) • Pay at college registration counter on event day
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end w-100 w-sm-auto pt-1 pt-sm-0">
+                                        <div class="d-inline-flex align-items-center gap-1 px-3 py-2 rounded" style="background: rgba(255, 193, 7, 0.18); border: 1.5px solid #ffc107; box-shadow: 0 0 15px rgba(255, 193, 7, 0.35);">
+                                            <span class="text-warning small fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.75rem;">PAY:</span>
+                                            <span class="text-white fw-bolder" id="termsTotalFee" style="font-family:'Orbitron', sans-serif; font-size:1.4rem; color:#ffd700 !important; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);">
+                                                ₹0
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="terms-container">
                                 <ul class="terms-list">
-                                    <li>Students can participate in Multiple events across different time slots.</li>
-                                    <li>Registration fee of ₹50 per event to be paid at the Registration Desk on event day.</li>
                                     <li>Ensure all registration details are correct; registration fee is non-refundable.</li>
                                     <li>In case of simultaneous event schedules, participants pick any one event for that time slot.</li>
                                     <li>For team/group events, only the Team Leader needs to register on behalf of the team.</li>
@@ -3097,6 +3122,13 @@
                     `;
                 }).join('');
             }
+
+            // Update Live Counter Fee calculation
+            const fee = selected.length * 50;
+            const termsCountEl = document.getElementById('termsCountNum');
+            const termsTotalEl = document.getElementById('termsTotalFee');
+            if (termsCountEl) termsCountEl.textContent = selected.length;
+            if (termsTotalEl) termsTotalEl.textContent = `₹${fee}`;
 
             document.getElementById('eventSection').style.display = 'none';
             document.getElementById('termsSection').style.display = 'block';

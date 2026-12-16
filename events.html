@@ -2786,7 +2786,7 @@
                         "tagline": "From Problem to Solution (Continuous Hackathon)",
                         "category": "TEAMS (UP TO 4)",
                         "day": "28 & 29 JAN",
-                        "day_num": 2,
+                        "day_num": "continuous",
                         "time": "Continuous Hackathon",
                         "venue": "Central Space & Online",
                         "floor": "Central Atrium & Remote Terminal",
@@ -3037,6 +3037,8 @@
                 const s = getEventStatus(evt);
 
                 // Tab Filter
+                if (activeFilter === 'day-1' && evt.day_num !== 1) return false;
+                if (activeFilter === 'day-2' && evt.day_num !== 2) return false;
                 if (activeFilter === 'ongoing' && !s.started) return false;
                 if (activeFilter === 'entry' && (!s.entry || s.started || s.completed)) return false;
                 if (activeFilter === 'completed' && !s.completed) return false;
