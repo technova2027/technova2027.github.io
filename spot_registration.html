@@ -591,13 +591,514 @@
 
         .btn-submit { display: block; }
 
+        /* --- HIGH-TECH CYBER DELEGATE PASS / SUCCESS SCREEN --- */
         #successWrapper {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: var(--background-dark); z-index: 999999;
-            display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 7, 12, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 999999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .success-card { background: rgba(8, 16, 24, 0.9); border: 2px solid var(--poster-cyan); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
+        .success-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(10, 20, 32, 0.95) 0%, rgba(5, 12, 18, 0.98) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            padding: 36px 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 760px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 229, 255, 0.22);
+            margin: auto;
+            color: #ffffff;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Top Status Bar */
+        .success-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .techfest-brand-pill {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #00e5ff;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .status-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00ff88;
+            animation: dotPulse 1.4s infinite ease-in-out;
+        }
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        /* Header Block */
+        .success-check-circle {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 229, 255, 0.2));
+            border: 2px solid #00ff88;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #00ff88;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.45);
+        }
+
+        .success-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.4rem, 4vw, 1.85rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #00ff88, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .success-sub {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #8da2b5;
+            margin-bottom: 12px;
+        }
+
+        .success-token-bar {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px dashed rgba(0, 229, 255, 0.35);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .token-label { color: #8da2b5; font-size: 0.75rem; }
+        .token-val { color: #ffffff; font-weight: 800; letter-spacing: 1px; }
+        .token-divider { color: rgba(255, 255, 255, 0.2); }
+        .token-date { color: #00e5ff; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.85rem; }
+
+        /* QR Code HUD Box */
+        .success-qr-hud-box {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            background: rgba(14, 26, 42, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .qr-code-frame {
+            position: relative;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-hud-info { flex-grow: 1; }
+        .qr-hud-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .qr-hud-desc {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            color: #a0aec0;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        /* Section HUD Header */
+        .section-hud-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #00e5ff;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            margin-bottom: 14px;
+        }
+
+        /* Participant Profile Grid */
+        .participant-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .hud-profile-item {
+            background: rgba(12, 22, 36, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .hud-item-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #718096;
+            letter-spacing: 1px;
+        }
+
+        .hud-item-val {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            word-break: break-word;
+        }
+        .text-neon-green { color: #00ff88 !important; }
+
+        /* Booked Events Cards */
+        .booked-events-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .booked-event-hud-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(12, 22, 36, 0.8);
+            border: 1px solid rgba(209, 31, 183, 0.3);
+            border-left: 4px solid #d11fb7;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .booked-event-hud-card:hover {
+            border-color: #00e5ff;
+            border-left-color: #00e5ff;
+            transform: translateX(3px);
+        }
+
+        .booked-event-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #d11fb7;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(209, 31, 183, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .booked-event-info { flex-grow: 1; }
+
+        .booked-event-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .booked-event-cat {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #d11fb7;
+            background: rgba(209, 31, 183, 0.12);
+            border: 1px solid rgba(209, 31, 183, 0.35);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .booked-event-desc {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            color: #a0aec0;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        .booked-event-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            color: #cbd5e0;
+            font-weight: 600;
+        }
+
+        .booked-event-fee {
+            text-align: right;
+            flex-shrink: 0;
+            padding-left: 10px;
+        }
+
+        .fee-label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            color: #718096;
+            font-weight: 700;
+        }
+
+        .fee-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #00ff88;
+        }
+
+        /* Payment Counter HUD Box */
+        .payment-counter-hud {
+            background: linear-gradient(135deg, rgba(6, 28, 22, 0.95), rgba(10, 38, 30, 0.9));
+            border: 1.5px solid #00ff88;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.22);
+        }
+
+        .payment-hud-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .payment-badge-spot {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .payment-counter-body {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .payment-calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            color: #a0aec0;
+            margin-bottom: 6px;
+        }
+        .payment-calc-row strong { color: #ffffff; font-weight: 700; }
+
+        .payment-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+        }
+
+        .total-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .total-amount-glow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 0 0 16px rgba(0, 255, 136, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .payment-note {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            line-height: 1.4;
+            margin-top: 8px;
+        }
+
+        /* Support Row */
+        .success-help-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.86rem;
+            color: #a0aec0;
+        }
+        .success-help-row strong { color: #00e5ff; }
+        .powered-credit {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #d11fb7;
+            letter-spacing: 1.5px;
+        }
+
+        /* Action Buttons */
+        .success-action-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .btn-action-hud {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-hud-cyan {
+            background: linear-gradient(135deg, #00e5ff, #00ff88);
+            color: #04070c;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+        }
+        .btn-hud-cyan:hover {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.7);
+            transform: translateY(-2px);
+            color: #000000;
+        }
+
+        .btn-hud-outline {
+            background: transparent;
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+        }
+        .btn-hud-outline:hover {
+            background: rgba(0, 229, 255, 0.12);
+            color: #ffffff;
+            border-color: #00e5ff;
+            transform: translateY(-2px);
+        }
+
+        .btn-hud-dark {
+            background: rgba(255, 255, 255, 0.08);
+            color: #a0aec0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .btn-hud-dark:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile responsiveness */
+        @media screen and (max-width: 768px) {
+            .success-card { padding: 24px 18px; }
+            .success-qr-hud-box { flex-direction: column; text-align: center; gap: 14px; }
+            .participant-profile-grid { grid-template-columns: 1fr; }
+            .success-action-buttons { grid-template-columns: 1fr; }
+            .booked-event-hud-card { flex-wrap: wrap; }
+            .booked-event-fee { width: 100%; text-align: left; padding-left: 40px; display: flex; gap: 8px; align-items: baseline; }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #successWrapper, #successWrapper * { visibility: visible; }
+            #successWrapper { position: absolute; left: 0; top: 0; background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
+            .success-card { border: 1px solid #333 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+            .success-action-buttons { display: none !important; }
+        }
         
         /* LIVE VALIDATION & REAL-TIME FEEDBACK STYLES */
         .is-invalid-custom { 
@@ -2281,15 +2782,113 @@
         </div>
     </div>
 
-    <!-- REGISTRATION SUCCESS MODAL / RECEIPT -->
+    <!-- REGISTRATION SUCCESS MODAL / HIGH-TECH CYBER PASS -->
     <div id="successWrapper">
         <div class="success-card animate__animated animate__zoomIn">
-            <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 20px;">Success!</h2>
-            <div id="details" class="border-top border-secondary pt-3 mt-2 text-light" style="text-align: left; font-weight:600;"></div>
-            <div style="font-size: 0.8rem; color: #fff; margin-top: 15px; font-weight:bold; text-align: left;">⚠️ Bring this QR code on event day!</div>
-            <div style="font-size: 0.8rem; color: #1fc1d1; margin-top: 10px; font-weight: bold; text-align: left;">Queries: 7994484172</div>
-            <div style="color: var(--poster-pink); font-weight: bold; font-size: 0.85rem; margin-top: 20px; font-family: 'Orbitron'; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">POWERED BY TEAM CT GRWPC</div>
-            <button id="finalDownloadBtn" onclick="downloadPDF()" class="btn-nav" style="display:block; background:#1fc1d1; color:#000; margin-top: 25px; margin-left: auto; margin-right: auto;">📥 DOWNLOAD PDF</button>
+            <!-- Cyber HUD Corner Accents -->
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+
+            <!-- Top Status Bar -->
+            <div class="success-top-bar">
+                <div class="techfest-brand-pill">
+                    <i class="fas fa-microchip me-1"></i> TECHNOVA 2027 • OFFICIAL ENTRY PASS
+                </div>
+                <div class="status-live-badge">
+                    <span class="pulse-dot"></span> REGISTRATION CONFIRMED
+                </div>
+            </div>
+
+            <!-- Header Section -->
+            <div class="success-header-block text-center mt-3">
+                <div class="success-check-circle mb-2">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="success-title">REGISTRATION CONFIRMED</h2>
+                <p class="success-sub">EKNM Government Polytechnic College • 28 &amp; 29 January 2027</p>
+                <div class="success-token-bar">
+                    <span class="token-label">PASS ID:</span>
+                    <span class="token-val" id="passRegId">TN27-849201</span>
+                    <span class="token-divider">•</span>
+                    <span class="token-date" id="passRegDate">28 Jan 2027</span>
+                </div>
+            </div>
+
+            <!-- QR Code & Quick Scan Notice -->
+            <div class="success-qr-hud-box">
+                <div class="qr-code-frame">
+                    <div id="webQrCode"></div>
+                </div>
+                <div class="qr-hud-info">
+                    <div class="qr-hud-title"><i class="fas fa-qrcode text-info me-1"></i> OFFICIAL CHECK-IN QR CODE</div>
+                    <div class="qr-hud-desc">Show this QR code at the offline Techfest Registration Counter to quickly verify your registration, pay the entry fee, and collect your Delegate Kit &amp; ID Badge.</div>
+                    <div class="qr-hud-meta">
+                        <span class="badge bg-dark border border-cyan text-cyan me-2"><i class="fas fa-phone-alt me-1"></i> Verified Mobile</span>
+                        <span class="badge bg-dark border border-success text-success"><i class="fas fa-shield-alt me-1"></i> Validated Slot Entry</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participant Profile Grid -->
+            <div class="section-hud-header mt-4">
+                <span><i class="fas fa-user-astronaut me-2 text-info"></i>PARTICIPANT PROFILE</span>
+            </div>
+            <div class="participant-profile-grid" id="participantProfile">
+                <!-- Dynamically populated via renderSuccessPass() -->
+            </div>
+
+            <!-- Booked Events Detailed List -->
+            <div class="section-hud-header mt-4">
+                <span><i class="fas fa-calendar-check me-2 text-warning"></i>BOOKED EVENTS DETAILS (<span id="eventCountBadge">0</span>)</span>
+            </div>
+            <div class="booked-events-container" id="bookedEventsList">
+                <!-- Dynamically populated event cards with day, time, venue, category, fee -->
+            </div>
+
+            <!-- Registration Counter Payment HUD Box -->
+            <div class="payment-counter-hud mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <div class="payment-hud-label">
+                        <i class="fas fa-wallet text-warning me-2"></i>AMOUNT TO BE PAID AT REGISTRATION COUNTER
+                    </div>
+                    <div class="payment-badge-spot">SPOT PAYMENT • CASH / UPI</div>
+                </div>
+                <div class="payment-counter-body">
+                    <div class="payment-calc-row">
+                        <span>Selected Events:</span>
+                        <strong id="payEventsCount">0 Events × ₹50</strong>
+                    </div>
+                    <div class="payment-total-row">
+                        <span class="total-text">TOTAL PAYABLE AT DESK:</span>
+                        <span class="total-amount-glow" id="payTotalAmount">₹0</span>
+                    </div>
+                    <div class="payment-note">
+                        <i class="fas fa-info-circle me-1 text-info"></i>
+                        Please pay this exact amount at the Techfest Registration Desk upon arrival to collect your official participant lanyard, ID badge, and entry tokens.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support & Helpline -->
+            <div class="success-help-row mt-4">
+                <div><i class="fas fa-headset text-info me-1"></i> Registration Desk Queries: <strong>7994484172</strong></div>
+                <div class="powered-credit">POWERED BY TEAM CT, GRWPC</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="success-action-buttons mt-4">
+                <button id="finalDownloadBtn" onclick="downloadPDF()" class="btn-action-hud btn-hud-cyan">
+                    <i class="fas fa-file-pdf me-2"></i> DOWNLOAD OFFICIAL PDF PASS
+                </button>
+                <button onclick="window.print()" class="btn-action-hud btn-hud-outline">
+                    <i class="fas fa-print me-2"></i> PRINT PASS
+                </button>
+                <a href="index.html" class="btn-action-hud btn-hud-dark">
+                    <i class="fas fa-home me-2"></i> RETURN TO HOME
+                </a>
+            </div>
         </div>
     </div>
 
@@ -3091,112 +3690,458 @@
         document.getElementById('regForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
-            btn.disabled = true; btn.innerHTML = "WAIT...";
+            btn.disabled = true; 
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i>CONFIRMING REGISTRATION...';
+
+            const selectedChecks = Array.from(document.querySelectorAll('.event-check:checked'));
+            const eventList = selectedChecks.map((c, idx) => {
+                const card = c.closest('.event-card');
+                const desc = card ? (card.querySelector('.event-desc')?.textContent.trim() || '') : '';
+                const cat = card ? (card.querySelector('.event-category-pill')?.textContent.trim() || 'EVENT') : 'EVENT';
+                return {
+                    index: idx + 1,
+                    name: c.value,
+                    day: c.getAttribute('data-day') || 'Day 1 • 28 Jan',
+                    time: c.getAttribute('data-time') || '10:45 AM',
+                    venue: c.getAttribute('data-venue') || 'Central Space',
+                    slot: c.getAttribute('data-slot-label') || '10:45 AM',
+                    desc: desc,
+                    category: cat,
+                    fee: 50
+                };
+            });
+
+            const regId = 'TN27-' + Math.floor(100000 + Math.random() * 900000);
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+
             registrationData = {
-                name: document.getElementById('name').value,
-                mobile: document.getElementById('mobile').value,
-                email: document.getElementById('email').value,
-                college: document.getElementById('college').value,
-                department: document.getElementById('department').value,
-                semester: document.getElementById('semester').value,
-                events: Array.from(document.querySelectorAll('.event-check:checked')).map(c => c.value).join(", ")
+                regId: regId,
+                dateStr: dateStr,
+                name: document.getElementById('name').value.trim(),
+                mobile: document.getElementById('mobile').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                college: document.getElementById('college').value.trim(),
+                department: document.getElementById('department').value.trim(),
+                semester: document.getElementById('semester').value.trim(),
+                events: eventList.map(e => e.name).join(", "),
+                eventList: eventList,
+                totalFee: eventList.length * 50
             };
+
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(registrationData) });
+
             setTimeout(() => {
-                document.getElementById('mainUI').style.display = 'none';
-                document.getElementById('successWrapper').style.display = 'flex';
-                document.getElementById('details').innerHTML = `Name: ${registrationData.name}<br>Phone: ${registrationData.mobile}`;
+                renderSuccessPass(registrationData);
                 downloadPDF();
-            }, 1500);
+            }, 1200);
         });
 
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function renderSuccessPass(data) {
+            document.getElementById('mainUI').style.display = 'none';
+            const wrapper = document.getElementById('successWrapper');
+            wrapper.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Pass ID & Date
+            document.getElementById('passRegId').textContent = data.regId;
+            document.getElementById('passRegDate').textContent = data.dateStr;
+
+            // Generate On-screen QR Code
+            const qrEl = document.getElementById('webQrCode');
+            qrEl.innerHTML = '';
+            new QRCode(qrEl, {
+                text: data.mobile,
+                width: 140,
+                height: 140,
+                colorDark: "#04070c",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Participant Profile Grid
+            const profGrid = document.getElementById('participantProfile');
+            profGrid.innerHTML = `
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-user me-1 text-info"></i> FULL NAME</span>
+                    <span class="hud-item-val">${escapeHtml(data.name)}</span>
+                </div>
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-university me-1 text-info"></i> COLLEGE</span>
+                    <span class="hud-item-val">${escapeHtml(data.college)}</span>
+                </div>
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-phone-alt me-1 text-success"></i> MOBILE NUMBER</span>
+                    <span class="hud-item-val text-neon-green">${escapeHtml(data.mobile)}</span>
+                </div>
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-laptop-code me-1 text-info"></i> DEPARTMENT</span>
+                    <span class="hud-item-val">${escapeHtml(data.department)}</span>
+                </div>
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-envelope me-1 text-info"></i> EMAIL ADDRESS</span>
+                    <span class="hud-item-val">${escapeHtml(data.email)}</span>
+                </div>
+                <div class="hud-profile-item">
+                    <span class="hud-item-label"><i class="fas fa-graduation-cap me-1 text-info"></i> SEMESTER / YEAR</span>
+                    <span class="hud-item-val">${escapeHtml(data.semester)}</span>
+                </div>
+            `;
+
+            // Booked Events Detailed List
+            document.getElementById('eventCountBadge').textContent = data.eventList.length;
+            const eventsContainer = document.getElementById('bookedEventsList');
+            eventsContainer.innerHTML = data.eventList.map((ev, i) => `
+                <div class="booked-event-hud-card">
+                    <div class="booked-event-num">${i + 1}</div>
+                    <div class="booked-event-info">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <span class="booked-event-title">${escapeHtml(ev.name)}</span>
+                            <span class="booked-event-cat">${escapeHtml(ev.category)}</span>
+                        </div>
+                        ${ev.desc ? `<div class="booked-event-desc">${escapeHtml(ev.desc)}</div>` : ''}
+                        <div class="booked-event-meta-row">
+                            <span class="meta-tag"><i class="far fa-calendar-alt text-info me-1"></i>${escapeHtml(ev.day)}</span>
+                            <span class="meta-tag"><i class="far fa-clock text-warning me-1"></i>${escapeHtml(ev.time)}</span>
+                            <span class="meta-tag"><i class="fas fa-map-marker-alt text-danger me-1"></i>${escapeHtml(ev.venue)}</span>
+                        </div>
+                    </div>
+                    <div class="booked-event-fee">
+                        <span class="fee-label">ENTRY FEE</span>
+                        <span class="fee-val">₹${ev.fee}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Payment Counter HUD Box
+            document.getElementById('payEventsCount').textContent = `${data.eventList.length} Event(s) × ₹50`;
+            document.getElementById('payTotalAmount').textContent = `₹${data.totalFee}`;
+        }
+
         function downloadPDF() {
+            if (!registrationData || !registrationData.name) return;
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Generate QR Code on off-screen container
             const qrContainer = document.createElement("div");
-            new QRCode(qrContainer, { text: registrationData.mobile, width: 256, height: 256 });
-            
+            new QRCode(qrContainer, { 
+                text: registrationData.mobile, 
+                width: 256, 
+                height: 256,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
             setTimeout(() => {
                 const canvas = qrContainer.querySelector('canvas');
-                const qrImg = canvas.toDataURL("image/png");
+                const qrImg = canvas ? canvas.toDataURL("image/png") : null;
 
-                // Background
-                doc.setFillColor(7, 6, 15); 
+                // 1. A4 Background: Dark Cyberpunk Deep Navy
+                doc.setFillColor(8, 14, 24);
                 doc.rect(0, 0, 210, 297, 'F');
 
-                // Header Title
-                doc.setTextColor(31, 193, 209); 
+                // Top Cyber Accent Neon Bars
+                doc.setFillColor(0, 229, 255); // Cyan
+                doc.rect(0, 0, 210, 4, 'F');
+                doc.setFillColor(209, 31, 183); // Magenta
+                doc.rect(0, 4, 70, 1.5, 'F');
+                doc.setFillColor(0, 255, 136); // Green
+                doc.rect(140, 4, 70, 1.5, 'F');
+
+                // Outer Cyber HUD Border
+                doc.setDrawColor(0, 229, 255);
+                doc.setLineWidth(0.4);
+                doc.rect(10, 10, 190, 277);
+
+                // Corner Crosshair Brackets
+                doc.setDrawColor(0, 255, 136);
+                doc.setLineWidth(1.2);
+                doc.line(8, 14, 14, 14); doc.line(14, 8, 14, 14);
+                doc.line(196, 14, 202, 14); doc.line(196, 8, 196, 14);
+                doc.line(8, 283, 14, 283); doc.line(14, 283, 14, 289);
+                doc.line(196, 283, 202, 283); doc.line(196, 283, 196, 289);
+
+                // 2. Header Section
+                doc.setTextColor(0, 229, 255);
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(26);
-                doc.text("TECHNOVA 3.0", 105, 25, { align: "center" });
+                doc.setFontSize(22);
+                doc.text("TECHNOVA 2027", 18, 22);
 
-                // QR Code Section
-                doc.setFillColor(255, 255, 255); 
-                doc.rect(75, 35, 60, 60, 'F');
-                doc.addImage(qrImg, 'PNG', 78, 38, 54, 54);
+                doc.setFontSize(8.5);
+                doc.setTextColor(141, 162, 181);
+                doc.text("ANNUAL STATE-LEVEL TECHNICAL FESTIVAL • EKNM GPTC", 18, 27.5);
 
-                // Student Details Header
-                doc.setTextColor(209, 31, 183);
-                doc.setFontSize(14);
-                doc.text("REGISTRATION DETAILS", 20, 110);
-                doc.setDrawColor(209, 31, 183);
-                doc.line(20, 112, 85, 112); 
+                doc.setFontSize(8);
+                doc.setTextColor(0, 255, 136);
+                doc.text("28 & 29 JANUARY 2027 • TRIKARIPUR, KASARAGOD, KERALA", 18, 32);
 
-                // Student Information
+                // Header Badge on right
+                doc.setFillColor(18, 32, 50);
+                doc.roundedRect(128, 15, 68, 18, 2, 2, 'F');
+                doc.setDrawColor(0, 229, 255);
+                doc.setLineWidth(0.4);
+                doc.roundedRect(128, 15, 68, 18, 2, 2, 'D');
+
+                doc.setTextColor(0, 229, 255);
+                doc.setFontSize(7.5);
+                doc.text("OFFICIAL DELEGATE PASS", 162, 21, { align: "center" });
+                doc.setTextColor(0, 255, 136);
+                doc.setFontSize(9);
+                doc.text("STATUS: CONFIRMED", 162, 27, { align: "center" });
+
+                // Divider
+                doc.setDrawColor(40, 60, 80);
+                doc.setLineWidth(0.3);
+                doc.line(18, 36, 192, 36);
+
+                // 3. Top Meta + QR Code Block
+                doc.setFontSize(8.5);
+                doc.setTextColor(141, 162, 181);
+                doc.text("PASS ID / TOKEN:", 18, 43);
                 doc.setTextColor(255, 255, 255);
+                doc.setFont("helvetica", "bold");
                 doc.setFontSize(11);
-                
-                let yPos = 122;
-                const lineHeight = 8;
-                const details = [
-                    { label: "NAME:", value: registrationData.name },
-                    { label: "MOBILE:", value: registrationData.mobile },
-                    { label: "COLLEGE:", value: registrationData.college },
-                    { label: "DEPT:", value: registrationData.department },
-                    { label: "SEMESTER/YEAR:", value: registrationData.semester }
-                ];
+                doc.text(registrationData.regId || "TN27-CONFIRMED", 18, 48);
 
-                details.forEach(item => {
+                doc.setFontSize(8.5);
+                doc.setTextColor(141, 162, 181);
+                doc.setFont("helvetica", "normal");
+                doc.text("ISSUED ON:", 18, 55);
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(9);
+                doc.text(registrationData.dateStr || "28 Jan 2027", 18, 60);
+
+                doc.setFontSize(8);
+                doc.setTextColor(255, 204, 0);
+                doc.text("NOTICE: Bring this QR Pass to the registration desk on arrival.", 18, 67);
+                doc.setTextColor(141, 162, 181);
+                doc.text("Desk verifies entry, collects fee, and issues delegate kit & ID card.", 18, 72);
+
+                // Right side QR Code Frame
+                if (qrImg) {
+                    doc.setFillColor(255, 255, 255);
+                    doc.roundedRect(148, 39, 44, 44, 2, 2, 'F');
+                    doc.addImage(qrImg, 'PNG', 150, 41, 40, 40);
+
+                    doc.setFontSize(7);
+                    doc.setTextColor(0, 229, 255);
                     doc.setFont("helvetica", "bold");
-                    doc.text(item.label, 20, yPos);
-                    doc.setFont("helvetica", "normal");
-                    doc.text(String(item.value).toUpperCase(), 70, yPos); 
-                    yPos += lineHeight;
-                });
+                    doc.text("DESK CHECK-IN QR", 170, 86, { align: "center" });
+                }
 
-                // Events Registered
+                // 4. Participant Profile Card
+                const profY = 90;
+                doc.setTextColor(0, 229, 255);
+                doc.setFontSize(10.5);
                 doc.setFont("helvetica", "bold");
-                doc.text("EVENTS REGISTERED:", 20, yPos);
-                doc.setFont("helvetica", "normal");
-                const splitEvents = doc.splitTextToSize(registrationData.events.toUpperCase(), 120);
-                doc.text(splitEvents, 70, yPos);
+                doc.text("PARTICIPANT PROFILE", 18, profY);
+                doc.setDrawColor(0, 229, 255);
+                doc.setLineWidth(0.5);
+                doc.line(18, profY + 1.5, 68, profY + 1.5);
 
-                // --- FOOTER SECTION ---
-                let footerY = yPos + (splitEvents.length * 6) + 20;
-                
-                // Instructional & Contact Text
-                doc.setFontSize(11);
-                doc.setTextColor(31, 193, 209);
+                doc.setFillColor(11, 20, 34);
+                doc.roundedRect(18, profY + 4, 174, 38, 2, 2, 'F');
+                doc.setDrawColor(30, 50, 75);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(18, profY + 4, 174, 38, 2, 2, 'D');
+
+                const col1X = 24;
+                const col1ValX = 52;
+                const col2X = 110;
+                const col2ValX = 138;
+                const rowH = 10;
+                let rY = profY + 12;
+
+                // Row 1
+                doc.setFontSize(8);
+                doc.setTextColor(141, 162, 181);
                 doc.setFont("helvetica", "bold");
-                doc.text("Show this QR code at the Registration Desk", 105, footerY, { align: "center" });
-                
-                doc.setFontSize(10);
+                doc.text("FULL NAME:", col1X, rY);
+                doc.setTextColor(255, 255, 255);
+                doc.setFont("helvetica", "bold");
+                doc.text((registrationData.name || '').toUpperCase(), col1ValX, rY);
+
+                doc.setTextColor(141, 162, 181);
+                doc.text("COLLEGE:", col2X, rY);
+                doc.setTextColor(255, 255, 255);
+                doc.text(doc.splitTextToSize((registrationData.college || '').toUpperCase(), 52)[0] || '', col2ValX, rY);
+
+                // Row 2
+                rY += rowH;
+                doc.setTextColor(141, 162, 181);
+                doc.text("MOBILE:", col1X, rY);
+                doc.setTextColor(0, 255, 136);
+                doc.setFont("helvetica", "bold");
+                doc.text(registrationData.mobile || '', col1ValX, rY);
+
+                doc.setTextColor(141, 162, 181);
+                doc.text("DEPT:", col2X, rY);
+                doc.setTextColor(255, 255, 255);
+                doc.text((registrationData.department || '').toUpperCase(), col2ValX, rY);
+
+                // Row 3
+                rY += rowH;
+                doc.setTextColor(141, 162, 181);
+                doc.text("EMAIL:", col1X, rY);
                 doc.setTextColor(255, 255, 255);
                 doc.setFont("helvetica", "normal");
-                doc.text("For any queries pls contact: 7994484172", 105, footerY + 8, { align: "center" });
+                doc.text(registrationData.email || '', col1ValX, rY);
 
-                // POWERED BY
-                let brandY = footerY + 35; 
-                doc.setTextColor(0, 255, 200); 
-                doc.setFontSize(13);
-                doc.setFont("courier", "bold");
-                doc.text("POWERED BY TEAM CT,GRWPC", 105, brandY, { 
-                    align: "center",
-                    charSpace: 0.4 
+                doc.setTextColor(141, 162, 181);
+                doc.setFont("helvetica", "bold");
+                doc.text("SEMESTER:", col2X, rY);
+                doc.setTextColor(255, 255, 255);
+                doc.text((registrationData.semester || '').toUpperCase(), col2ValX, rY);
+
+                // 5. Booked Events Detailed Breakdown Table
+                const eventsList = registrationData.eventList || [];
+                const evY = 138;
+                doc.setTextColor(209, 31, 183); // Magenta
+                doc.setFontSize(10.5);
+                doc.setFont("helvetica", "bold");
+                doc.text(`BOOKED EVENTS DETAILS (${eventsList.length})`, 18, evY);
+                doc.setDrawColor(209, 31, 183);
+                doc.setLineWidth(0.5);
+                doc.line(18, evY + 1.5, 85, evY + 1.5);
+
+                // Table Header
+                let tblY = evY + 5;
+                doc.setFillColor(18, 35, 58);
+                doc.rect(18, tblY, 174, 8, 'F');
+                doc.setDrawColor(0, 229, 255);
+                doc.setLineWidth(0.3);
+                doc.rect(18, tblY, 174, 8, 'D');
+
+                doc.setFontSize(7.5);
+                doc.setTextColor(0, 229, 255);
+                doc.setFont("helvetica", "bold");
+                doc.text("#", 22, tblY + 5.5);
+                doc.text("EVENT NAME & DETAILS", 30, tblY + 5.5);
+                doc.text("SCHEDULE (DAY & TIME)", 96, tblY + 5.5);
+                doc.text("VENUE", 144, tblY + 5.5);
+                doc.text("FEE", 182, tblY + 5.5, { align: "right" });
+
+                // Table Rows
+                tblY += 8;
+                eventsList.forEach((ev, i) => {
+                    const isEven = i % 2 === 0;
+                    doc.setFillColor(isEven ? 10 : 13, isEven ? 18 : 24, isEven ? 30 : 38);
+                    doc.rect(18, tblY, 174, 11, 'F');
+                    doc.setDrawColor(30, 48, 70);
+                    doc.setLineWidth(0.2);
+                    doc.rect(18, tblY, 174, 11, 'D');
+
+                    // #
+                    doc.setFontSize(8);
+                    doc.setTextColor(141, 162, 181);
+                    doc.setFont("helvetica", "bold");
+                    doc.text(String(i + 1), 22, tblY + 7);
+
+                    // Name + Category
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont("helvetica", "bold");
+                    doc.text(ev.name, 30, tblY + 5.2);
+
+                    doc.setFontSize(6.5);
+                    doc.setTextColor(141, 162, 181);
+                    doc.setFont("helvetica", "normal");
+                    doc.text(`${ev.desc || ''} • [${ev.category || 'ENTRY'}]`, 30, tblY + 9);
+
+                    // Schedule
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(0, 229, 255);
+                    doc.setFont("helvetica", "bold");
+                    doc.text(ev.day + " • " + ev.time, 96, tblY + 7);
+
+                    // Venue
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont("helvetica", "normal");
+                    doc.text(ev.venue, 144, tblY + 7);
+
+                    // Fee
+                    doc.setFontSize(8);
+                    doc.setTextColor(0, 255, 136);
+                    doc.setFont("helvetica", "bold");
+                    doc.text(`Rs. ${ev.fee}`, 182, tblY + 7, { align: "right" });
+
+                    tblY += 11;
                 });
 
-                doc.save(`Technova_${registrationData.name}.pdf`);
-            }, 400);
+                // 6. Registration Payment Counter Summary Box
+                const totalFee = eventsList.length * 50;
+                const payY = tblY + 6;
+
+                doc.setFillColor(6, 28, 22);
+                doc.roundedRect(18, payY, 174, 30, 2.5, 2.5, 'F');
+                doc.setDrawColor(0, 255, 136);
+                doc.setLineWidth(0.8);
+                doc.roundedRect(18, payY, 174, 30, 2.5, 2.5, 'D');
+
+                doc.setFontSize(8.5);
+                doc.setTextColor(141, 162, 181);
+                doc.setFont("helvetica", "bold");
+                doc.text("REGISTRATION COUNTER PAYMENT SUMMARY", 24, payY + 7);
+
+                doc.setTextColor(0, 229, 255);
+                doc.setFontSize(7.5);
+                doc.text(`BREAKDOWN: ${eventsList.length} Event(s) × Rs. 50 per event`, 24, payY + 12);
+
+                doc.setFontSize(13);
+                doc.setTextColor(0, 255, 136);
+                doc.setFont("helvetica", "bold");
+                doc.text(`TOTAL AMOUNT TO BE PAID AT DESK: Rs. ${totalFee} (INR ${totalFee})`, 24, payY + 20);
+
+                doc.setFontSize(7);
+                doc.setTextColor(200, 220, 210);
+                doc.setFont("helvetica", "normal");
+                doc.text("• Pay via Cash or UPI at the offline registration counter on event day to collect badge & kit.", 24, payY + 26);
+
+                // 7. Important Guidelines / Instructions
+                const guideY = payY + 35;
+                doc.setTextColor(0, 229, 255);
+                doc.setFontSize(8.5);
+                doc.setFont("helvetica", "bold");
+                doc.text("IMPORTANT EVENT DAY INSTRUCTIONS", 18, guideY);
+
+                doc.setFontSize(7.5);
+                doc.setTextColor(180, 195, 210);
+                doc.setFont("helvetica", "normal");
+                doc.text("1. Carry this digital pass or a printed copy along with your valid College / Student ID card.", 18, guideY + 5);
+                doc.text("2. Report to the EKNM GPTC Registration Counter at least 30 minutes prior to your first event.", 18, guideY + 9.5);
+                doc.text("3. In case of schedule inquiries or slot assistance, contact the Techfest helpdesk coordinators.", 18, guideY + 14);
+
+                // 8. Footer
+                const footY = 272;
+                doc.setDrawColor(40, 60, 80);
+                doc.setLineWidth(0.3);
+                doc.line(18, footY - 3, 192, footY - 3);
+
+                doc.setFontSize(8);
+                doc.setTextColor(0, 229, 255);
+                doc.setFont("helvetica", "bold");
+                doc.text("REGISTRATION DESK QUERIES / HELPLINE: +91 7994484172", 105, footY + 1.5, { align: "center" });
+
+                doc.setFontSize(7.5);
+                doc.setTextColor(0, 255, 136);
+                doc.setFont("courier", "bold");
+                doc.text("POWERED BY TEAM CT, GRWPC • EKNM GOVERNMENT POLYTECHNIC COLLEGE", 105, footY + 6.5, { align: "center" });
+
+                doc.save(`Technova2027_Pass_${registrationData.name.replace(/\s+/g, '_')}.pdf`);
+            }, 350);
         }
     </script>
 </body>
