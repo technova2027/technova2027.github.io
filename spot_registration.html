@@ -632,6 +632,273 @@
             z-index: 10;
             padding-bottom: 25px;
         }
+    
+        /* ==========================================================================
+           TECHNOVA 3.0 REGISTRATION EVENT SELECTOR & CONFLICT HANDLING STYLES
+           ========================================================================== */
+        
+        .selected-events-pill {
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: #00f0ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .schedule-instruction-card {
+            background: rgba(8, 20, 36, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-left: 4px solid var(--poster-blue);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+
+        .slot-conflict-alert {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.18), rgba(255, 75, 135, 0.18));
+            border: 1px solid rgba(255, 193, 7, 0.55);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            color: #ffd166;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 16px rgba(255, 193, 7, 0.3);
+            animation: fadeInDown 0.3s ease-out;
+        }
+
+        .event-filter-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .event-filter-tabs::-webkit-scrollbar { display: none; }
+
+        .filter-tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .filter-tab-btn:hover {
+            color: #ffffff;
+            border-color: rgba(0, 229, 255, 0.5);
+            background: rgba(0, 229, 255, 0.08);
+        }
+        .filter-tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 229, 255, 0.25));
+            border-color: #00f0ff;
+            color: #00f0ff;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+        }
+
+        .event-grid-container {
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #00e5ff rgba(255, 255, 255, 0.05);
+        }
+        .event-grid-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .event-grid-container::-webkit-scrollbar-thumb {
+            background: #00e5ff;
+            border-radius: 4px;
+        }
+        .event-grid-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .slot-group-block {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .slot-title-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #f8fafc;
+        }
+
+        .slot-simul-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.45);
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .slot-single-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            background: rgba(0, 229, 255, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .event-card {
+            background: rgba(12, 20, 32, 0.85) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 12px;
+            height: 100%;
+            cursor: pointer;
+            display: flex !important;
+            align-items: flex-start;
+            gap: 10px;
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 1 !important; /* Ensure instant visibility */
+        }
+
+        .event-card:hover {
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 4px 18px rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+            background: rgba(16, 28, 48, 0.9) !important;
+        }
+
+        .event-card.is-selected {
+            background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18) 0%, transparent 80%),
+                        linear-gradient(145deg, rgba(8, 28, 48, 0.95), rgba(4, 14, 28, 0.98)) !important;
+            border-color: #00f0ff !important;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), inset 0 0 14px rgba(0, 240, 255, 0.15) !important;
+        }
+
+        .event-card.is-selected .event-title {
+            color: #00f0ff !important;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+        }
+
+        .event-check {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #00f0ff;
+            cursor: pointer;
+        }
+
+        .event-category-pill {
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.4px;
+        }
+        .cat-badge-indiv {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .cat-badge-team {
+            background: rgba(0, 255, 136, 0.18);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+        .cat-badge-school {
+            background: rgba(195, 110, 255, 0.18);
+            color: #c36eff;
+            border: 1px solid rgba(195, 110, 255, 0.4);
+        }
+
+        .event-time-tag, .event-venue-tag {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .selection-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s ease;
+        }
+        .selection-indicator .check-icon {
+            font-size: 0.65rem;
+            color: transparent;
+            transition: all 0.2s ease;
+        }
+        .event-card.is-selected .selection-indicator {
+            background: #00f0ff;
+            border-color: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+        }
+        .event-card.is-selected .selection-indicator .check-icon {
+            color: #04070c;
+        }
+
+        .btn-back-nav {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .btn-back-nav:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        .selected-summary-panel {
+            background: rgba(0, 229, 255, 0.06);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .terms-event-item {
+            background: rgba(8, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    
     </style>
 </head>
 <body>
@@ -759,9 +1026,9 @@
                                 <div id="mobileError" class="status-msg error-text" style="display:none; color: #ff4d4d; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">⚠️ Already registered!</div>
                             </div>
                             <div class="mb-4"><label class="form-label">Email Address</label><input type="email" id="email" class="form-control check-trigger fly-left" style="animation-delay: 0.6s" required></div>
-                            <div class="mb-4"><label class="form-label">College Name</label><input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" required></div>
+                            <div class="mb-4"><label class="form-label">College / School Name</label><input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" required></div>
                             <div class="row">
-                                <div class="col-md-7 mb-4"><label class="form-label">Department</label><select id="department" class="form-select check-trigger fly-left" style="animation-delay: 1s" required><option value="" disabled selected>Select</option><option>Computer Engg</option><option>Electronics Engg</option><option>Instrumentation Engg</option><option>Mechanical Engg</option><option>CABM</option><option>Electrical Engg</option><option>Auto Mobile Engg</option><option>Management</option><option>Others</option></select></div>
+                                <div class="col-md-7 mb-4"><label class="form-label">Department</label><select id="department" class="form-select check-trigger fly-left" style="animation-delay: 1s" required><option value="" disabled selected>Select</option><option>Computer Engg</option><option>Electronics Engg</option><option>Instrumentation Engg</option><option>Mechanical Engg</option><option>CABM</option><option>Electrical Engg</option><option>Auto Mobile Engg</option><option>Management</option><option>School Student</option><option>Others</option></select></div>
                                 <div class="col-md-5 mb-4">
                                     <label class="form-label">Semester / Year</label>
                                     <select id="semester" class="form-select check-trigger fly-right" style="animation-delay: 1.2s" required>
@@ -773,46 +1040,702 @@
                                         <option>1st Year</option>
                                         <option>2nd Year</option>
                                         <option>3rd Year</option>
-                                        <option>4th Year</option>
+                                        <option>4th Year</option><option>School (Class 8-12)</option>
                                     </select>
                                 </div>
                             </div>
                             <button type="button" id="btnSelectEvents" class="btn-nav" onclick="showEvents()">SELECT EVENTS</button>
                         </div>
 
+                        
                         <div id="eventSection">
-                            <h2>Choose Events</h2>
-                            <div class="event-grid">
-                                <div class="row g-2">
-                                    <div class="col-6"><label class="event-card" for="c1" id="ec1"><input type="checkbox" class="event-check form-check-input me-2" value="Glow Craft" id="c1"><div><span class="event-title">Glow Craft</span><span class="event-desc">LED patterns- Arduino</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c2" id="ec2"><input type="checkbox" class="event-check form-check-input me-2" value="Reverse X" id="c2"><div><span class="event-title">Reverse X</span><span class="event-desc">Hardware to circuit</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c3" id="ec3"><input type="checkbox" class="event-check form-check-input me-2" value="Trail Blaze" id="c3"><div><span class="event-title">Trail Blaze <span class="group-tag">GROUP</span></span><span class="event-desc">Decode the clues</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c4" id="ec4"><input type="checkbox" class="event-check form-check-input me-2" value="Brain 2 Bot" id="c4"><div><span class="event-title">Brain 2 Bot</span><span class="event-desc">Smart AI prompt</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c5" id="ec5"><input type="checkbox" class="event-check form-check-input me-2" value="Titan Trials" id="c5"><div><span class="event-title">Titan Trials <span class="group-tag">GROUP</span></span><span class="event-desc">Best Management Team</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c6" id="ec6"><input type="checkbox" class="event-check form-check-input me-2" value="Pixel Clash" id="c6"><div><span class="event-title">Pixel Clash</span><span class="event-desc">Poster Designing</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c7" id="ec7"><input type="checkbox" class="event-check form-check-input me-2" value="Innosense" id="c7"><div><span class="event-title">Innosense <span class="group-tag">GROUP</span></span><span class="event-desc">Sensors make the sense</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c8" id="ec8"><input type="checkbox" class="event-check form-check-input me-2" value="Seminar Presentation" id="c8"><div><span class="event-title">Seminar Presentation</span><span class="event-desc">showcase the tech</span></div></label></div>
-                                    <div class="col-6"><label class="event-card" for="c9" id="ec9"><input type="checkbox" class="event-check form-check-input me-2" value="Play villa" id="c9"><div><span class="event-title">Play villa</span><span class="event-desc">let's play for vibe</span></div></label></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                                <h2 class="m-0 text-white" style="font-family:'Orbitron', sans-serif; font-size:1.35rem;">Choose Events</h2>
+                                <div id="selectionSummaryBadge" class="selected-events-pill">
+                                    <i class="fas fa-check-circle text-success me-1"></i>
+                                    <span id="selectedCountText">0 Events Selected</span>
                                 </div>
                             </div>
-                            <button type="button" class="btn-nav" style="display:block" onclick="showTerms()">View Terms & Conditions</button>
+
+                            <!-- Live Same-Time Conflict Alert Banner -->
+                            <div id="slotConflictAlert" class="slot-conflict-alert" style="display:none;">
+                                <i class="fas fa-bolt text-warning me-2 fs-5"></i>
+                                <div id="slotConflictMsg">Switched selection: Only 1 event can be attended per time slot.</div>
+                            </div>
+
+                            <!-- Instruction Notice -->
+                            <div class="schedule-instruction-card mb-3">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-calendar-alt text-info me-2 mt-1"></i>
+                                    <div style="font-size:0.82rem; line-height:1.4; color:#d1d5db;">
+                                        <strong class="text-white">Smart Schedule Coordinator:</strong> You may participate in multiple events across different time slots. For slots with simultaneous events (<span class="badge bg-warning text-dark" style="font-size:0.68rem;"><i class="fas fa-bolt"></i> Same Time</span>), you can choose <strong>any one</strong> event you wish to attend.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Day Filter Navigation Tabs -->
+                            <div class="event-filter-tabs mb-3">
+                                <button type="button" class="filter-tab-btn active" onclick="filterEventDay('all', this)">ALL EVENTS (18)</button>
+                                <button type="button" class="filter-tab-btn" onclick="filterEventDay('day-1', this)">DAY 1 • 28 JAN (8)</button>
+                                <button type="button" class="filter-tab-btn" onclick="filterEventDay('day-2', this)">DAY 2 • 29 JAN (9)</button>
+                                <button type="button" class="filter-tab-btn" onclick="filterEventDay('continuous', this)">HACKATHON (1)</button>
+                            </div>
+
+                            <div class="event-grid-container">
+    
+                                <!-- SLOT GROUP: day1_1045 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1045">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 10:45 AM</span>
+                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_prayukthi" id="ec_prayukthi" data-slot="day1_1045" data-day-group="day-1" data-event-id="prayukthi" onclick="handleCardClick(event, 'c_prayukthi', 'day1_1045', 'Prayukthi', 'Day 1 • 10:45 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Prayukthi" id="c_prayukthi" 
+                                                       data-slot="day1_1045" 
+                                                       data-slot-label="Day 1 • 10:45 AM" 
+                                                       data-event-id="prayukthi"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="10:45 AM"
+                                                       data-venue="Central Space">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Prayukthi</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAM (UP TO 4)</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">The Project Demo Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:45 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Central Space</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_pyquest" id="ec_pyquest" data-slot="day1_1045" data-day-group="day-1" data-event-id="pyquest" onclick="handleCardClick(event, 'c_pyquest', 'day1_1045', 'PyQuest', 'Day 1 • 10:45 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="PyQuest" id="c_pyquest" 
+                                                       data-slot="day1_1045" 
+                                                       data-slot-label="Day 1 • 10:45 AM" 
+                                                       data-event-id="pyquest"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="10:45 AM"
+                                                       data-venue="SW Lab 1">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">PyQuest</span>
+                                                        <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Python Coding Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:45 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>SW Lab 1</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_execora" id="ec_execora" data-slot="day1_1045" data-day-group="day-1" data-event-id="execora" onclick="handleCardClick(event, 'c_execora', 'day1_1045', 'ExecORA', 'Day 1 • 10:45 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="ExecORA" id="c_execora" 
+                                                       data-slot="day1_1045" 
+                                                       data-slot-label="Day 1 • 10:45 AM" 
+                                                       data-event-id="execora"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="10:45 AM"
+                                                       data-venue="Seminar Hall">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">ExecORA</span>
+                                                        <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Best Manager Contest (Prelims)</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:45 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Seminar Hall</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day1_1100 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1100">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 11:00 AM</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_techvista" id="ec_techvista" data-slot="day1_1100" data-day-group="day-1" data-event-id="techvista" onclick="handleCardClick(event, 'c_techvista', 'day1_1100', 'TechVista', 'Day 1 • 11:00 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="TechVista" id="c_techvista" 
+                                                       data-slot="day1_1100" 
+                                                       data-slot-label="Day 1 • 11:00 AM" 
+                                                       data-event-id="techvista"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="11:00 AM"
+                                                       data-venue="Main Stage">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">TechVista</span>
+                                                        <span class="event-category-pill cat-badge-school">SCHOOL LEVEL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Tech Talk for School Students</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>11:00 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day1_1330 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1330">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 01:30 PM</span>
+                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_sci-nova" id="ec_sci-nova" data-slot="day1_1330" data-day-group="day-1" data-event-id="sci-nova" onclick="handleCardClick(event, 'c_sci-nova', 'day1_1330', 'Sci-Nova', 'Day 1 • 01:30 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Sci-Nova" id="c_sci-nova" 
+                                                       data-slot="day1_1330" 
+                                                       data-slot-label="Day 1 • 01:30 PM" 
+                                                       data-event-id="sci-nova"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="01:30 PM"
+                                                       data-venue="Room 204">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Sci-Nova</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAMS OF 2 (SCHOOL)</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Science Quiz for School Students</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Room 204</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_prompt-2-play" id="ec_prompt-2-play" data-slot="day1_1330" data-day-group="day-1" data-event-id="prompt-2-play" onclick="handleCardClick(event, 'c_prompt-2-play', 'day1_1330', 'Prompt 2 Play', 'Day 1 • 01:30 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Prompt 2 Play" id="c_prompt-2-play" 
+                                                       data-slot="day1_1330" 
+                                                       data-slot-label="Day 1 • 01:30 PM" 
+                                                       data-event-id="prompt-2-play"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="01:30 PM"
+                                                       data-venue="SW Lab 2">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Prompt 2 Play</span>
+                                                        <span class="event-category-pill cat-badge-team">INDIVIDUAL / PAIR</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Game Design Using AI</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>SW Lab 2</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_mic-drop" id="ec_mic-drop" data-slot="day1_1330" data-day-group="day-1" data-event-id="mic-drop" onclick="handleCardClick(event, 'c_mic-drop', 'day1_1330', 'Mic Drop', 'Day 1 • 01:30 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Mic Drop" id="c_mic-drop" 
+                                                       data-slot="day1_1330" 
+                                                       data-slot-label="Day 1 • 01:30 PM" 
+                                                       data-event-id="mic-drop"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="01:30 PM"
+                                                       data-venue="Open Air Theatre">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Mic Drop</span>
+                                                        <span class="event-category-pill cat-badge-indiv">SOLO SPOTLIGHT</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Stand Up Comedy Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Open Air Theatre</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day1_1430 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1430">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 02:30 PM</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_execora-finale" id="ec_execora-finale" data-slot="day1_1430" data-day-group="day-1" data-event-id="execora-finale" onclick="handleCardClick(event, 'c_execora-finale', 'day1_1430', 'ExecORA: Grand Finale', 'Day 1 • 02:30 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="ExecORA: Grand Finale" id="c_execora-finale" 
+                                                       data-slot="day1_1430" 
+                                                       data-slot-label="Day 1 • 02:30 PM" 
+                                                       data-event-id="execora-finale"
+                                                       data-day="Day 1 • 28 Jan"
+                                                       data-time="02:30 PM"
+                                                       data-venue="Main Stage">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">ExecORA: Grand Finale</span>
+                                                        <span class="event-category-pill cat-badge-indiv">FINALISTS ONLY</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Best Manager Contest (Final Round)</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>02:30 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day2_1000 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1000">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:00 AM</span>
+                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 4 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_qubix" id="ec_qubix" data-slot="day2_1000" data-day-group="day-2" data-event-id="qubix" onclick="handleCardClick(event, 'c_qubix', 'day2_1000', 'QuBiX', 'Day 2 • 10:00 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="QuBiX" id="c_qubix" 
+                                                       data-slot="day2_1000" 
+                                                       data-slot-label="Day 2 • 10:00 AM" 
+                                                       data-event-id="qubix"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:00 AM"
+                                                       data-venue="Central Space">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">QuBiX</span>
+                                                        <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 4)</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Project Contest for School Students</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Central Space</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_technobots" id="ec_technobots" data-slot="day2_1000" data-day-group="day-2" data-event-id="technobots" onclick="handleCardClick(event, 'c_technobots', 'day2_1000', 'TechnoBots', 'Day 2 • 10:00 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="TechnoBots" id="c_technobots" 
+                                                       data-slot="day2_1000" 
+                                                       data-slot-label="Day 2 • 10:00 AM" 
+                                                       data-event-id="technobots"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:00 AM"
+                                                       data-venue="Quadrangle">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">TechnoBots</span>
+                                                        <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 4)</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Robo Demo Contest for School Students</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Quadrangle</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_idea-spark" id="ec_idea-spark" data-slot="day2_1000" data-day-group="day-2" data-event-id="idea-spark" onclick="handleCardClick(event, 'c_idea-spark', 'day2_1000', 'Idea Spark', 'Day 2 • 10:00 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Idea Spark" id="c_idea-spark" 
+                                                       data-slot="day2_1000" 
+                                                       data-slot-label="Day 2 • 10:00 AM" 
+                                                       data-event-id="idea-spark"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:00 AM"
+                                                       data-venue="Main Stage">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Idea Spark</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAMS OF 2-4</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Startup Idea Pitching (Ideathon)</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_webnova" id="ec_webnova" data-slot="day2_1000" data-day-group="day-2" data-event-id="webnova" onclick="handleCardClick(event, 'c_webnova', 'day2_1000', 'WebNova', 'Day 2 • 10:00 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="WebNova" id="c_webnova" 
+                                                       data-slot="day2_1000" 
+                                                       data-slot-label="Day 2 • 10:00 AM" 
+                                                       data-event-id="webnova"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:00 AM"
+                                                       data-venue="SW Lab 1">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">WebNova</span>
+                                                        <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Web Designing Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>SW Lab 1</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day2_1030 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1030">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:30 AM</span>
+                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 2 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_tech-forum" id="ec_tech-forum" data-slot="day2_1030" data-day-group="day-2" data-event-id="tech-forum" onclick="handleCardClick(event, 'c_tech-forum', 'day2_1030', 'Tech-Forum', 'Day 2 • 10:30 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Tech-Forum" id="c_tech-forum" 
+                                                       data-slot="day2_1030" 
+                                                       data-slot-label="Day 2 • 10:30 AM" 
+                                                       data-event-id="tech-forum"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:30 AM"
+                                                       data-venue="Room 105">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Tech-Forum</span>
+                                                        <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Technical Seminar Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:30 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Room 105</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_cirqstorm" id="ec_cirqstorm" data-slot="day2_1030" data-day-group="day-2" data-event-id="cirqstorm" onclick="handleCardClick(event, 'c_cirqstorm', 'day2_1030', 'CirQstorm', 'Day 2 • 10:30 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="CirQstorm" id="c_cirqstorm" 
+                                                       data-slot="day2_1030" 
+                                                       data-slot-label="Day 2 • 10:30 AM" 
+                                                       data-event-id="cirqstorm"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="10:30 AM"
+                                                       data-venue="Electronics Lab">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">CirQstorm</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAMS OF 2</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Circuit Making Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:30 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Electronics Lab</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day2_1130 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1130">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 11:30 AM</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_fame-mirror" id="ec_fame-mirror" data-slot="day2_1130" data-day-group="day-2" data-event-id="fame-mirror" onclick="handleCardClick(event, 'c_fame-mirror', 'day2_1130', 'Fame Mirror', 'Day 2 • 11:30 AM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Fame Mirror" id="c_fame-mirror" 
+                                                       data-slot="day2_1130" 
+                                                       data-slot-label="Day 2 • 11:30 AM" 
+                                                       data-event-id="fame-mirror"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="11:30 AM"
+                                                       data-venue="Main Stage">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Fame Mirror</span>
+                                                        <span class="event-category-pill cat-badge-indiv">SOLO SPOTLIGHT</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Press Conference Imitation Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>11:30 AM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day2_1200 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1200">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 12:00 PM</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_bug-busters" id="ec_bug-busters" data-slot="day2_1200" data-day-group="day-2" data-event-id="bug-busters" onclick="handleCardClick(event, 'c_bug-busters', 'day2_1200', 'Bug Busters', 'Day 2 • 12:00 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="Bug Busters" id="c_bug-busters" 
+                                                       data-slot="day2_1200" 
+                                                       data-slot-label="Day 2 • 12:00 PM" 
+                                                       data-event-id="bug-busters"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="12:00 PM"
+                                                       data-venue="SW Lab 2">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">Bug Busters</span>
+                                                        <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">Code Debugging Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>12:00 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>SW Lab 2</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: day2_1330 -->
+                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1330">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 01:30 PM</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_sparq" id="ec_sparq" data-slot="day2_1330" data-day-group="day-2" data-event-id="sparq" onclick="handleCardClick(event, 'c_sparq', 'day2_1330', 'SparQ', 'Day 2 • 01:30 PM')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="SparQ" id="c_sparq" 
+                                                       data-slot="day2_1330" 
+                                                       data-slot-label="Day 2 • 01:30 PM" 
+                                                       data-event-id="sparq"
+                                                       data-day="Day 2 • 29 Jan"
+                                                       data-time="01:30 PM"
+                                                       data-venue="Seminar Hall">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">SparQ</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAMS OF 2</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">The Grand Quiz Contest</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Seminar Hall</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                                <!-- SLOT GROUP: both_hack -->
+                                <div class="slot-group-block mb-3" data-day-group="continuous" data-slot="both_hack">
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> 28 & 29 JAN • CONTINUOUS HACKATHON</span>
+                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    </div>
+                                    <div class="row g-2">
+        
+                                        <div class="col-12 col-md-6 col-lg-6">
+                                            <label class="event-card" for="c_solvx" id="ec_solvx" data-slot="both_hack" data-day-group="continuous" data-event-id="solvx" onclick="handleCardClick(event, 'c_solvx', 'both_hack', 'SolvX', '28 & 29 Jan • Continuous')">
+                                                <input type="checkbox" class="event-check form-check-input" 
+                                                       value="SolvX" id="c_solvx" 
+                                                       data-slot="both_hack" 
+                                                       data-slot-label="28 & 29 Jan • Continuous" 
+                                                       data-event-id="solvx"
+                                                       data-day="28 & 29 Jan"
+                                                       data-time="Continuous Hackathon"
+                                                       data-venue="Innovation Lab">
+                                                <div class="event-card-body flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                                        <span class="event-title">SolvX</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAMS (UP TO 4)</span>
+                                                    </div>
+                                                    <span class="event-desc mb-2">From Problem to Solution (Continuous Hackathon)</span>
+                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
+                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>Continuous Hackathon</span>
+                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Innovation Lab</span>
+                                                    </div>
+                                                </div>
+                                                <div class="selection-indicator">
+                                                    <i class="fas fa-check check-icon"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+            
+                                    </div>
+                                </div>
+        
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                                <button type="button" class="btn-back-nav" onclick="backToDetails()">
+                                    <i class="fas fa-arrow-left me-1"></i> BACK TO DETAILS
+                                </button>
+                                <button type="button" id="btnToTerms" class="btn-nav flex-grow-1" onclick="showTerms()">
+                                    PROCEED TO TERMS &amp; CONDITIONS <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
                         </div>
+    
 
                         <div id="termsSection">
                             <h2>Terms & Conditions</h2>
+
+                            <!-- Selected Events Summary Preview -->
+                            <div class="selected-summary-panel mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold text-info" style="font-family:'Orbitron', sans-serif; font-size:0.88rem;">
+                                        <i class="fas fa-clipboard-check me-1"></i> REGISTERED EVENTS SUMMARY
+                                    </span>
+                                    <button type="button" class="btn btn-sm btn-outline-info py-0 px-2" style="font-size:0.72rem;" onclick="backToEvents()">
+                                        <i class="fas fa-edit me-1"></i> Edit Events
+                                    </button>
+                                </div>
+                                <div id="termsSelectedEventsList" class="d-flex flex-column gap-2">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+
                             <div class="terms-container">
                                 <ul class="terms-list">
-                                    <li>Students can participate in Multiple events.</li>
-                                    <li>One time Registration fee of Rs.50 to be paid at Registration Desk.</li>
-                                    <li>Ensure all registration details are correct, registration fee is non-refundable.</li>
-                                    <li>In case of event schedule conflicts, students need to pick any one.</li>
-                                    <li>In case of group events, each member has to register for that event.</li>
-                                    <li>All Decisions made by the organising committee will be final.</li>
+                                    <li>Students can participate in Multiple events across different time slots.</li>
+                                    <li>One time Registration fee of Rs.50 to be paid at Registration Desk on event day.</li>
+                                    <li>Ensure all registration details are correct; registration fee is non-refundable.</li>
+                                    <li>In case of simultaneous event schedules, participants pick any one event for that time slot.</li>
+                                    <li>In case of group events, each member has to register individually for that event.</li>
+                                    <li>All Decisions made by the organising committee will be final and binding.</li>
                                 </ul>
-                                <div class="form-check text-center"><input class="form-check-input d-inline-block float-none" type="checkbox" id="agreeCheck" required><label class="form-check-label small text-white fw-bold ms-2" for="agreeCheck">I AGREE TO THE TERMS AND CONDITIONS</label></div>
+                                <div class="form-check text-center mt-3">
+                                    <input class="form-check-input d-inline-block float-none" type="checkbox" id="agreeCheck" required>
+                                    <label class="form-check-label small text-white fw-bold ms-2" for="agreeCheck">I AGREE TO THE TERMS AND CONDITIONS</label>
+                                </div>
                             </div>
-                            <button type="submit" id="submitBtn" class="btn-submit">FINALIZE REGISTRATION</button>
+
+                            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                                <button type="button" class="btn-back-nav" onclick="backToEvents()">
+                                    <i class="fas fa-arrow-left me-1"></i> BACK TO EVENTS
+                                </button>
+                                <button type="submit" id="submitBtn" class="btn-submit flex-grow-1">
+                                    FINALIZE REGISTRATION <i class="fas fa-check ms-1"></i>
+                                </button>
+                            </div>
                         </div>
+
                     </form>
                 </div>
             </div>
@@ -962,26 +1885,168 @@
             }
         }
 
+        
+        // ==========================================================================
+        // TECHNOVA 3.0 JAVASCRIPT EVENT SELECTION & SAME-TIME CONFLICT HANDLER
+        // ==========================================================================
+
+        function handleCardClick(e, inputId, slotId, eventName, slotLabel) {
+            // If user clicked directly on the checkbox input, let the change event handle it
+            if (e.target.classList.contains('event-check')) {
+                processSelection(e.target, slotId, eventName, slotLabel);
+                return;
+            }
+            
+            e.preventDefault(); // Prevent double toggle from label
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            
+            input.checked = !input.checked;
+            processSelection(input, slotId, eventName, slotLabel);
+        }
+
+        function processSelection(input, slotId, eventName, slotLabel) {
+            if (input.checked) {
+                // Check if any other event in the same time slot is currently checked
+                const otherInSlot = document.querySelectorAll(`.event-check[data-slot="${slotId}"]:checked`);
+                let switchedFrom = null;
+                
+                otherInSlot.forEach(other => {
+                    if (other !== input) {
+                        other.checked = false;
+                        switchedFrom = other.value;
+                        updateCardAppearance(other);
+                    }
+                });
+
+                if (switchedFrom) {
+                    showSlotConflictNotification(
+                        `⏱️ <strong>Same Time Slot (${slotLabel}):</strong> Switched selection to <strong>${eventName}</strong> (replaced <em>${switchedFrom}</em>). You can attend 1 event per time slot.`
+                    );
+                }
+            }
+            
+            updateCardAppearance(input);
+            updateSelectionSummary();
+        }
+
+        function updateCardAppearance(input) {
+            const card = input.closest('.event-card');
+            if (!card) return;
+            if (input.checked) {
+                card.classList.add('is-selected');
+            } else {
+                card.classList.remove('is-selected');
+            }
+        }
+
+        function showSlotConflictNotification(htmlMsg) {
+            const alertBox = document.getElementById('slotConflictAlert');
+            const msgBox = document.getElementById('slotConflictMsg');
+            if (!alertBox || !msgBox) return;
+
+            msgBox.innerHTML = htmlMsg;
+            alertBox.style.display = 'flex';
+            
+            if (window.conflictTimeout) clearTimeout(window.conflictTimeout);
+            window.conflictTimeout = setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 6000);
+        }
+
+        function updateSelectionSummary() {
+            const checked = document.querySelectorAll('.event-check:checked');
+            const count = checked.length;
+            const badgeText = document.getElementById('selectedCountText');
+            if (badgeText) {
+                badgeText.textContent = `${count} Event${count === 1 ? '' : 's'} Selected`;
+            }
+            
+            const btnToTerms = document.getElementById('btnToTerms');
+            if (btnToTerms) {
+                if (count > 0) {
+                    btnToTerms.classList.remove('opacity-50');
+                    btnToTerms.removeAttribute('disabled');
+                }
+            }
+        }
+
+        function filterEventDay(dayGroup, btn) {
+            // Update active tab button
+            document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const slotBlocks = document.querySelectorAll('.slot-group-block');
+            slotBlocks.forEach(block => {
+                const bGroup = block.getAttribute('data-day-group');
+                if (dayGroup === 'all' || bGroup === dayGroup) {
+                    block.style.display = 'block';
+                } else {
+                    block.style.display = 'none';
+                }
+            });
+        }
+
         function showEvents() {
             document.getElementById('regDataSection').style.display = 'none';
             document.getElementById('eventSection').style.display = 'block';
+            document.getElementById('termsSection').style.display = 'none';
             
-            const directions = ['fly-left', 'fly-right', 'fly-top', 'fly-bottom'];
-            const eventCards = document.querySelectorAll('.event-card');
-            
-            eventCards.forEach((card, index) => {
-                const dir = directions[index % directions.length];
-                card.classList.add(dir);
-                card.style.animationDelay = (index * 0.4) + 's';
+            // Sync current card states
+            document.querySelectorAll('.event-check').forEach(input => {
+                updateCardAppearance(input);
             });
+            updateSelectionSummary();
+
+            // Smooth scroll to top of card
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        function backToDetails() {
+            document.getElementById('eventSection').style.display = 'none';
+            document.getElementById('termsSection').style.display = 'none';
+            document.getElementById('regDataSection').style.display = 'block';
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        function backToEvents() {
+            document.getElementById('termsSection').style.display = 'none';
+            document.getElementById('eventSection').style.display = 'block';
+            window.scrollTo({ top: 120, behavior: 'smooth' });
         }
 
         function showTerms() {
             const selected = Array.from(document.querySelectorAll('.event-check:checked'));
-            if(selected.length === 0) { alert("Please select an event!"); return; }
+            if (selected.length === 0) {
+                alert("⚠️ Please select at least one event to proceed with registration!");
+                return;
+            }
+
+            // Populate preview in terms section
+            const listContainer = document.getElementById('termsSelectedEventsList');
+            if (listContainer) {
+                listContainer.innerHTML = selected.map((chk, idx) => {
+                    const name = chk.value;
+                    const day = chk.getAttribute('data-day') || '';
+                    const time = chk.getAttribute('data-time') || '';
+                    const venue = chk.getAttribute('data-venue') || '';
+                    return `
+                        <div class="terms-event-item">
+                            <div>
+                                <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
+                                <div class="text-secondary small" style="font-size:0.72rem;">${day} • ${time} • ${venue}</div>
+                            </div>
+                            <span class="badge bg-info text-dark" style="font-size:0.68rem;">CONFIRMED</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
             document.getElementById('eventSection').style.display = 'none';
             document.getElementById('termsSection').style.display = 'block';
+            window.scrollTo({ top: 120, behavior: 'smooth' });
         }
+    
 
         const mobileInput = document.getElementById('mobile');
         mobileInput.addEventListener('input', function() {
