@@ -574,13 +574,13 @@
             font-weight: 900; 
             font-family: 'Orbitron', sans-serif; 
             letter-spacing: 2px;
-            display: none; 
             width: 100%; 
             margin-top: 20px; 
             border-radius: 10px; 
             color: #04070c;
             box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
             transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .btn-nav:hover, .btn-submit:hover {
@@ -598,8 +598,156 @@
         }
 
         .success-card { background: rgba(8, 16, 24, 0.9); border: 2px solid var(--poster-cyan); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
-        .is-invalid-custom { border-color: #ff4d4d !important; box-shadow: 0 0 10px rgba(255, 77, 77, 0.5) !important; }
-        .is-valid-custom { border-color: #2ecc71 !important; box-shadow: 0 0 10px rgba(46, 204, 113, 0.5) !important; }
+        
+        /* LIVE VALIDATION & REAL-TIME FEEDBACK STYLES */
+        .is-invalid-custom { 
+            border-color: #ff4d4d !important; 
+            box-shadow: 0 0 12px rgba(255, 77, 77, 0.6) !important; 
+        }
+        .is-valid-custom { 
+            border-color: #00ff88 !important; 
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.5) !important; 
+        }
+        .is-warning-custom {
+            border-color: #fbbf24 !important;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.45) !important;
+        }
+        .is-validating-custom {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.8) !important;
+            animation: pulseValidating 1.2s infinite ease-in-out;
+        }
+        @keyframes pulseValidating {
+            0% { box-shadow: 0 0 6px rgba(0, 229, 255, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.9); }
+            100% { box-shadow: 0 0 6px rgba(0, 229, 255, 0.3); }
+        }
+        @keyframes fieldShake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-7px); }
+            30%, 60%, 90% { transform: translateX(7px); }
+        }
+        .shake-field {
+            animation: fieldShake 0.45s ease-in-out !important;
+        }
+        .validation-badge {
+            font-size: 0.68rem;
+            font-family: 'Orbitron', monospace;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        .validation-badge.neutral {
+            background: rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .validation-badge.warning {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+        .validation-badge.valid {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.5);
+        }
+        .validation-badge.invalid {
+            background: rgba(255, 77, 77, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 77, 77, 0.5);
+        }
+        .validation-badge.checking {
+            background: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+        }
+        .validation-feedback-box {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        .validation-feedback-box.warning {
+            background: rgba(251, 191, 36, 0.12);
+            color: #fde047;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+        .validation-feedback-box.error {
+            background: rgba(255, 77, 77, 0.15);
+            color: #ff8a8a;
+            border: 1px solid rgba(255, 77, 77, 0.4);
+        }
+        .validation-feedback-box.success {
+            background: rgba(0, 255, 136, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+        }
+        .validation-feedback-box.checking {
+            background: rgba(0, 229, 255, 0.12);
+            color: #67e8f9;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+        }
+        .live-spin-icon {
+            display: inline-block;
+            animation: spin 0.8s linear infinite;
+        }
+        .field-status-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.05rem;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .step1-alert {
+            display: none;
+            margin-top: 18px;
+            margin-bottom: 5px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            align-items: center;
+            gap: 10px;
+            animation: flyInBottom 0.3s ease;
+        }
+        .step1-alert.alert-error {
+            background: rgba(255, 77, 77, 0.16);
+            border: 1px solid #ff4d4d;
+            color: #ff9999;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.25);
+        }
+        .step1-alert.alert-info {
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid var(--poster-cyan);
+            color: #a5f3fc;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+        #btnSelectEvents {
+            display: block !important;
+            cursor: pointer;
+            width: 100%;
+        }
+        #btnSelectEvents.btn-nav-ready {
+            background: linear-gradient(135deg, #00ff88, #00e5ff) !important;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.6) !important;
+            color: #04070c !important;
+        }
+        #btnSelectEvents.btn-nav-incomplete {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.7), rgba(0, 229, 255, 0.6)) !important;
+            color: #04070c !important;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3) !important;
+        }
         
         /* Blinking animation for Group Event Tag */
         @keyframes blink-animation {
@@ -1016,23 +1164,73 @@
                     <form id="regForm">
                         <div id="regDataSection">
                             <h2>Registration</h2>
-                            <div class="mb-4"><label class="form-label">Full Name</label><input type="text" id="name" class="form-control check-trigger fly-left" style="animation-delay: 0.2s" required></div>
                             <div class="mb-4">
-                                <label class="form-label">Mobile Number</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label mb-0" for="name">Full Name</label>
+                                </div>
+                                <input type="text" id="name" class="form-control check-trigger fly-left" style="animation-delay: 0.2s" placeholder="Enter your full name" required>
+                                <div id="nameFeedback" class="validation-feedback-box error" style="display:none;"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label mb-0" for="mobile">Mobile Number</label>
+                                    <span id="mobileCountBadge" class="validation-badge neutral">
+                                        <i class="fas fa-phone-alt me-1"></i><span id="mobileCountText">0/10 digits</span>
+                                    </span>
+                                </div>
                                 <div class="mobile-wrapper" style="position: relative;">
-                                    <input type="tel" id="mobile" class="form-control check-trigger fly-right" style="animation-delay: 0.4s" placeholder="10 digits" maxlength="10" required>
+                                    <input type="tel" id="mobile" class="form-control check-trigger fly-right" style="animation-delay: 0.4s" placeholder="10 digits (e.g. 9876543210)" maxlength="10" inputmode="numeric" required>
+                                    <span id="mobileStatusIcon" class="field-status-icon"></span>
                                     <div id="checkSpinner" class="spinner-loader"></div>
                                 </div>
-                                <div id="mobileError" class="status-msg error-text" style="display:none; color: #ff4d4d; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">⚠️ Already registered!</div>
+                                <div id="mobileFeedback" class="validation-feedback-box" style="display:none;"></div>
                             </div>
-                            <div class="mb-4"><label class="form-label">Email Address</label><input type="email" id="email" class="form-control check-trigger fly-left" style="animation-delay: 0.6s" required></div>
-                            <div class="mb-4"><label class="form-label">College / School Name</label><input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" required></div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label mb-0" for="email">Email Address</label>
+                                    <span id="emailCountBadge" class="validation-badge neutral">
+                                        <i class="fas fa-envelope me-1"></i><span id="emailBadgeText">Email Format</span>
+                                    </span>
+                                </div>
+                                <div class="email-wrapper" style="position: relative;">
+                                    <input type="email" id="email" class="form-control check-trigger fly-left" style="animation-delay: 0.6s" placeholder="name@domain.com" required>
+                                    <span id="emailStatusIcon" class="field-status-icon"></span>
+                                </div>
+                                <div id="emailFeedback" class="validation-feedback-box" style="display:none;"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label mb-0" for="college">College / School Name</label>
+                                </div>
+                                <input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" placeholder="Enter college or school name" required>
+                                <div id="collegeFeedback" class="validation-feedback-box error" style="display:none;"></div>
+                            </div>
+
                             <div class="row">
-                                <div class="col-md-7 mb-4"><label class="form-label">Department</label><select id="department" class="form-select check-trigger fly-left" style="animation-delay: 1s" required><option value="" disabled selected>Select</option><option>Computer Engg</option><option>Electronics Engg</option><option>Instrumentation Engg</option><option>Mechanical Engg</option><option>CABM</option><option>Electrical Engg</option><option>Auto Mobile Engg</option><option>Management</option><option>School Student</option><option>Others</option></select></div>
+                                <div class="col-md-7 mb-4">
+                                    <label class="form-label mb-1" for="department">Department</label>
+                                    <select id="department" class="form-select check-trigger fly-left" style="animation-delay: 1s" required>
+                                        <option value="" disabled selected>Select Department</option>
+                                        <option>Computer Engg</option>
+                                        <option>Electronics Engg</option>
+                                        <option>Instrumentation Engg</option>
+                                        <option>Mechanical Engg</option>
+                                        <option>CABM</option>
+                                        <option>Electrical Engg</option>
+                                        <option>Auto Mobile Engg</option>
+                                        <option>Management</option>
+                                        <option>School Student</option>
+                                        <option>Others</option>
+                                    </select>
+                                    <div id="deptFeedback" class="validation-feedback-box error" style="display:none;"></div>
+                                </div>
                                 <div class="col-md-5 mb-4">
-                                    <label class="form-label">Semester / Year</label>
+                                    <label class="form-label mb-1" for="semester">Semester / Year</label>
                                     <select id="semester" class="form-select check-trigger fly-right" style="animation-delay: 1.2s" required>
-                                        <option value="" disabled selected>Select</option>
+                                        <option value="" disabled selected>Select Sem / Year</option>
                                         <option disabled>── Semesters ──</option>
                                         <option>S1</option><option>S2</option><option>S3</option>
                                         <option>S4</option><option>S5</option><option>S6</option>
@@ -1040,11 +1238,19 @@
                                         <option>1st Year</option>
                                         <option>2nd Year</option>
                                         <option>3rd Year</option>
-                                        <option>4th Year</option><option>School (Class 8-12)</option>
+                                        <option>4th Year</option>
+                                        <option>School (Class 8-12)</option>
                                     </select>
+                                    <div id="semFeedback" class="validation-feedback-box error" style="display:none;"></div>
                                 </div>
                             </div>
-                            <button type="button" id="btnSelectEvents" class="btn-nav" onclick="showEvents()">SELECT EVENTS</button>
+
+                            <!-- Live Step 1 Alert Banner -->
+                            <div id="step1ValidationAlert" class="step1-alert"></div>
+
+                            <button type="button" id="btnSelectEvents" class="btn-nav btn-nav-incomplete" onclick="showEvents()">
+                                SELECT EVENTS <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
                         </div>
 
                         
@@ -1870,20 +2076,9 @@
         const scriptURL = 'https://script.google.com/macros/s/AKfycbzb97bG3GTT1wMH7M9j8RDXkoqoFD_MWXFkUZS0przdUO51s-7Zyutn0FbRSRnjjH8X5A/exec';
         let registrationData = {};
         let isDuplicate = false;
-
-        const triggers = document.querySelectorAll('.check-trigger');
-        triggers.forEach(el => { el.addEventListener('input', checkAllFields); });
-
-        function checkAllFields() {
-            let allFilled = true;
-            triggers.forEach(t => { if(!t.value) allFilled = false; });
-            if(allFilled && document.getElementById('mobile').value.length === 10 && !isDuplicate) {
-                document.getElementById('btnSelectEvents').style.display = 'block';
-                document.getElementById('btnSelectEvents').classList.add('fly-bottom');
-            } else {
-                document.getElementById('btnSelectEvents').style.display = 'none';
-            }
-        }
+        let isMobileValid = false;
+        let isEmailValid = false;
+        let mobileDebounceTimer = null;
 
         
         // ==========================================================================
@@ -1987,7 +2182,489 @@
             });
         }
 
+        // ==========================================================================
+        // REGISTRATION VALIDATION ENGINE & STEP NAVIGATION
+        // ==========================================================================
+
+        const mobileInput = document.getElementById('mobile');
+        const emailInput = document.getElementById('email');
+        const nameInput = document.getElementById('name');
+        const collegeInput = document.getElementById('college');
+        const deptInput = document.getElementById('department');
+        const semInput = document.getElementById('semester');
+        const btnSelectEvents = document.getElementById('btnSelectEvents');
+        const step1Alert = document.getElementById('step1ValidationAlert');
+
+        // --------------------------------------------------------------------------
+        // LIVE MOBILE NUMBER VALIDATION & ANIMATED DATABASE AVAILABILITY CHECK
+        // --------------------------------------------------------------------------
+        function validateMobileLive(forceCheck = false) {
+            if (!mobileInput) return false;
+            // Retain numbers only, limit to 10 digits
+            mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+            const val = mobileInput.value;
+            const len = val.length;
+
+            const badge = document.getElementById('mobileCountBadge');
+            const countText = document.getElementById('mobileCountText');
+            const feedback = document.getElementById('mobileFeedback');
+            const statusIcon = document.getElementById('mobileStatusIcon');
+            const spin = document.getElementById('checkSpinner');
+
+            // Reset transient validation animation
+            mobileInput.classList.remove('is-validating-custom');
+            if (spin) spin.style.display = 'none';
+
+            if (len === 0) {
+                isMobileValid = false;
+                isDuplicate = false;
+                mobileInput.classList.remove('is-valid-custom', 'is-invalid-custom', 'is-warning-custom');
+                if (badge) {
+                    badge.className = 'validation-badge neutral';
+                    if (countText) countText.textContent = '0/10 digits';
+                }
+                if (statusIcon) statusIcon.innerHTML = '';
+                if (feedback) feedback.style.display = 'none';
+                checkAllFields();
+                return false;
+            }
+
+            if (len < 10) {
+                isMobileValid = false;
+                isDuplicate = false;
+                mobileInput.classList.remove('is-valid-custom', 'is-invalid-custom');
+                mobileInput.classList.add('is-warning-custom');
+
+                if (badge) {
+                    badge.className = 'validation-badge warning';
+                    if (countText) countText.textContent = `${len}/10 digits`;
+                }
+                if (statusIcon) {
+                    statusIcon.innerHTML = `<i class="fas fa-keyboard text-warning"></i>`;
+                }
+                if (feedback) {
+                    feedback.className = 'validation-feedback-box warning';
+                    feedback.style.display = 'flex';
+                    const remaining = 10 - len;
+                    feedback.innerHTML = `<i class="fas fa-exclamation-triangle"></i><span>Enter 10-digit mobile number (${remaining} digit${remaining > 1 ? 's' : ''} remaining)</span>`;
+                }
+                checkAllFields();
+                return false;
+            }
+
+            // Exactly 10 digits -> trigger animated background verification
+            if (len === 10) {
+                mobileInput.classList.remove('is-warning-custom', 'is-invalid-custom', 'is-valid-custom');
+                mobileInput.classList.add('is-validating-custom');
+
+                if (badge) {
+                    badge.className = 'validation-badge checking';
+                    if (countText) countText.innerHTML = `<i class="fas fa-sync-alt live-spin-icon me-1"></i>Checking...`;
+                }
+                if (statusIcon) {
+                    statusIcon.innerHTML = `<i class="fas fa-spinner fa-spin text-info"></i>`;
+                }
+                if (spin) spin.style.display = 'block';
+
+                if (feedback) {
+                    feedback.className = 'validation-feedback-box checking';
+                    feedback.style.display = 'flex';
+                    feedback.innerHTML = `<i class="fas fa-sync-alt live-spin-icon text-info"></i><span>Verifying mobile availability in Technova database...</span>`;
+                }
+
+                if (mobileDebounceTimer) clearTimeout(mobileDebounceTimer);
+                
+                const delay = forceCheck ? 0 : 300;
+                mobileDebounceTimer = setTimeout(() => {
+                    executeMobileCheck(val);
+                }, delay);
+            }
+        }
+
+        function executeMobileCheck(mobileNumber) {
+            const spin = document.getElementById('checkSpinner');
+            const badge = document.getElementById('mobileCountBadge');
+            const countText = document.getElementById('mobileCountText');
+            const feedback = document.getElementById('mobileFeedback');
+            const statusIcon = document.getElementById('mobileStatusIcon');
+
+            fetch(`${scriptURL}?action=search&mobile=${mobileNumber}`)
+                .then(res => res.text())
+                .then(responseText => {
+                    if (mobileInput.value !== mobileNumber) return; // Value changed while async
+
+                    if (spin) spin.style.display = 'none';
+                    mobileInput.classList.remove('is-validating-custom');
+
+                    const text = responseText.trim();
+                    if (text && text !== "NotFound") {
+                        // Already registered!
+                        isDuplicate = true;
+                        isMobileValid = false;
+                        mobileInput.classList.remove('is-valid-custom', 'is-warning-custom');
+                        mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                        setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+
+                        if (badge) {
+                            badge.className = 'validation-badge invalid';
+                            if (countText) countText.innerHTML = `<i class="fas fa-exclamation-circle me-1"></i>Registered`;
+                        }
+                        if (statusIcon) {
+                            statusIcon.innerHTML = `<i class="fas fa-times-circle text-danger"></i>`;
+                        }
+                        if (feedback) {
+                            feedback.className = 'validation-feedback-box error';
+                            feedback.style.display = 'flex';
+                            feedback.innerHTML = `<i class="fas fa-times-circle"></i><span>⚠️ Mobile number already registered! Please use another number.</span>`;
+                        }
+                    } else {
+                        // Available & Valid
+                        isDuplicate = false;
+                        isMobileValid = true;
+                        mobileInput.classList.remove('is-invalid-custom', 'is-warning-custom');
+                        mobileInput.classList.add('is-valid-custom');
+
+                        if (badge) {
+                            badge.className = 'validation-badge valid';
+                            if (countText) countText.innerHTML = `<i class="fas fa-check-circle me-1"></i>10/10 Verified`;
+                        }
+                        if (statusIcon) {
+                            statusIcon.innerHTML = `<i class="fas fa-check-circle text-success"></i>`;
+                        }
+                        if (feedback) {
+                            feedback.className = 'validation-feedback-box success';
+                            feedback.style.display = 'flex';
+                            feedback.innerHTML = `<i class="fas fa-check-circle"></i><span>✓ Mobile number verified &amp; available!</span>`;
+                        }
+                    }
+                    checkAllFields();
+                })
+                .catch(() => {
+                    // Graceful network fallback: accept 10-digit number
+                    if (mobileInput.value !== mobileNumber) return;
+                    if (spin) spin.style.display = 'none';
+                    mobileInput.classList.remove('is-validating-custom', 'is-invalid-custom', 'is-warning-custom');
+                    isDuplicate = false;
+                    isMobileValid = true;
+                    mobileInput.classList.add('is-valid-custom');
+
+                    if (badge) {
+                        badge.className = 'validation-badge valid';
+                        if (countText) countText.innerHTML = `<i class="fas fa-check me-1"></i>10/10 OK`;
+                    }
+                    if (statusIcon) {
+                        statusIcon.innerHTML = `<i class="fas fa-check-circle text-success"></i>`;
+                    }
+                    if (feedback) {
+                        feedback.className = 'validation-feedback-box success';
+                        feedback.style.display = 'flex';
+                        feedback.innerHTML = `<i class="fas fa-check-circle"></i><span>✓ 10-digit mobile number accepted.</span>`;
+                    }
+                    checkAllFields();
+                });
+        }
+
+        // --------------------------------------------------------------------------
+        // LIVE EMAIL ADDRESS VALIDATION
+        // --------------------------------------------------------------------------
+        function validateEmailLive() {
+            if (!emailInput) return false;
+            const val = emailInput.value.trim();
+            const badge = document.getElementById('emailCountBadge');
+            const badgeText = document.getElementById('emailBadgeText');
+            const feedback = document.getElementById('emailFeedback');
+            const statusIcon = document.getElementById('emailStatusIcon');
+
+            if (val.length === 0) {
+                isEmailValid = false;
+                emailInput.classList.remove('is-valid-custom', 'is-invalid-custom', 'is-warning-custom');
+                if (badge) {
+                    badge.className = 'validation-badge neutral';
+                    if (badgeText) badgeText.textContent = 'Email Format';
+                }
+                if (statusIcon) statusIcon.innerHTML = '';
+                if (feedback) feedback.style.display = 'none';
+                checkAllFields();
+                return false;
+            }
+
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const isValid = emailRegex.test(val);
+
+            if (isValid) {
+                isEmailValid = true;
+                emailInput.classList.remove('is-invalid-custom', 'is-warning-custom');
+                emailInput.classList.add('is-valid-custom');
+
+                if (badge) {
+                    badge.className = 'validation-badge valid';
+                    if (badgeText) badgeText.innerHTML = `Valid Email ✓`;
+                }
+                if (statusIcon) {
+                    statusIcon.innerHTML = `<i class="fas fa-check-circle text-success"></i>`;
+                }
+                if (feedback) {
+                    feedback.className = 'validation-feedback-box success';
+                    feedback.style.display = 'flex';
+                    feedback.innerHTML = `<i class="fas fa-check-circle"></i><span>✓ Valid email address</span>`;
+                }
+            } else {
+                isEmailValid = false;
+                emailInput.classList.remove('is-valid-custom');
+                emailInput.classList.add('is-invalid-custom');
+
+                if (badge) {
+                    badge.className = 'validation-badge invalid';
+                    if (badgeText) badgeText.innerHTML = `Invalid Email ⚠️`;
+                }
+                if (statusIcon) {
+                    statusIcon.innerHTML = `<i class="fas fa-exclamation-circle text-danger"></i>`;
+                }
+                if (feedback) {
+                    feedback.className = 'validation-feedback-box error';
+                    feedback.style.display = 'flex';
+                    feedback.innerHTML = `<i class="fas fa-exclamation-triangle"></i><span>⚠️ Please enter a valid email address (e.g. name@domain.com)</span>`;
+                }
+            }
+            checkAllFields();
+            return isValid;
+        }
+
+        // Attach live input listeners
+        if (mobileInput) {
+            mobileInput.addEventListener('input', () => validateMobileLive(false));
+            mobileInput.addEventListener('blur', () => {
+                if (mobileInput.value.length === 10 && !isMobileValid && !isDuplicate) {
+                    validateMobileLive(true);
+                }
+            });
+        }
+
+        if (emailInput) {
+            emailInput.addEventListener('input', validateEmailLive);
+            emailInput.addEventListener('blur', validateEmailLive);
+        }
+
+        if (nameInput) {
+            nameInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid-custom');
+                    const fb = document.getElementById('nameFeedback');
+                    if (fb) fb.style.display = 'none';
+                }
+                checkAllFields();
+            });
+            nameInput.addEventListener('blur', function() {
+                if (this.value.trim()) this.classList.add('is-valid-custom');
+            });
+        }
+
+        if (collegeInput) {
+            collegeInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid-custom');
+                    const fb = document.getElementById('collegeFeedback');
+                    if (fb) fb.style.display = 'none';
+                }
+                checkAllFields();
+            });
+            collegeInput.addEventListener('blur', function() {
+                if (this.value.trim()) this.classList.add('is-valid-custom');
+            });
+        }
+
+        if (deptInput) {
+            deptInput.addEventListener('change', function() {
+                if (this.value) {
+                    this.classList.remove('is-invalid-custom');
+                    this.classList.add('is-valid-custom');
+                    const fb = document.getElementById('deptFeedback');
+                    if (fb) fb.style.display = 'none';
+                }
+                checkAllFields();
+            });
+        }
+
+        if (semInput) {
+            semInput.addEventListener('change', function() {
+                if (this.value) {
+                    this.classList.remove('is-invalid-custom');
+                    this.classList.add('is-valid-custom');
+                    const fb = document.getElementById('semFeedback');
+                    if (fb) fb.style.display = 'none';
+                }
+                checkAllFields();
+            });
+        }
+
+        // --------------------------------------------------------------------------
+        // STEP 1 CHECK & VALIDATION HANDLERS
+        // --------------------------------------------------------------------------
+        function checkAllFields() {
+            if (!btnSelectEvents) return false;
+            const nameOk = nameInput && !!nameInput.value.trim();
+            const collegeOk = collegeInput && !!collegeInput.value.trim();
+            const deptOk = deptInput && !!deptInput.value;
+            const semOk = semInput && !!semInput.value;
+            const mobileOk = mobileInput && mobileInput.value.length === 10 && !isDuplicate;
+            const emailOk = isEmailValid;
+
+            const allValid = nameOk && collegeOk && deptOk && semOk && mobileOk && emailOk;
+
+            if (allValid) {
+                btnSelectEvents.classList.remove('btn-nav-incomplete');
+                btnSelectEvents.classList.add('btn-nav-ready');
+                btnSelectEvents.innerHTML = `PROCEED TO SELECT EVENTS <i class="fas fa-arrow-right ms-2"></i>`;
+                if (step1Alert) step1Alert.style.display = 'none';
+            } else {
+                btnSelectEvents.classList.remove('btn-nav-ready');
+                btnSelectEvents.classList.add('btn-nav-incomplete');
+                btnSelectEvents.innerHTML = `SELECT EVENTS <i class="fas fa-arrow-right ms-2"></i>`;
+            }
+            return allValid;
+        }
+
+        function validateStep1() {
+            let firstInvalid = null;
+            const missing = [];
+
+            // Name
+            if (!nameInput || !nameInput.value.trim()) {
+                if (nameInput) {
+                    nameInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => nameInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = nameInput;
+                }
+                const fb = document.getElementById('nameFeedback');
+                if (fb) {
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please enter your full name</span>`;
+                }
+                missing.push('Full Name');
+            } else {
+                nameInput.classList.remove('is-invalid-custom');
+                const fb = document.getElementById('nameFeedback');
+                if (fb) fb.style.display = 'none';
+            }
+
+            // Mobile
+            const mobVal = mobileInput ? mobileInput.value : '';
+            if (mobVal.length !== 10) {
+                if (mobileInput) {
+                    mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = mobileInput;
+                }
+                const fb = document.getElementById('mobileFeedback');
+                if (fb) {
+                    fb.className = 'validation-feedback-box error';
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-exclamation-triangle"></i><span>Please enter a 10-digit mobile number (${mobVal.length}/10 digits)</span>`;
+                }
+                missing.push('10-digit Mobile Number');
+            } else if (isDuplicate) {
+                if (mobileInput) {
+                    mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = mobileInput;
+                }
+                missing.push('Unique Mobile Number (Already registered)');
+            }
+
+            // Email
+            if (!validateEmailLive()) {
+                if (emailInput) {
+                    emailInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => emailInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = emailInput;
+                }
+                missing.push('Valid Email Address');
+            }
+
+            // College
+            if (!collegeInput || !collegeInput.value.trim()) {
+                if (collegeInput) {
+                    collegeInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => collegeInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = collegeInput;
+                }
+                const fb = document.getElementById('collegeFeedback');
+                if (fb) {
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please enter college or school name</span>`;
+                }
+                missing.push('College/School Name');
+            } else {
+                collegeInput.classList.remove('is-invalid-custom');
+                const fb = document.getElementById('collegeFeedback');
+                if (fb) fb.style.display = 'none';
+            }
+
+            // Department
+            if (!deptInput || !deptInput.value) {
+                if (deptInput) {
+                    deptInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => deptInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = deptInput;
+                }
+                const fb = document.getElementById('deptFeedback');
+                if (fb) {
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your department</span>`;
+                }
+                missing.push('Department');
+            } else {
+                deptInput.classList.remove('is-invalid-custom');
+                const fb = document.getElementById('deptFeedback');
+                if (fb) fb.style.display = 'none';
+            }
+
+            // Semester
+            if (!semInput || !semInput.value) {
+                if (semInput) {
+                    semInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => semInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = semInput;
+                }
+                const fb = document.getElementById('semFeedback');
+                if (fb) {
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your semester/year</span>`;
+                }
+                missing.push('Semester/Year');
+            } else {
+                semInput.classList.remove('is-invalid-custom');
+                const fb = document.getElementById('semFeedback');
+                if (fb) fb.style.display = 'none';
+            }
+
+            if (missing.length > 0) {
+                if (step1Alert) {
+                    step1Alert.className = 'step1-alert alert-error';
+                    step1Alert.style.display = 'flex';
+                    step1Alert.innerHTML = `
+                        <i class="fas fa-exclamation-triangle text-danger fs-5"></i>
+                        <div>
+                            <strong>Please fix the required fields before proceeding:</strong><br>
+                            <span class="text-white small">• ${missing.join('<br>• ')}</span>
+                        </div>
+                    `;
+                }
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalid.focus();
+                }
+                return false;
+            }
+
+            if (step1Alert) step1Alert.style.display = 'none';
+            return true;
+        }
+
         function showEvents() {
+            if (!validateStep1()) {
+                return;
+            }
             document.getElementById('regDataSection').style.display = 'none';
             document.getElementById('eventSection').style.display = 'block';
             document.getElementById('termsSection').style.display = 'none';
@@ -2046,42 +2723,6 @@
             document.getElementById('termsSection').style.display = 'block';
             window.scrollTo({ top: 120, behavior: 'smooth' });
         }
-    
-
-        const mobileInput = document.getElementById('mobile');
-        mobileInput.addEventListener('input', function() {
-            isDuplicate = false; // Reset duplicate flag on typing
-            this.classList.remove('is-invalid-custom', 'is-valid-custom');
-            document.getElementById('mobileError').style.display = 'none';
-            checkAllFields();
-        });
-
-        mobileInput.addEventListener('blur', function() {
-            if(this.value.length === 10) {
-                const spin = document.getElementById('checkSpinner');
-                spin.style.display = 'block';
-                fetch(`${scriptURL}?action=search&mobile=${this.value}`)
-                    .then(res => res.text())
-                    .then(responseText => {
-                        spin.style.display = 'none';
-                        const text = responseText.trim();
-                        if (text && text !== "NotFound") {
-                            isDuplicate = true;
-                            this.classList.add('is-invalid-custom');
-                            document.getElementById('mobileError').style.display = 'block';
-                            document.getElementById('btnSelectEvents').style.display = 'none';
-                        } else {
-                            isDuplicate = false;
-                            this.classList.add('is-valid-custom');
-                            checkAllFields();
-                        }
-                    })
-                    .catch(() => {
-                        spin.style.display = 'none';
-                        checkAllFields();
-                    });
-            }
-        });
 
         document.getElementById('regForm').addEventListener('submit', function(e) {
             e.preventDefault();
