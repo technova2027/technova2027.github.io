@@ -694,6 +694,26 @@
             100% { top: 96%; opacity: 0.35; }
         }
 
+        /* Staggered Traveling Wave Effect: Poster Laser Scanner Bars Across Slides */
+        .swiper-slide:nth-child(18n + 1) .poster-scanner-bar { animation-delay: 0s; }
+        .swiper-slide:nth-child(18n + 2) .poster-scanner-bar { animation-delay: -0.28s; }
+        .swiper-slide:nth-child(18n + 3) .poster-scanner-bar { animation-delay: -0.56s; }
+        .swiper-slide:nth-child(18n + 4) .poster-scanner-bar { animation-delay: -0.84s; }
+        .swiper-slide:nth-child(18n + 5) .poster-scanner-bar { animation-delay: -1.12s; }
+        .swiper-slide:nth-child(18n + 6) .poster-scanner-bar { animation-delay: -1.40s; }
+        .swiper-slide:nth-child(18n + 7) .poster-scanner-bar { animation-delay: -1.68s; }
+        .swiper-slide:nth-child(18n + 8) .poster-scanner-bar { animation-delay: -1.96s; }
+        .swiper-slide:nth-child(18n + 9) .poster-scanner-bar { animation-delay: -2.24s; }
+        .swiper-slide:nth-child(18n + 10) .poster-scanner-bar { animation-delay: -2.52s; }
+        .swiper-slide:nth-child(18n + 11) .poster-scanner-bar { animation-delay: -2.80s; }
+        .swiper-slide:nth-child(18n + 12) .poster-scanner-bar { animation-delay: -3.08s; }
+        .swiper-slide:nth-child(18n + 13) .poster-scanner-bar { animation-delay: -3.36s; }
+        .swiper-slide:nth-child(18n + 14) .poster-scanner-bar { animation-delay: -3.64s; }
+        .swiper-slide:nth-child(18n + 15) .poster-scanner-bar { animation-delay: -3.92s; }
+        .swiper-slide:nth-child(18n + 16) .poster-scanner-bar { animation-delay: -4.20s; }
+        .swiper-slide:nth-child(18n + 17) .poster-scanner-bar { animation-delay: -4.48s; }
+        .swiper-slide:nth-child(18n + 18) .poster-scanner-bar { animation-delay: -4.76s; }
+
         .poster-cyber-corner {
             position: absolute;
             width: 16px;
@@ -2624,6 +2644,26 @@
             100% { top: 96%; opacity: 0.35; }
         }
 
+        /* Staggered Traveling Wave Effect: Poster Laser Scanner Bars Across Slides */
+        .swiper-slide:nth-child(18n + 1) .poster-scanner-bar { animation-delay: 0s; }
+        .swiper-slide:nth-child(18n + 2) .poster-scanner-bar { animation-delay: -0.28s; }
+        .swiper-slide:nth-child(18n + 3) .poster-scanner-bar { animation-delay: -0.56s; }
+        .swiper-slide:nth-child(18n + 4) .poster-scanner-bar { animation-delay: -0.84s; }
+        .swiper-slide:nth-child(18n + 5) .poster-scanner-bar { animation-delay: -1.12s; }
+        .swiper-slide:nth-child(18n + 6) .poster-scanner-bar { animation-delay: -1.40s; }
+        .swiper-slide:nth-child(18n + 7) .poster-scanner-bar { animation-delay: -1.68s; }
+        .swiper-slide:nth-child(18n + 8) .poster-scanner-bar { animation-delay: -1.96s; }
+        .swiper-slide:nth-child(18n + 9) .poster-scanner-bar { animation-delay: -2.24s; }
+        .swiper-slide:nth-child(18n + 10) .poster-scanner-bar { animation-delay: -2.52s; }
+        .swiper-slide:nth-child(18n + 11) .poster-scanner-bar { animation-delay: -2.80s; }
+        .swiper-slide:nth-child(18n + 12) .poster-scanner-bar { animation-delay: -3.08s; }
+        .swiper-slide:nth-child(18n + 13) .poster-scanner-bar { animation-delay: -3.36s; }
+        .swiper-slide:nth-child(18n + 14) .poster-scanner-bar { animation-delay: -3.64s; }
+        .swiper-slide:nth-child(18n + 15) .poster-scanner-bar { animation-delay: -3.92s; }
+        .swiper-slide:nth-child(18n + 16) .poster-scanner-bar { animation-delay: -4.20s; }
+        .swiper-slide:nth-child(18n + 17) .poster-scanner-bar { animation-delay: -4.48s; }
+        .swiper-slide:nth-child(18n + 18) .poster-scanner-bar { animation-delay: -4.76s; }
+
         .poster-cyber-corner {
             position: absolute;
             width: 16px;
@@ -4504,11 +4544,16 @@
             gap: 18px;
             max-width: 1120px;
             margin: 0 auto;
+            align-items: stretch;
+            grid-auto-rows: 1fr;
         }
         
         /* 3D Scroll Entrance: Dynamic Multi-Directional Cinematic Fly-In */
         .metric-hud-card {
             position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
             opacity: 0;
             filter: blur(12px);
             transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
@@ -4560,6 +4605,14 @@
         /* Inner HUD Card with Continuous Levitation / Floating & Glass Glow */
         .metric-hud-inner {
             position: relative;
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 160px;
             background: linear-gradient(145deg, rgba(10, 20, 32, 0.9) 0%, rgba(5, 12, 18, 0.95) 100%);
             border: 1px solid rgba(0, 229, 255, 0.3);
             border-radius: 16px;
@@ -4893,6 +4946,26 @@
             50% { opacity: 1; }
             100% { top: 96%; opacity: 0.35; }
         }
+
+        /* Staggered Traveling Wave Effect: Poster Laser Scanner Bars Across Slides */
+        .swiper-slide:nth-child(18n + 1) .poster-scanner-bar { animation-delay: 0s; }
+        .swiper-slide:nth-child(18n + 2) .poster-scanner-bar { animation-delay: -0.28s; }
+        .swiper-slide:nth-child(18n + 3) .poster-scanner-bar { animation-delay: -0.56s; }
+        .swiper-slide:nth-child(18n + 4) .poster-scanner-bar { animation-delay: -0.84s; }
+        .swiper-slide:nth-child(18n + 5) .poster-scanner-bar { animation-delay: -1.12s; }
+        .swiper-slide:nth-child(18n + 6) .poster-scanner-bar { animation-delay: -1.40s; }
+        .swiper-slide:nth-child(18n + 7) .poster-scanner-bar { animation-delay: -1.68s; }
+        .swiper-slide:nth-child(18n + 8) .poster-scanner-bar { animation-delay: -1.96s; }
+        .swiper-slide:nth-child(18n + 9) .poster-scanner-bar { animation-delay: -2.24s; }
+        .swiper-slide:nth-child(18n + 10) .poster-scanner-bar { animation-delay: -2.52s; }
+        .swiper-slide:nth-child(18n + 11) .poster-scanner-bar { animation-delay: -2.80s; }
+        .swiper-slide:nth-child(18n + 12) .poster-scanner-bar { animation-delay: -3.08s; }
+        .swiper-slide:nth-child(18n + 13) .poster-scanner-bar { animation-delay: -3.36s; }
+        .swiper-slide:nth-child(18n + 14) .poster-scanner-bar { animation-delay: -3.64s; }
+        .swiper-slide:nth-child(18n + 15) .poster-scanner-bar { animation-delay: -3.92s; }
+        .swiper-slide:nth-child(18n + 16) .poster-scanner-bar { animation-delay: -4.20s; }
+        .swiper-slide:nth-child(18n + 17) .poster-scanner-bar { animation-delay: -4.48s; }
+        .swiper-slide:nth-child(18n + 18) .poster-scanner-bar { animation-delay: -4.76s; }
 
         .poster-cyber-corner {
             position: absolute;
@@ -6347,6 +6420,8 @@
         @media screen and (max-width: 991px) {
             .metrics-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
+                gap: 14px;
             }
             .footer-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -6356,7 +6431,8 @@
         @media screen and (max-width: 768px) {
             .metrics-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+                grid-auto-rows: 1fr;
+                gap: 12px;
             }
             /* Mobile 2x2 grid directional fly-ins: 4 corners flying into center */
             .metric-hud-card:nth-child(1) {
@@ -6374,14 +6450,19 @@
             .cyber-metrics-container.in-view .metric-hud-card {
                 transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
             }
+            .metric-hud-card {
+                height: 100%;
+            }
             .metric-hud-inner {
-                padding: 14px 10px;
+                height: 100%;
+                min-height: 140px;
+                padding: 16px 12px;
             }
             .metric-hud-num {
                 font-size: 1.45rem;
             }
             .metric-hud-title {
-                font-size: 0.7rem;
+                font-size: 0.72rem;
             }
             .metric-hud-desc {
                 font-size: 0.72rem;
