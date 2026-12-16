@@ -799,12 +799,178 @@
             align-items: center;
         }
 
-        .schedule-instruction-card {
-            background: rgba(8, 20, 36, 0.7);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-left: 4px solid var(--poster-blue);
+        /* Event Rules Modal Popup */
+        .event-rules-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(3, 7, 18, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .event-rules-modal-card {
+            background: linear-gradient(145deg, #0c1527, #080e1a);
+            border: 1.5px solid rgba(0, 229, 255, 0.4);
+            border-radius: 20px;
+            padding: 24px 22px;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 229, 255, 0.22);
+            animation: rulesModalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes rulesModalScaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .event-rules-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .event-rules-close-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .rules-header-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #38bdf8;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 3px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .rules-modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin: 0 0 4px 0;
+        }
+
+        .rules-modal-subtitle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .rules-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rule-item-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .rule-icon-box {
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .rule-fee .rule-icon-box {
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .rule-fee { border-left: 3px solid #10b981; }
+
+        .rule-multi .rule-icon-box {
+            background: rgba(0, 229, 255, 0.18);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+        }
+        .rule-multi { border-left: 3px solid #00e5ff; }
+
+        .rule-slot .rule-icon-box {
+            background: rgba(245, 158, 11, 0.18);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+        .rule-slot { border-left: 3px solid #f59e0b; }
+
+        .rule-team .rule-icon-box {
+            background: rgba(168, 85, 247, 0.18);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+        .rule-team { border-left: 3px solid #a855f7; }
+
+        .rule-item-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            margin-bottom: 2px;
+        }
+
+        .rule-item-desc {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            line-height: 1.35;
+        }
+
+        .btn-proceed-rules {
+            background: linear-gradient(135deg, #00e5ff, #2563eb);
+            color: #030712;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.86rem;
+            letter-spacing: 0.8px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.35);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .btn-proceed-rules:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(0, 229, 255, 0.55);
+            color: #000;
         }
 
         .slot-conflict-alert {
@@ -874,11 +1040,126 @@
             background: rgba(0, 0, 0, 0.2);
         }
 
+        /* Day Section Dividers */
+        .day-divider-header {
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.5));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 8px 14px;
+            margin-top: 14px;
+            margin-bottom: 10px;
+        }
+        .day-divider-header[data-day-group="day-2"] {
+            border-left-color: #a855f7;
+        }
+        .day-divider-header[data-day-group="continuous"] {
+            border-left-color: #ec4899;
+        }
+        .day-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 3px 9px;
+            border-radius: 5px;
+            letter-spacing: 0.8px;
+        }
+        .day-badge-1 {
+            background: rgba(0, 229, 255, 0.18);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+        }
+        .day-badge-2 {
+            background: rgba(168, 85, 247, 0.18);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+        }
+        .day-badge-hack {
+            background: rgba(236, 72, 153, 0.18);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.45);
+        }
+        .day-date-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+
         .slot-group-block {
             background: rgba(0, 0, 0, 0.22);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 10px 12px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        /* Simultaneous Slot Themes with Distinct Vibrant Cyberpunk Colors */
+        .slot-theme-cyan {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.09) 0%, rgba(8, 20, 38, 0.92) 100%);
+            border: 1.5px solid rgba(0, 229, 255, 0.45);
+            border-left: 5px solid #00e5ff;
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.12);
+        }
+        .slot-theme-cyan .slot-simul-badge {
+            background: rgba(0, 229, 255, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+        }
+
+        .slot-theme-violet {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.09) 0%, rgba(22, 12, 38, 0.92) 100%);
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            border-left: 5px solid #a855f7;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.12);
+        }
+        .slot-theme-violet .slot-simul-badge {
+            background: rgba(168, 85, 247, 0.2);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+        }
+
+        .slot-theme-amber {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(35, 22, 10, 0.92) 100%);
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            border-left: 5px solid #f59e0b;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.12);
+        }
+        .slot-theme-amber .slot-simul-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.6);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+        }
+
+        .slot-theme-emerald {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(10, 32, 22, 0.92) 100%);
+            border: 1.5px solid rgba(16, 185, 129, 0.45);
+            border-left: 5px solid #10b981;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.12);
+        }
+        .slot-theme-emerald .slot-simul-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.6);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+        }
+
+        .slot-theme-fuchsia {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.09) 0%, rgba(32, 12, 26, 0.92) 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.45);
+            border-left: 5px solid #ec4899;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.12);
+        }
+
+        .slot-theme-single {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid rgba(148, 163, 184, 0.45);
         }
 
         .slot-title-text {
@@ -1255,16 +1536,6 @@
                                 <div id="slotConflictMsg">Switched selection: Only 1 event can be attended per time slot.</div>
                             </div>
 
-                            <!-- Instruction Notice -->
-                            <div class="schedule-instruction-card mb-3">
-                                <div class="d-flex align-items-start">
-                                    <i class="fas fa-calendar-alt text-info me-2 mt-1"></i>
-                                    <div style="font-size:0.82rem; line-height:1.4; color:#d1d5db;">
-                                        <strong class="text-white">Smart Schedule Coordinator:</strong> You may participate in multiple events across different time slots. For slots with simultaneous events (<span class="badge bg-warning text-dark" style="font-size:0.68rem;"><i class="fas fa-bolt"></i> Same Time</span>), you can choose <strong>any one</strong> event you wish to attend.
-                                    </div>
-                                </div>
-                            </div>
-
                             <!-- Day Filter Navigation Tabs -->
                             <div class="event-filter-tabs mb-3">
                                 <button type="button" class="filter-tab-btn active" onclick="filterEventDay('all', this)">ALL EVENTS (18)</button>
@@ -1274,9 +1545,17 @@
                             </div>
 
                             <div class="event-grid-container">
+
+                                <!-- DAY 1 HEADER -->
+                                <div class="day-divider-header mt-1 mb-2" data-day-group="day-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="day-badge day-badge-1"><i class="fas fa-calendar-day me-1"></i> DAY 1</span>
+                                        <span class="day-date-title">28 JANUARY 2026 • WEDNESDAY</span>
+                                    </div>
+                                </div>
     
-                                <!-- SLOT GROUP: day1_1045 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1045">
+                                <!-- SLOT GROUP: day1_1045 (Cyan Simultaneous Slot) -->
+                                <div class="slot-group-block slot-theme-cyan mb-3" data-day-group="day-1" data-slot="day1_1045">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 10:45 AM</span>
                                         <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
@@ -1367,8 +1646,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day1_1100 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1100">
+                                <!-- SLOT GROUP: day1_1100 (Single Slot) -->
+                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1100">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 11:00 AM</span>
                                         <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
@@ -1405,8 +1684,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day1_1330 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1330">
+                                <!-- SLOT GROUP: day1_1330 (Violet Simultaneous Slot) -->
+                                <div class="slot-group-block slot-theme-violet mb-3" data-day-group="day-1" data-slot="day1_1330">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 01:30 PM</span>
                                         <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
@@ -1497,8 +1776,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day1_1430 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-1" data-slot="day1_1430">
+                                <!-- SLOT GROUP: day1_1430 (Single Slot) -->
+                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1430">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 02:30 PM</span>
                                         <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
@@ -1534,9 +1813,17 @@
             
                                     </div>
                                 </div>
+
+                                <!-- DAY 2 HEADER -->
+                                <div class="day-divider-header my-3" data-day-group="day-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="day-badge day-badge-2"><i class="fas fa-calendar-day me-1"></i> DAY 2</span>
+                                        <span class="day-date-title">29 JANUARY 2026 • THURSDAY</span>
+                                    </div>
+                                </div>
         
-                                <!-- SLOT GROUP: day2_1000 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1000">
+                                <!-- SLOT GROUP: day2_1000 (Amber Simultaneous Slot) -->
+                                <div class="slot-group-block slot-theme-amber mb-3" data-day-group="day-2" data-slot="day2_1000">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:00 AM</span>
                                         <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 4 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
@@ -1654,8 +1941,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day2_1030 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1030">
+                                <!-- SLOT GROUP: day2_1030 (Emerald Simultaneous Slot) -->
+                                <div class="slot-group-block slot-theme-emerald mb-3" data-day-group="day-2" data-slot="day2_1030">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:30 AM</span>
                                         <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 2 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
@@ -1719,8 +2006,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day2_1130 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1130">
+                                <!-- SLOT GROUP: day2_1130 (Single Slot) -->
+                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1130">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 11:30 AM</span>
                                         <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
@@ -1757,8 +2044,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day2_1200 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1200">
+                                <!-- SLOT GROUP: day2_1200 (Single Slot) -->
+                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1200">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 12:00 PM</span>
                                         <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
@@ -1795,8 +2082,8 @@
                                     </div>
                                 </div>
         
-                                <!-- SLOT GROUP: day2_1330 -->
-                                <div class="slot-group-block mb-3" data-day-group="day-2" data-slot="day2_1330">
+                                <!-- SLOT GROUP: day2_1330 (Single Slot) -->
+                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1330">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 01:30 PM</span>
                                         <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
@@ -1832,12 +2119,20 @@
             
                                     </div>
                                 </div>
+
+                                <!-- CONTINUOUS HACKATHON HEADER -->
+                                <div class="day-divider-header my-3" data-day-group="continuous">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="day-badge day-badge-hack"><i class="fas fa-infinity me-1"></i> CONTINUOUS HACKATHON</span>
+                                        <span class="day-date-title">28 & 29 JANUARY 2026 • 24 HOURS NON-STOP</span>
+                                    </div>
+                                </div>
         
-                                <!-- SLOT GROUP: both_hack -->
-                                <div class="slot-group-block mb-3" data-day-group="continuous" data-slot="both_hack">
+                                <!-- SLOT GROUP: both_hack (Fuchsia Hackathon Slot) -->
+                                <div class="slot-group-block slot-theme-fuchsia mb-3" data-day-group="continuous" data-slot="both_hack">
                                     <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
                                         <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> 28 & 29 JAN • CONTINUOUS HACKATHON</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                        <span class="slot-simul-badge" style="background:rgba(236,72,153,0.2); color:#f472b6; border-color:rgba(236,72,153,0.5);"><i class="fas fa-infinity me-1"></i> 24H NON-STOP</span>
                                     </div>
                                     <div class="row g-2">
         
@@ -1906,10 +2201,10 @@
                             <div class="terms-container">
                                 <ul class="terms-list">
                                     <li>Students can participate in Multiple events across different time slots.</li>
-                                    <li>One time Registration fee of Rs.50 to be paid at Registration Desk on event day.</li>
+                                    <li>Registration fee of ₹50 per event to be paid at the Registration Desk on event day.</li>
                                     <li>Ensure all registration details are correct; registration fee is non-refundable.</li>
                                     <li>In case of simultaneous event schedules, participants pick any one event for that time slot.</li>
-                                    <li>In case of group events, each member has to register individually for that event.</li>
+                                    <li>For team/group events, only the Team Leader needs to register on behalf of the team.</li>
                                     <li>All Decisions made by the organising committee will be final and binding.</li>
                                 </ul>
                                 <div class="form-check text-center mt-3">
@@ -1934,6 +2229,78 @@
         </div>
 
         <p class="footer-credit">WEBSITE POWERED BY TEAM CT, GRWPC</p>
+    </div>
+
+    <!-- EVENT SELECTION RULES & GUIDELINES MODAL POPUP -->
+    <div id="eventRulesModal" class="event-rules-modal-overlay" style="display:none;">
+        <div class="event-rules-modal-card">
+            <!-- Close Button -->
+            <button type="button" class="event-rules-close-btn" onclick="closeRulesModal()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="text-center mb-3">
+                <div class="rules-header-badge mb-2">
+                    <i class="fas fa-shield-alt text-info me-1"></i> TECHNOVA 3.0 GUIDELINES
+                </div>
+                <h3 class="rules-modal-title">Important Event Rules</h3>
+                <p class="rules-modal-subtitle">Please review these 4 key guidelines before selecting events</p>
+            </div>
+
+            <!-- 4 Rules Cards -->
+            <div class="rules-grid mb-3">
+                <!-- Rule 1: Fee -->
+                <div class="rule-item-card rule-fee">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">₹50 Entry Fee Per Event</div>
+                        <div class="rule-item-desc">Registration fee is <strong>₹50 per event</strong>. Register for as many events as your schedule permits!</div>
+                    </div>
+                </div>
+
+                <!-- Rule 2: Multiple Events -->
+                <div class="rule-item-card rule-multi">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">Multiple Events Allowed</div>
+                        <div class="rule-item-desc">You can participate in <strong>multiple events</strong> across different time slots on Day 1 & Day 2.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 3: Same Time Slot -->
+                <div class="rule-item-card rule-slot">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">Same Time Slot Conflict</div>
+                        <div class="rule-item-desc">If events share the <strong>same time slot</strong>, you can attend only <strong>1 event</strong>. Selecting another will auto-switch your choice.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 4: Team Events -->
+                <div class="rule-item-card rule-team">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">Team Leader Registration Only</div>
+                        <div class="rule-item-desc">For team/group events, <strong>only the Team Leader</strong> needs to register on behalf of the squad.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action CTA Button -->
+            <button type="button" class="btn btn-proceed-rules w-100 py-3" onclick="proceedFromRulesModal()">
+                <span>UNDERSTOOD • CHOOSE EVENTS</span>
+                <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+        </div>
     </div>
 
     <!-- REGISTRATION SUCCESS MODAL / RECEIPT -->
@@ -2164,6 +2531,16 @@
                     block.style.display = 'block';
                 } else {
                     block.style.display = 'none';
+                }
+            });
+
+            const dayDividers = document.querySelectorAll('.day-divider-header');
+            dayDividers.forEach(hdr => {
+                const hGroup = hdr.getAttribute('data-day-group');
+                if (dayGroup === 'all' || hGroup === dayGroup) {
+                    hdr.style.display = 'block';
+                } else {
+                    hdr.style.display = 'none';
                 }
             });
         }
@@ -2651,6 +3028,22 @@
             if (!validateStep1()) {
                 return;
             }
+            // Show the Guidelines popup modal
+            const rulesModal = document.getElementById('eventRulesModal');
+            if (rulesModal) {
+                rulesModal.style.display = 'flex';
+            } else {
+                proceedFromRulesModal();
+            }
+        }
+
+        function closeRulesModal() {
+            const rulesModal = document.getElementById('eventRulesModal');
+            if (rulesModal) rulesModal.style.display = 'none';
+        }
+
+        function proceedFromRulesModal() {
+            closeRulesModal();
             document.getElementById('regDataSection').style.display = 'none';
             document.getElementById('eventSection').style.display = 'block';
             document.getElementById('termsSection').style.display = 'none';
@@ -2661,7 +3054,7 @@
             });
             updateSelectionSummary();
 
-            // Smooth scroll to top of card
+            // Smooth scroll to top of event section
             window.scrollTo({ top: 120, behavior: 'smooth' });
         }
 
