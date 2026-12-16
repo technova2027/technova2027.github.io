@@ -673,6 +673,128 @@
             box-shadow: 0 0 12px var(--poster-pink);
         }
 
+        
+        /* --- EYE-CATCHY CYBER ANIMATIONS FOR EVENT POSTERS --- */
+        .poster-scanner-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00e5ff, #ffffff, #00e5ff, transparent);
+            box-shadow: 0 0 16px #00e5ff, 0 0 28px rgba(0, 229, 255, 0.85);
+            opacity: 0.85;
+            z-index: 5;
+            pointer-events: none;
+            animation: posterLaserScan 3.8s ease-in-out infinite alternate;
+        }
+        @keyframes posterLaserScan {
+            0% { top: 2%; opacity: 0.35; }
+            50% { opacity: 1; }
+            100% { top: 96%; opacity: 0.35; }
+        }
+
+        .poster-cyber-corner {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #00e5ff;
+            border-style: solid;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0.8;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .poster-corner-tl { top: 10px; left: 10px; border-width: 2.5px 0 0 2.5px; }
+        .poster-corner-tr { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; }
+        .poster-corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2.5px 2.5px; }
+        .poster-corner-br { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; }
+        .swiper-slide:hover .poster-cyber-corner,
+        .swiper-slide-active .poster-cyber-corner {
+            opacity: 1;
+            border-color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.65);
+        }
+
+        .poster-badge-day {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(4, 15, 30, 0.88);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out infinite alternate;
+        }
+        .poster-badge-day.day-2 {
+            border-color: #41a0ff;
+            color: #41a0ff;
+            box-shadow: 0 0 14px rgba(65, 160, 255, 0.45);
+        }
+        .poster-badge-day.hackathon {
+            border-color: #c36eff;
+            color: #c36eff;
+            box-shadow: 0 0 14px rgba(195, 110, 255, 0.45);
+        }
+
+        .poster-badge-prize {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(28, 18, 4, 0.88);
+            border: 1px solid #ffc32d;
+            color: #ffc32d;
+            box-shadow: 0 0 14px rgba(255, 195, 45, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out 1.6s infinite alternate;
+        }
+        @keyframes badgeFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .poster-holo-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 35%, rgba(0, 229, 255, 0.15) 50%, transparent 65%);
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.55;
+            transition: opacity 0.3s ease;
+        }
+        .swiper-slide-active .poster-holo-sheen {
+            opacity: 0.95;
+        }
+
+        /* Enhanced Swiper Slide Glowing Border */
+        .swiper-slide {
+            box-shadow: 0 14px 40px rgba(0,0,0,0.85);
+            border: 2px solid rgba(0, 229, 255, 0.3);
+        }
+        .swiper-slide:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 16px 45px rgba(0, 229, 255, 0.4);
+        }
+        .swiper-slide-active {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.55), 0 18px 45px rgba(0, 0, 0, 0.9) !important;
+        }
+
         /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
         .schedule-section {
             position: relative;
@@ -2667,6 +2789,128 @@
             background: var(--poster-pink);
             opacity: 1;
             box-shadow: 0 0 12px var(--poster-pink);
+        }
+
+        
+        /* --- EYE-CATCHY CYBER ANIMATIONS FOR EVENT POSTERS --- */
+        .poster-scanner-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00e5ff, #ffffff, #00e5ff, transparent);
+            box-shadow: 0 0 16px #00e5ff, 0 0 28px rgba(0, 229, 255, 0.85);
+            opacity: 0.85;
+            z-index: 5;
+            pointer-events: none;
+            animation: posterLaserScan 3.8s ease-in-out infinite alternate;
+        }
+        @keyframes posterLaserScan {
+            0% { top: 2%; opacity: 0.35; }
+            50% { opacity: 1; }
+            100% { top: 96%; opacity: 0.35; }
+        }
+
+        .poster-cyber-corner {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #00e5ff;
+            border-style: solid;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0.8;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .poster-corner-tl { top: 10px; left: 10px; border-width: 2.5px 0 0 2.5px; }
+        .poster-corner-tr { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; }
+        .poster-corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2.5px 2.5px; }
+        .poster-corner-br { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; }
+        .swiper-slide:hover .poster-cyber-corner,
+        .swiper-slide-active .poster-cyber-corner {
+            opacity: 1;
+            border-color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.65);
+        }
+
+        .poster-badge-day {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(4, 15, 30, 0.88);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out infinite alternate;
+        }
+        .poster-badge-day.day-2 {
+            border-color: #41a0ff;
+            color: #41a0ff;
+            box-shadow: 0 0 14px rgba(65, 160, 255, 0.45);
+        }
+        .poster-badge-day.hackathon {
+            border-color: #c36eff;
+            color: #c36eff;
+            box-shadow: 0 0 14px rgba(195, 110, 255, 0.45);
+        }
+
+        .poster-badge-prize {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(28, 18, 4, 0.88);
+            border: 1px solid #ffc32d;
+            color: #ffc32d;
+            box-shadow: 0 0 14px rgba(255, 195, 45, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out 1.6s infinite alternate;
+        }
+        @keyframes badgeFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .poster-holo-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 35%, rgba(0, 229, 255, 0.15) 50%, transparent 65%);
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.55;
+            transition: opacity 0.3s ease;
+        }
+        .swiper-slide-active .poster-holo-sheen {
+            opacity: 0.95;
+        }
+
+        /* Enhanced Swiper Slide Glowing Border */
+        .swiper-slide {
+            box-shadow: 0 14px 40px rgba(0,0,0,0.85);
+            border: 2px solid rgba(0, 229, 255, 0.3);
+        }
+        .swiper-slide:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 16px 45px rgba(0, 229, 255, 0.4);
+        }
+        .swiper-slide-active {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.55), 0 18px 45px rgba(0, 0, 0, 0.9) !important;
         }
 
         /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
@@ -5005,6 +5249,128 @@
             gap: 8px;
         }
 
+        
+        /* --- EYE-CATCHY CYBER ANIMATIONS FOR EVENT POSTERS --- */
+        .poster-scanner-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00e5ff, #ffffff, #00e5ff, transparent);
+            box-shadow: 0 0 16px #00e5ff, 0 0 28px rgba(0, 229, 255, 0.85);
+            opacity: 0.85;
+            z-index: 5;
+            pointer-events: none;
+            animation: posterLaserScan 3.8s ease-in-out infinite alternate;
+        }
+        @keyframes posterLaserScan {
+            0% { top: 2%; opacity: 0.35; }
+            50% { opacity: 1; }
+            100% { top: 96%; opacity: 0.35; }
+        }
+
+        .poster-cyber-corner {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #00e5ff;
+            border-style: solid;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0.8;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .poster-corner-tl { top: 10px; left: 10px; border-width: 2.5px 0 0 2.5px; }
+        .poster-corner-tr { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; }
+        .poster-corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2.5px 2.5px; }
+        .poster-corner-br { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; }
+        .swiper-slide:hover .poster-cyber-corner,
+        .swiper-slide-active .poster-cyber-corner {
+            opacity: 1;
+            border-color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.65);
+        }
+
+        .poster-badge-day {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(4, 15, 30, 0.88);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out infinite alternate;
+        }
+        .poster-badge-day.day-2 {
+            border-color: #41a0ff;
+            color: #41a0ff;
+            box-shadow: 0 0 14px rgba(65, 160, 255, 0.45);
+        }
+        .poster-badge-day.hackathon {
+            border-color: #c36eff;
+            color: #c36eff;
+            box-shadow: 0 0 14px rgba(195, 110, 255, 0.45);
+        }
+
+        .poster-badge-prize {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: rgba(28, 18, 4, 0.88);
+            border: 1px solid #ffc32d;
+            color: #ffc32d;
+            box-shadow: 0 0 14px rgba(255, 195, 45, 0.45);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 3.2s ease-in-out 1.6s infinite alternate;
+        }
+        @keyframes badgeFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .poster-holo-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 35%, rgba(0, 229, 255, 0.15) 50%, transparent 65%);
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.55;
+            transition: opacity 0.3s ease;
+        }
+        .swiper-slide-active .poster-holo-sheen {
+            opacity: 0.95;
+        }
+
+        /* Enhanced Swiper Slide Glowing Border */
+        .swiper-slide {
+            box-shadow: 0 14px 40px rgba(0,0,0,0.85);
+            border: 2px solid rgba(0, 229, 255, 0.3);
+        }
+        .swiper-slide:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 16px 45px rgba(0, 229, 255, 0.4);
+        }
+        .swiper-slide-active {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.55), 0 18px 45px rgba(0, 0, 0, 0.9) !important;
+        }
+
         /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
         .schedule-section {
             position: relative;
@@ -6911,44 +7277,184 @@
         <!-- 3D Swiper Carousel -->
         <div class="swiper mySwiper">
             <div class="swiper-wrapper">
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Idea Forum')">
-                    <img src="poster (1).jpeg" alt="Idea Forum">
+                <div class="swiper-slide" data-category="mgmt" data-event-id="prayukthi" onclick="openPosterModal('prayukthi')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_prayukthi.png" alt="Prayukthi - The Project Demo Contest" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="tech" onclick="openPosterModal('TrailBlaze')">
-                    <img src="poster (2).jpeg" alt="TrailBlaze">
+                <div class="swiper-slide" data-category="tech" data-event-id="pyquest" onclick="openPosterModal('pyquest')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_pyquest.png" alt="PyQuest - Python Coding Contest" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="gaming" onclick="openPosterModal('Play Villa')">
-                    <img src="poster (3).jpeg" alt="Play Villa">
+                <div class="swiper-slide" data-category="tech" data-event-id="execora" onclick="openPosterModal('execora')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_execora.png" alt="ExecORA - Best Manager Contest (Prelims)" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Project Expo')">
-                    <img src="poster (4).jpeg" alt="Project Expo">
+                <div class="swiper-slide" data-category="tech" data-event-id="techvista" onclick="openPosterModal('techvista')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_techvista.png" alt="TechVista - Tech Talk for School Students" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('ReverseX')">
-                    <img src="poster (5).jpeg" alt="ReverseX">
+                <div class="swiper-slide" data-category="mgmt" data-event-id="sci-nova" onclick="openPosterModal('sci-nova')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_sci-nova.png" alt="Sci-Nova - Science Quiz for School Students" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Glow Craft')">
-                    <img src="poster (6).jpeg" alt="Glow Craft">
+                <div class="swiper-slide" data-category="tech" data-event-id="prompt-2-play" onclick="openPosterModal('prompt-2-play')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_prompt-2-play.png" alt="Prompt 2 Play - Game Design Using AI" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('The Titan Trials')">
-                    <img src="poster (7).jpeg" alt="The Titan Trials">
+                <div class="swiper-slide" data-category="tech" data-event-id="mic-drop" onclick="openPosterModal('mic-drop')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_mic-drop.png" alt="Mic Drop - Stand Up Comedy Contest" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="mgmt" onclick="openPosterModal('Pixel Clash')">
-                    <img src="poster (8).jpeg" alt="Pixel Clash">
+                <div class="swiper-slide" data-category="tech" data-event-id="execora-finale" onclick="openPosterModal('execora-finale')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_execora-finale.png" alt="ExecORA: Grand Finale - Best Manager Contest (Final Round)" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="tech" onclick="openPosterModal('Brain 2 Bot')">
-                    <img src="poster10.jpeg" alt="Brain 2 Bot">
+                <div class="swiper-slide" data-category="mgmt" data-event-id="qubix" onclick="openPosterModal('qubix')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_qubix.png" alt="QuBiX - Project Contest for School Students" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
-                <div class="swiper-slide" data-category="hardware" onclick="openPosterModal('Innosense')">
-                    <img src="poster11.jpg" alt="Innosense">
+                <div class="swiper-slide" data-category="mgmt" data-event-id="technobots" onclick="openPosterModal('technobots')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_technobots.png" alt="TechnoBots - A Robo Demo Contest for School Students" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="mgmt" data-event-id="idea-spark" onclick="openPosterModal('idea-spark')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_idea-spark.png" alt="Idea Spark - Startup Idea Presentation Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="tech" data-event-id="webnova" onclick="openPosterModal('webnova')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_webnova.png" alt="WebNova - Web Designing Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="tech" data-event-id="tech-forum" onclick="openPosterModal('tech-forum')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_tech-forum.png" alt="Tech-Forum - Seminar Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="mgmt" data-event-id="cirqstorm" onclick="openPosterModal('cirqstorm')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_cirqstorm.png" alt="CirQstorm - Circuit Making Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="tech" data-event-id="fame-mirror" onclick="openPosterModal('fame-mirror')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_fame-mirror.png" alt="Fame Mirror - Press Conference Imitation Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="tech" data-event-id="bug-busters" onclick="openPosterModal('bug-busters')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_bug-busters.png" alt="Bug Busters - Debugging Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="mgmt" data-event-id="sparq" onclick="openPosterModal('sparq')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_sparq.png" alt="SparQ - The Quiz Contest" loading="lazy">
+                    <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
+                </div>
+                <div class="swiper-slide" data-category="mgmt" data-event-id="solvx" onclick="openPosterModal('solvx')">
+                    <div class="poster-cyber-corner poster-corner-tl"></div>
+                    <div class="poster-cyber-corner poster-corner-tr"></div>
+                    <div class="poster-cyber-corner poster-corner-bl"></div>
+                    <div class="poster-cyber-corner poster-corner-br"></div>
+                    <div class="poster-scanner-bar"></div>
+                    <div class="poster-holo-sheen"></div>
+                    <img src="assets/carousel_posters/poster_solvx.png" alt="SolvX - From Problem to Solution (Continuous Hackathon)" loading="lazy">
                     <div class="poster-card-overlay"><span class="poster-card-pill">⚡ VIEW DETAILS</span></div>
                 </div>
             </div>
@@ -7950,8 +8456,11 @@
                         <div class="meta-item"><span class="meta-label">🎟️ REG FEE:</span> <span id="modalEventFee">₹50</span></div>
                     </div>
                     <div class="modal-actions">
-                        <a id="modalRegisterBtn" href="registration.html" class="btn-cyber-primary w-100 text-center">
+                        <a id="modalRegisterBtn" href="registration.html" class="btn-cyber-primary w-100 text-center mb-2">
                             <span class="btn-cyber-text">🚀 REGISTER FOR THIS EVENT</span>
+                        </a>
+                        <a id="modalRulesBtn" href="events.html" class="btn-cyber-outline w-100 text-center" style="display: block; padding: 11px 18px; border: 1.5px solid var(--poster-blue); border-radius: 8px; color: var(--poster-blue); font-family: 'Orbitron', sans-serif; font-size: 0.82rem; font-weight: 700; text-decoration: none; margin-top: 8px; transition: all 0.3s ease; text-transform: uppercase; background: rgba(0, 229, 255, 0.08);">
+                            <span class="btn-cyber-text">📋 VIEW OFFICIAL RULES &amp; GUIDELINES →</span>
                         </a>
                     </div>
                 </div>
@@ -8690,117 +9199,655 @@
     
         // --- POSTER MODAL DATA & CONTROLLER ---
         const eventModalData = {
-            "Idea Forum": {
-                title: "Idea Forum : Seminar Presentation",
-                category: "TECHNICAL / RESEARCH",
-                date: "28 January 2027",
-                time: "11:30 AM - 01:30 PM",
-                venue: "Mini Auditorium",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Present your technical research papers, innovative engineering concepts, and real-world solutions in front of an expert jury.",
-                poster: "poster (1).jpeg"
+            "prayukthi": {
+                        "id": "prayukthi",
+                        "title": "Prayukthi : The Project Demo Contest",
+                        "category": "TEAM (UP TO 4)",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Central Space",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b94,000 | 2nd Prize: \u20b92,500 | 3rd Prize: \u20b91,500",
+                        "desc": "A technology-based project demonstration contest. Projects may involve hardware, software or a combination of both.",
+                        "poster": "assets/carousel_posters/poster_prayukthi.png"
             },
-            "TrailBlaze": {
-                title: "TrailBlaze : Decode the Clues",
-                category: "CYBER HUNT • GROUP",
-                date: "29 January 2027",
-                time: "09:30 AM - 12:30 PM",
-                venue: "Software Lab 2",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Winner Trophy",
-                desc: "High-octane technical treasure hunt! Decrypt algorithmic puzzles, crack ciphers, and track down physical & digital clues across the campus.",
-                poster: "poster (2).jpeg"
+            "Prayukthi": {
+                        "id": "prayukthi",
+                        "title": "Prayukthi : The Project Demo Contest",
+                        "category": "TEAM (UP TO 4)",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Central Space",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b94,000 | 2nd Prize: \u20b92,500 | 3rd Prize: \u20b91,500",
+                        "desc": "A technology-based project demonstration contest. Projects may involve hardware, software or a combination of both.",
+                        "poster": "assets/carousel_posters/poster_prayukthi.png"
             },
-            "Play Villa": {
-                title: "Play Villa : E-Sports Gaming Arena",
-                category: "GAMING & VIBE",
-                date: "28 January 2027",
-                time: "10:00 AM - 01:00 PM",
-                venue: "S6 IE Class Room",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Trophy",
-                desc: "Enter the gaming battleground! Test your reflexes, mechanical skills, and team tactics in fast-paced competitive esports showdowns.",
-                poster: "poster (3).jpeg"
+            "PRAYUKTHI": {
+                        "id": "prayukthi",
+                        "title": "Prayukthi : The Project Demo Contest",
+                        "category": "TEAM (UP TO 4)",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Central Space",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b94,000 | 2nd Prize: \u20b92,500 | 3rd Prize: \u20b91,500",
+                        "desc": "A technology-based project demonstration contest. Projects may involve hardware, software or a combination of both.",
+                        "poster": "assets/carousel_posters/poster_prayukthi.png"
             },
-            "Project Expo": {
-                title: "Project Expo : Engineering Exhibition",
-                category: "INNOVATION & HARDWARE",
-                date: "28 January 2027",
-                time: "09:00 AM - 04:00 PM",
-                venue: "S6 EC & CT Class Rooms",
-                fee: "₹50 / Participant",
-                prize: "1st Prize ₹1,500 | 2nd Prize ₹1,000",
-                desc: "Showcase working engineering prototypes, IoT hardware, robotics, and creative software solutions to fellow innovators and industry judges.",
-                poster: "poster (4).jpeg"
+            "pyquest": {
+                        "id": "pyquest",
+                        "title": "PyQuest : Python Coding Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual Python 3 coding contest. The preliminary round consists of short-answer and outputprediction questions.",
+                        "poster": "assets/carousel_posters/poster_pyquest.png"
             },
-            "ReverseX": {
-                title: "ReverseX : Hardware to Circuit",
-                category: "ELECTRONICS CHALLENGE",
-                date: "29 January 2027",
-                time: "01:30 PM - 03:30 PM",
-                venue: "Basic Electronics Lab",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Reverse-engineer mysterious PCB hardware, trace high-speed circuit paths, decode component networks, and draft schematic blueprints.",
-                poster: "poster (5).jpeg"
+            "PyQuest": {
+                        "id": "pyquest",
+                        "title": "PyQuest : Python Coding Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual Python 3 coding contest. The preliminary round consists of short-answer and outputprediction questions.",
+                        "poster": "assets/carousel_posters/poster_pyquest.png"
             },
-            "Glow Craft": {
-                title: "Glow Craft : LED Patterns & Arduino",
-                category: "EMBEDDED SYSTEMS",
-                date: "28 January 2027",
-                time: "10:00 AM - 12:30 PM",
-                venue: "S3 CT Lab",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Code embedded Arduino firmware to design mesmerizing synchronized LED light displays, strobe animations, and microcontroller patterns.",
-                poster: "poster (6).jpeg"
+            "PYQUEST": {
+                        "id": "pyquest",
+                        "title": "PyQuest : Python Coding Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual Python 3 coding contest. The preliminary round consists of short-answer and outputprediction questions.",
+                        "poster": "assets/carousel_posters/poster_pyquest.png"
             },
-            "The Titan Trials": {
-                title: "The Titan Trials : Best Management Team",
-                category: "MANAGEMENT & STRATEGY • GROUP",
-                date: "29 January 2027",
-                time: "10:00 AM - 01:00 PM",
-                venue: "Resource Centre",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Trophies",
-                desc: "Corporate simulation battle! Put managerial acumen, crisis PR handling, stress resilience, and team leadership to the ultimate stress test.",
-                poster: "poster (7).jpeg"
+            "execora": {
+                        "id": "execora",
+                        "title": "ExecORA : Best Manager Contest (Prelims)",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora.png"
             },
-            "Pixel Clash": {
-                title: "Pixel Clash : Digital Design Showdown",
-                category: "CREATIVE & UI/UX",
-                date: "28 January 2027",
-                time: "10:00 AM - 11:30 AM",
-                venue: "CABM Lab",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Showcase your graphic design flair, typography mastery, and visual storytelling in live on-the-spot poster design and digital art creation.",
-                poster: "poster (8).jpeg"
+            "ExecORA": {
+                        "id": "execora",
+                        "title": "ExecORA : Best Manager Contest (Prelims)",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora.png"
             },
-            "Brain 2 Bot": {
-                title: "Brain 2 Bot : Smart AI Prompt Engineering",
-                category: "AI & PROMPTING",
-                date: "29 January 2027",
-                time: "11:00 AM - 01:00 PM",
-                venue: "S5 CT Lab",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Master generative AI models! Craft optimal structured prompts to solve complex logic tasks, generate code, and benchmark prompt efficiency.",
-                poster: "poster10.jpeg"
+            "EXECORA": {
+                        "id": "execora",
+                        "title": "ExecORA : Best Manager Contest (Prelims)",
+                        "category": "INDIVIDUAL",
+                        "date": "28 January 2027",
+                        "time": "10:45 AM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora.png"
             },
-            "Innosense": {
-                title: "Innosense : Sensors Make The Sense",
-                category: "IOT & ROBOTICS • GROUP",
-                date: "28 January 2027",
-                time: "02:00 PM - 04:00 PM",
-                venue: "Software Lab",
-                fee: "₹50 / Participant",
-                prize: "Cash Prize & Certificate",
-                desc: "Build autonomous sensor systems, calibrate analog/digital transducers, interface sensors with controllers, and solve industrial monitoring challenges.",
-                poster: "poster11.jpg"
+            "techvista": {
+                        "id": "techvista",
+                        "title": "TechVista : Tech Talk for School Students",
+                        "category": "SCHOOL LEVEL",
+                        "date": "28 January 2027",
+                        "time": "11:00 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A technology-talk event for students studying up to Plus Two level. Talks should focus on Artificial Intelligence, Energy, Agriculture, Health or Environment.",
+                        "poster": "assets/carousel_posters/poster_techvista.png"
+            },
+            "TechVista": {
+                        "id": "techvista",
+                        "title": "TechVista : Tech Talk for School Students",
+                        "category": "SCHOOL LEVEL",
+                        "date": "28 January 2027",
+                        "time": "11:00 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A technology-talk event for students studying up to Plus Two level. Talks should focus on Artificial Intelligence, Energy, Agriculture, Health or Environment.",
+                        "poster": "assets/carousel_posters/poster_techvista.png"
+            },
+            "TECHVISTA": {
+                        "id": "techvista",
+                        "title": "TechVista : Tech Talk for School Students",
+                        "category": "SCHOOL LEVEL",
+                        "date": "28 January 2027",
+                        "time": "11:00 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A technology-talk event for students studying up to Plus Two level. Talks should focus on Artificial Intelligence, Energy, Agriculture, Health or Environment.",
+                        "poster": "assets/carousel_posters/poster_techvista.png"
+            },
+            "sci-nova": {
+                        "id": "sci-nova",
+                        "title": "Sci-Nova : Science Quiz for School Students",
+                        "category": "TEAMS OF 2 (SCHOOL)",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science quiz for students from Classes IX to XII, covering basic and contemporary science.",
+                        "poster": "assets/carousel_posters/poster_sci-nova.png"
+            },
+            "Sci-Nova": {
+                        "id": "sci-nova",
+                        "title": "Sci-Nova : Science Quiz for School Students",
+                        "category": "TEAMS OF 2 (SCHOOL)",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science quiz for students from Classes IX to XII, covering basic and contemporary science.",
+                        "poster": "assets/carousel_posters/poster_sci-nova.png"
+            },
+            "SCI-NOVA": {
+                        "id": "sci-nova",
+                        "title": "Sci-Nova : Science Quiz for School Students",
+                        "category": "TEAMS OF 2 (SCHOOL)",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Seminar Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science quiz for students from Classes IX to XII, covering basic and contemporary science.",
+                        "poster": "assets/carousel_posters/poster_sci-nova.png"
+            },
+            "prompt-2-play": {
+                        "id": "prompt-2-play",
+                        "title": "Prompt 2 Play : Game Design Using AI",
+                        "category": "INDIVIDUAL / PAIR",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual AI-based web game development competition. Participants build a game on a theme announced on the event day, using the provided workstation and internet access.",
+                        "poster": "assets/carousel_posters/poster_prompt-2-play.png"
+            },
+            "Prompt 2 Play": {
+                        "id": "prompt-2-play",
+                        "title": "Prompt 2 Play : Game Design Using AI",
+                        "category": "INDIVIDUAL / PAIR",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual AI-based web game development competition. Participants build a game on a theme announced on the event day, using the provided workstation and internet access.",
+                        "poster": "assets/carousel_posters/poster_prompt-2-play.png"
+            },
+            "PROMPT 2 PLAY": {
+                        "id": "prompt-2-play",
+                        "title": "Prompt 2 Play : Game Design Using AI",
+                        "category": "INDIVIDUAL / PAIR",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual AI-based web game development competition. Participants build a game on a theme announced on the event day, using the provided workstation and internet access.",
+                        "poster": "assets/carousel_posters/poster_prompt-2-play.png"
+            },
+            "mic-drop": {
+                        "id": "mic-drop",
+                        "title": "Mic Drop : Stand Up Comedy Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A stand-up comedy performance suitable for a college audience.",
+                        "poster": "assets/carousel_posters/poster_mic-drop.png"
+            },
+            "Mic Drop": {
+                        "id": "mic-drop",
+                        "title": "Mic Drop : Stand Up Comedy Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A stand-up comedy performance suitable for a college audience.",
+                        "poster": "assets/carousel_posters/poster_mic-drop.png"
+            },
+            "MIC DROP": {
+                        "id": "mic-drop",
+                        "title": "Mic Drop : Stand Up Comedy Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "28 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A stand-up comedy performance suitable for a college audience.",
+                        "poster": "assets/carousel_posters/poster_mic-drop.png"
+            },
+            "execora-finale": {
+                        "id": "execora-finale",
+                        "title": "ExecORA: Grand Finale : Best Manager Contest (Final Round)",
+                        "category": "FINALISTS ONLY",
+                        "date": "28 January 2027",
+                        "time": "02:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora-finale.png"
+            },
+            "ExecORA: Grand Finale": {
+                        "id": "execora-finale",
+                        "title": "ExecORA: Grand Finale : Best Manager Contest (Final Round)",
+                        "category": "FINALISTS ONLY",
+                        "date": "28 January 2027",
+                        "time": "02:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora-finale.png"
+            },
+            "EXECORA: GRAND FINALE": {
+                        "id": "execora-finale",
+                        "title": "ExecORA: Grand Finale : Best Manager Contest (Final Round)",
+                        "category": "FINALISTS ONLY",
+                        "date": "28 January 2027",
+                        "time": "02:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A multi-round contest assessing participants' managerial and professional skills.",
+                        "poster": "assets/carousel_posters/poster_execora-finale.png"
+            },
+            "qubix": {
+                        "id": "qubix",
+                        "title": "QuBiX : Project Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Room 204",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science/technology-based project demonstration contest for school students.",
+                        "poster": "assets/carousel_posters/poster_qubix.png"
+            },
+            "QuBiX": {
+                        "id": "qubix",
+                        "title": "QuBiX : Project Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Room 204",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science/technology-based project demonstration contest for school students.",
+                        "poster": "assets/carousel_posters/poster_qubix.png"
+            },
+            "QUBIX": {
+                        "id": "qubix",
+                        "title": "QuBiX : Project Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Room 204",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A science/technology-based project demonstration contest for school students.",
+                        "poster": "assets/carousel_posters/poster_qubix.png"
+            },
+            "technobots": {
+                        "id": "technobots",
+                        "title": "TechnoBots : A Robo Demo Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Drawing Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A hands-on robotics exhibition for school students to present original robotic creations, demonstrate live functionality and explain the engineering behind their systems.",
+                        "poster": "assets/carousel_posters/poster_technobots.png"
+            },
+            "TechnoBots": {
+                        "id": "technobots",
+                        "title": "TechnoBots : A Robo Demo Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Drawing Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A hands-on robotics exhibition for school students to present original robotic creations, demonstrate live functionality and explain the engineering behind their systems.",
+                        "poster": "assets/carousel_posters/poster_technobots.png"
+            },
+            "TECHNOBOTS": {
+                        "id": "technobots",
+                        "title": "TechnoBots : A Robo Demo Contest for School Students",
+                        "category": "SCHOOL TEAMS (UP TO 4)",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Drawing Hall",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A hands-on robotics exhibition for school students to present original robotic creations, demonstrate live functionality and explain the engineering behind their systems.",
+                        "poster": "assets/carousel_posters/poster_technobots.png"
+            },
+            "idea-spark": {
+                        "id": "idea-spark",
+                        "title": "Idea Spark : Startup Idea Presentation Contest",
+                        "category": "TEAMS OF 2-4",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Language Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An idea-pitching contest in which teams present a startup idea.",
+                        "poster": "assets/carousel_posters/poster_idea-spark.png"
+            },
+            "Idea Spark": {
+                        "id": "idea-spark",
+                        "title": "Idea Spark : Startup Idea Presentation Contest",
+                        "category": "TEAMS OF 2-4",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Language Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An idea-pitching contest in which teams present a startup idea.",
+                        "poster": "assets/carousel_posters/poster_idea-spark.png"
+            },
+            "IDEA SPARK": {
+                        "id": "idea-spark",
+                        "title": "Idea Spark : Startup Idea Presentation Contest",
+                        "category": "TEAMS OF 2-4",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "Language Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An idea-pitching contest in which teams present a startup idea.",
+                        "poster": "assets/carousel_posters/poster_idea-spark.png"
+            },
+            "webnova": {
+                        "id": "webnova",
+                        "title": "WebNova : Web Designing Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A website design and development competition requiring participants to create a responsive, interactive website.",
+                        "poster": "assets/carousel_posters/poster_webnova.png"
+            },
+            "WebNova": {
+                        "id": "webnova",
+                        "title": "WebNova : Web Designing Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A website design and development competition requiring participants to create a responsive, interactive website.",
+                        "poster": "assets/carousel_posters/poster_webnova.png"
+            },
+            "WEBNOVA": {
+                        "id": "webnova",
+                        "title": "WebNova : Web Designing Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:00 AM",
+                        "venue": "SW Lab 1",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A website design and development competition requiring participants to create a responsive, interactive website.",
+                        "poster": "assets/carousel_posters/poster_webnova.png"
+            },
+            "tech-forum": {
+                        "id": "tech-forum",
+                        "title": "Tech-Forum : Seminar Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Room 105",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual seminar competition where participants present innovative concepts, research, or emerging trends in engineering, science, and technology.",
+                        "poster": "assets/carousel_posters/poster_tech-forum.png"
+            },
+            "Tech-Forum": {
+                        "id": "tech-forum",
+                        "title": "Tech-Forum : Seminar Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Room 105",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual seminar competition where participants present innovative concepts, research, or emerging trends in engineering, science, and technology.",
+                        "poster": "assets/carousel_posters/poster_tech-forum.png"
+            },
+            "TECH-FORUM": {
+                        "id": "tech-forum",
+                        "title": "Tech-Forum : Seminar Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Room 105",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual seminar competition where participants present innovative concepts, research, or emerging trends in engineering, science, and technology.",
+                        "poster": "assets/carousel_posters/poster_tech-forum.png"
+            },
+            "cirqstorm": {
+                        "id": "cirqstorm",
+                        "title": "CirQstorm : Circuit Making Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Circuit Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A team-based circuit-making contest. Circuit construction is allotted 45 minutes, followed by 20 minutes for evaluation. A 15-minute preliminary round may be held if applicable.",
+                        "poster": "assets/carousel_posters/poster_cirqstorm.png"
+            },
+            "CirQstorm": {
+                        "id": "cirqstorm",
+                        "title": "CirQstorm : Circuit Making Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Circuit Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A team-based circuit-making contest. Circuit construction is allotted 45 minutes, followed by 20 minutes for evaluation. A 15-minute preliminary round may be held if applicable.",
+                        "poster": "assets/carousel_posters/poster_cirqstorm.png"
+            },
+            "CIRQSTORM": {
+                        "id": "cirqstorm",
+                        "title": "CirQstorm : Circuit Making Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "10:30 AM",
+                        "venue": "Circuit Lab",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "A team-based circuit-making contest. Circuit construction is allotted 45 minutes, followed by 20 minutes for evaluation. A 15-minute preliminary round may be held if applicable.",
+                        "poster": "assets/carousel_posters/poster_cirqstorm.png"
+            },
+            "fame-mirror": {
+                        "id": "fame-mirror",
+                        "title": "Fame Mirror : Press Conference Imitation Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "29 January 2027",
+                        "time": "11:30 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual contest in which each participant assumes the role of a real, well-known personality.",
+                        "poster": "assets/carousel_posters/poster_fame-mirror.png"
+            },
+            "Fame Mirror": {
+                        "id": "fame-mirror",
+                        "title": "Fame Mirror : Press Conference Imitation Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "29 January 2027",
+                        "time": "11:30 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual contest in which each participant assumes the role of a real, well-known personality.",
+                        "poster": "assets/carousel_posters/poster_fame-mirror.png"
+            },
+            "FAME MIRROR": {
+                        "id": "fame-mirror",
+                        "title": "Fame Mirror : Press Conference Imitation Contest",
+                        "category": "SOLO SPOTLIGHT",
+                        "date": "29 January 2027",
+                        "time": "11:30 AM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual contest in which each participant assumes the role of a real, well-known personality.",
+                        "poster": "assets/carousel_posters/poster_fame-mirror.png"
+            },
+            "bug-busters": {
+                        "id": "bug-busters",
+                        "title": "Bug Busters : Debugging Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "12:00 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual C code-debugging competition. The preliminary round consists of short-answer questions on C syntax and output prediction.",
+                        "poster": "assets/carousel_posters/poster_bug-busters.png"
+            },
+            "Bug Busters": {
+                        "id": "bug-busters",
+                        "title": "Bug Busters : Debugging Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "12:00 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual C code-debugging competition. The preliminary round consists of short-answer questions on C syntax and output prediction.",
+                        "poster": "assets/carousel_posters/poster_bug-busters.png"
+            },
+            "BUG BUSTERS": {
+                        "id": "bug-busters",
+                        "title": "Bug Busters : Debugging Contest",
+                        "category": "INDIVIDUAL",
+                        "date": "29 January 2027",
+                        "time": "12:00 PM",
+                        "venue": "SW Lab 2",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,000 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An individual C code-debugging competition. The preliminary round consists of short-answer questions on C syntax and output prediction.",
+                        "poster": "assets/carousel_posters/poster_bug-busters.png"
+            },
+            "sparq": {
+                        "id": "sparq",
+                        "title": "SparQ : The Quiz Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An institutional team quiz. Each institution selects one two-member team through an institution-level quiz to represent it at the main quiz.",
+                        "poster": "assets/carousel_posters/poster_sparq.png"
+            },
+            "SparQ": {
+                        "id": "sparq",
+                        "title": "SparQ : The Quiz Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An institutional team quiz. Each institution selects one two-member team through an institution-level quiz to represent it at the main quiz.",
+                        "poster": "assets/carousel_posters/poster_sparq.png"
+            },
+            "SPARQ": {
+                        "id": "sparq",
+                        "title": "SparQ : The Quiz Contest",
+                        "category": "TEAMS OF 2",
+                        "date": "29 January 2027",
+                        "time": "01:30 PM",
+                        "venue": "Main Stage",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b92,500 | 2nd Prize: \u20b91,500 | 3rd Prize: \u20b91,000",
+                        "desc": "An institutional team quiz. Each institution selects one two-member team through an institution-level quiz to represent it at the main quiz.",
+                        "poster": "assets/carousel_posters/poster_sparq.png"
+            },
+            "solvx": {
+                        "id": "solvx",
+                        "title": "SolvX : From Problem to Solution (Continuous Hackathon)",
+                        "category": "TEAMS (UP TO 4)",
+                        "date": "28 & 29 January 2027",
+                        "time": "Continuous Hackathon",
+                        "venue": "Central Space & Online",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b93,000 | 2nd Prize: \u20b92,000 | 3rd Prize: \u20b91,000",
+                        "desc": "An online team competition in which participants analyse a real-time problem statement and propose an innovative, practical solution with potential for startup development.",
+                        "poster": "assets/carousel_posters/poster_solvx.png"
+            },
+            "SolvX": {
+                        "id": "solvx",
+                        "title": "SolvX : From Problem to Solution (Continuous Hackathon)",
+                        "category": "TEAMS (UP TO 4)",
+                        "date": "28 & 29 January 2027",
+                        "time": "Continuous Hackathon",
+                        "venue": "Central Space & Online",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b93,000 | 2nd Prize: \u20b92,000 | 3rd Prize: \u20b91,000",
+                        "desc": "An online team competition in which participants analyse a real-time problem statement and propose an innovative, practical solution with potential for startup development.",
+                        "poster": "assets/carousel_posters/poster_solvx.png"
+            },
+            "SOLVX": {
+                        "id": "solvx",
+                        "title": "SolvX : From Problem to Solution (Continuous Hackathon)",
+                        "category": "TEAMS (UP TO 4)",
+                        "date": "28 & 29 January 2027",
+                        "time": "Continuous Hackathon",
+                        "venue": "Central Space & Online",
+                        "fee": "\u20b950 / Participant",
+                        "prize": "1st Prize: \u20b93,000 | 2nd Prize: \u20b92,000 | 3rd Prize: \u20b91,000",
+                        "desc": "An online team competition in which participants analyse a real-time problem statement and propose an innovative, practical solution with potential for startup development.",
+                        "poster": "assets/carousel_posters/poster_solvx.png"
             }
-        };
+};
 
         function openPosterModal(key) {
             const data = eventModalData[key];
@@ -8814,6 +9861,15 @@
             document.getElementById('modalEventTime').innerText = data.time;
             document.getElementById('modalEventVenue').innerText = data.venue;
             document.getElementById('modalEventFee').innerText = data.fee;
+
+            const regBtn = document.getElementById('modalRegisterBtn');
+            if (regBtn) {
+                regBtn.href = 'registration.html' + (data.id ? '?event=' + data.id : '');
+            }
+            const rulesBtn = document.getElementById('modalRulesBtn');
+            if (rulesBtn) {
+                rulesBtn.href = 'events.html' + (data.id ? '?event=' + data.id : '');
+            }
 
             const modal = document.getElementById('posterModal');
             modal.classList.add('active');
