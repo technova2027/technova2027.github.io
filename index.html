@@ -4536,15 +4536,15 @@
             position: relative;
             width: 100%;
             min-height: 100vh;
-            padding: 90px 20px 80px;
+            padding: 85px 20px 65px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: radial-gradient(circle at 50% 50%, #08162b 0%, #040a17 55%, #02050d 100%);
-            border-top: 1px solid rgba(0, 229, 255, 0.15);
-            border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+            background: radial-gradient(circle at 50% 50%, #030712 0%, #02040a 55%, #010205 100%);
+            border-top: 1px solid rgba(0, 229, 255, 0.12);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.12);
             perspective: 1200px;
             z-index: 10;
         }
@@ -4556,6 +4556,13 @@
             pointer-events: none;
             overflow: hidden;
             z-index: 1;
+        }
+        .nexus-particles-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2;
         }
         .nexus-glow-orb {
             position: absolute;
@@ -4569,26 +4576,27 @@
             width: 450px; height: 450px;
             top: 20%; left: 50%;
             transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(0, 229, 255, 0.4) 0%, rgba(0, 229, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.35) 0%, rgba(0, 229, 255, 0) 70%);
         }
         .nexus-glow-2 {
             width: 550px; height: 550px;
             bottom: 10%; left: 50%;
             transform: translate(-50%, 50%);
-            background: radial-gradient(circle, rgba(176, 38, 255, 0.3) 0%, rgba(176, 38, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(176, 38, 255, 0.25) 0%, rgba(176, 38, 255, 0) 70%);
             animation-delay: -4s;
         }
         .nexus-grid-plane {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background-image: 
-                linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
             background-size: 50px 50px;
             background-position: center center;
-            opacity: 0.6;
+            opacity: 0.5;
             mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
             -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
+            z-index: 1;
         }
         @keyframes cosmicGlowPulse {
             0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.25; }
@@ -4599,48 +4607,19 @@
         .nexus-header {
             position: relative;
             z-index: 5;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             max-width: 800px;
-        }
-        .nexus-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(4, 14, 26, 0.8);
-            border: 1px solid rgba(0, 229, 255, 0.4);
-            padding: 6px 18px;
-            border-radius: 30px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.78rem;
-            letter-spacing: 2px;
-            color: #00e5ff;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
-            backdrop-filter: blur(10px);
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .nexus-badge-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #00ff88;
-            box-shadow: 0 0 8px #00ff88;
-            animation: dotBlink 1.5s infinite;
-        }
-        @keyframes dotBlink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.75); }
         }
         .nexus-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
             color: #ffffff;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin: 0;
             line-height: 1.15;
-            text-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.5), 0 0 50px rgba(0, 229, 255, 0.25);
         }
         .neon-text-cyan {
             background: linear-gradient(135deg, #00e5ff 0%, #00ff88 100%);
@@ -4733,39 +4712,39 @@
         .brain-ambient-halo {
             position: absolute;
             top: 50%; left: 50%;
-            width: 380px; height: 380px;
+            width: 520px; height: 520px;
             transform: translate(-50%, -50%);
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 229, 255, 0.42) 0%, rgba(176, 38, 255, 0.30) 45%, transparent 70%);
-            filter: blur(40px);
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.45) 0%, rgba(176, 38, 255, 0.32) 45%, transparent 70%);
+            filter: blur(48px);
             animation: brainHaloBreathing 4.5s ease-in-out infinite alternate;
             z-index: 1;
         }
         .brain-pulse-ring {
             position: absolute;
             top: 50%; left: 50%;
-            width: 280px; height: 280px;
+            width: 380px; height: 380px;
             transform: translate(-50%, -50%);
             border-radius: 50%;
             border: 1px solid rgba(0, 229, 255, 0.45);
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+            box-shadow: 0 0 28px rgba(0, 229, 255, 0.4);
             animation: brainPulseWave 3s ease-out infinite;
             z-index: 2;
         }
         @keyframes brainHaloBreathing {
             0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.65; }
-            100% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; filter: blur(48px); }
+            100% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; filter: blur(52px); }
         }
         @keyframes brainPulseWave {
             0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.9; }
             100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
         }
 
-        /* 3D Brain Visual Container */
+        /* 3D Brain Visual Container - Dominant Centerpiece */
         .brain-visual-container {
             position: relative;
-            width: 360px;
-            max-width: 82vw;
+            width: 480px;
+            max-width: 86vw;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -4781,9 +4760,9 @@
             mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
             -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
             mix-blend-mode: screen;
-            filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.95)) 
-                    drop-shadow(0 0 70px rgba(176, 38, 255, 0.65))
-                    drop-shadow(0 0 110px rgba(0, 255, 136, 0.35));
+            filter: drop-shadow(0 0 35px rgba(0, 229, 255, 0.95)) 
+                    drop-shadow(0 0 75px rgba(176, 38, 255, 0.70))
+                    drop-shadow(0 0 120px rgba(0, 255, 136, 0.40));
             transition: transform 0.5s ease;
         }
         .brain-laser-scanline {
@@ -4792,7 +4771,7 @@
             height: 3px;
             background: linear-gradient(90deg, transparent 0%, #00e5ff 30%, #ffffff 50%, #00e5ff 70%, transparent 100%);
             box-shadow: 0 0 15px #00e5ff, 0 0 30px #00e5ff;
-            opacity: 0.7;
+            opacity: 0.75;
             animation: laserScanSweep 3.6s ease-in-out infinite;
             pointer-events: none;
         }
@@ -4810,22 +4789,22 @@
 
         .brain-status-pill {
             margin-top: 10px;
-            background: rgba(5, 15, 28, 0.88);
-            border: 1px solid rgba(0, 229, 255, 0.45);
+            background: rgba(4, 12, 24, 0.9);
+            border: 1px solid rgba(0, 229, 255, 0.5);
             padding: 4px 14px;
             border-radius: 20px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 0.72rem;
             letter-spacing: 1.5px;
             color: #00e5ff;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
             backdrop-filter: blur(8px);
             z-index: 4;
             display: inline-flex;
             align-items: center;
         }
 
-        /* 4 Circulating Metric Capsules (Universal Studios Style 3D Orbit) */
+        /* 4 Sleek Circulating Telemetry Pods (Compact & Non-Rectangular) */
         .nexus-orbit-carousel {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -4836,7 +4815,7 @@
         .nexus-orbit-card {
             position: absolute;
             top: 50%; left: 50%;
-            width: 250px;
+            width: 140px;
             transform-style: preserve-3d;
             will-change: transform, opacity, z-index;
             cursor: pointer;
@@ -4844,131 +4823,83 @@
             user-select: none;
             transition: box-shadow 0.3s ease;
         }
-        .nexus-card-glass {
+        .nexus-capsule-glass {
             position: relative;
-            background: linear-gradient(135deg, rgba(8, 20, 38, 0.94) 0%, rgba(4, 10, 22, 0.98) 100%);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            border-radius: 18px;
-            padding: 20px 16px;
+            background: linear-gradient(145deg, rgba(5, 14, 28, 0.88) 0%, rgba(2, 7, 16, 0.94) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.42);
+            border-radius: 20px;
+            padding: 12px 10px 10px;
             text-align: center;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 229, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), 0 0 15px rgba(0, 229, 255, 0.2);
             overflow: hidden;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
         }
-        .nexus-orbit-card:hover .nexus-card-glass,
-        .nexus-orbit-card.is-front .nexus-card-glass,
-        .nexus-orbit-card.is-front-node .nexus-card-glass {
+        .nexus-orbit-card:hover .nexus-capsule-glass,
+        .nexus-orbit-card.is-front-node .nexus-capsule-glass {
             border-color: #00e5ff;
-            box-shadow: 0 14px 45px rgba(0, 0, 0, 0.85), 
-                        0 0 30px rgba(0, 229, 255, 0.45),
-                        inset 0 0 15px rgba(0, 229, 255, 0.2);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.85), 
+                        0 0 25px rgba(0, 229, 255, 0.55),
+                        inset 0 0 12px rgba(0, 229, 255, 0.25);
         }
-        .card-scanner-beam {
-            position: absolute;
-            top: 0; left: -100%;
-            width: 60%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
-            transform: skewX(-25deg);
-            animation: cardScanner 4s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes cardScanner {
-            0%, 40% { left: -100%; }
-            70%, 100% { left: 160%; }
-        }
-        .card-icon-pill {
+        .capsule-icon-glow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 44px; height: 44px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-            font-size: 1.5rem;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+            position: relative;
         }
-        .icon-gold { background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.45); }
-        .icon-green { background: rgba(0, 255, 136, 0.12); border: 1px solid rgba(0, 255, 136, 0.45); }
-        .icon-cyan { background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.45); }
-        .icon-purple { background: rgba(192, 132, 252, 0.12); border: 1px solid rgba(192, 132, 252, 0.45); }
-
-        /* Futuristic HUD Corner Crosshairs */
-        .hud-corner {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-color: rgba(0, 229, 255, 0.75);
-            border-style: solid;
-            pointer-events: none;
-            transition: all 0.3s ease;
+        .capsule-icon-glow.icon-gold {
+            background: radial-gradient(circle, rgba(255, 184, 0, 0.25) 0%, rgba(255, 184, 0, 0.05) 70%);
+            border: 1px solid rgba(255, 184, 0, 0.5);
+            color: #ffb800;
+            box-shadow: 0 0 12px rgba(255, 184, 0, 0.4);
         }
-        .hud-corner-tl {
-            top: 7px;
-            left: 7px;
-            border-width: 2px 0 0 2px;
+        .capsule-icon-glow.icon-green {
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.25) 0%, rgba(0, 255, 136, 0.05) 70%);
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
         }
-        .hud-corner-br {
-            bottom: 7px;
-            right: 7px;
-            border-width: 0 2px 2px 0;
+        .capsule-icon-glow.icon-cyan {
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.25) 0%, rgba(0, 229, 255, 0.05) 70%);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            color: #00e5ff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
         }
-
+        .capsule-icon-glow.icon-purple {
+            background: radial-gradient(circle, rgba(176, 38, 255, 0.25) 0%, rgba(176, 38, 255, 0.05) 70%);
+            border: 1px solid rgba(176, 38, 255, 0.5);
+            color: #b026ff;
+            box-shadow: 0 0 12px rgba(176, 38, 255, 0.4);
+        }
         .metric-hud-icon {
-            font-size: 1.55rem;
-            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
+            font-size: 1.25rem;
             display: inline-block;
         }
         .metric-hud-num {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.6rem, 3.5vw, 2.1rem);
-            font-weight: 900;
-            background: linear-gradient(135deg, #00ff88, #00e5ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
-            margin: 4px 0 2px;
-        }
-        .metric-hud-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
+            font-size: 1.25rem !important;
             font-weight: 800;
             color: #ffffff;
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+            letter-spacing: 0.5px;
+            line-height: 1.15;
+            margin: 2px 0 3px;
         }
-        .metric-hud-desc {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.74rem;
-            color: #8da2b5;
-            line-height: 1.3;
-        }
-        .card-orbit-badge {
-            margin-top: 8px;
+        .metric-hud-title {
             font-family: 'Share Tech Mono', monospace;
             font-size: 0.65rem;
-            color: #8da2b5;
+            color: #94a3b8;
             letter-spacing: 1.2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            opacity: 0.8;
-        }
-        .card-orbit-dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: #00e5ff;
-            box-shadow: 0 0 6px #00e5ff;
-        }
-        .nexus-orbit-card.is-front .card-orbit-dot {
-            background: #00ff88;
-            box-shadow: 0 0 8px #00ff88;
-        }
-        .nexus-orbit-card.is-front .card-orbit-badge {
-            color: #00ff88;
-            font-weight: bold;
+            text-transform: uppercase;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         /* Quick Navigation Bar */
@@ -4980,21 +4911,21 @@
             justify-content: center;
             gap: 10px;
             max-width: 900px;
-            margin: 0 auto 12px;
+            margin: 0 auto;
         }
         .nexus-nav-btn {
-            background: rgba(8, 20, 36, 0.85);
+            background: rgba(6, 16, 30, 0.85);
             border: 1px solid rgba(0, 229, 255, 0.3);
             color: #8da2b5;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             letter-spacing: 0.8px;
-            padding: 8px 16px;
+            padding: 7px 15px;
             border-radius: 25px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
             transition: all 0.25s ease;
             backdrop-filter: blur(8px);
@@ -5012,38 +4943,24 @@
             color: #00e5ff;
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
         }
-        .nexus-gesture-hint {
-            position: relative;
-            z-index: 15;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.72rem;
-            color: #64748b;
-            letter-spacing: 1.5px;
-            text-align: center;
-            margin-top: 4px;
-        }
 
         /* Responsive Mobile Redefinition */
         @media screen and (max-width: 768px) {
             .festival-nexus-section {
                 min-height: 100svh;
-                padding: 55px 12px 35px;
+                padding: 50px 12px 30px;
                 justify-content: space-evenly;
             }
             .nexus-header {
-                margin-bottom: 10px;
+                margin-bottom: 5px;
             }
             .nexus-title {
-                font-size: 1.7rem;
-                letter-spacing: 1.5px;
-            }
-            .nexus-subtitle {
-                font-size: 0.72rem;
-                letter-spacing: 1px;
+                font-size: 2rem;
+                letter-spacing: 2px;
             }
             .nexus-orbit-arena {
                 height: 480px;
-                margin: 5px auto 15px;
+                margin: 0 auto 10px;
             }
             .nexus-orbital-rings-system {
                 width: 380px;
@@ -5051,54 +4968,43 @@
                 transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-8deg);
             }
             .brain-visual-container {
-                width: 230px;
+                width: 290px;
             }
             .brain-ambient-halo {
-                width: 250px;
-                height: 250px;
+                width: 320px;
+                height: 320px;
             }
             .brain-pulse-ring {
-                width: 200px;
-                height: 200px;
+                width: 240px;
+                height: 240px;
             }
             .brain-status-pill {
-                font-size: 0.64rem;
-                padding: 3px 10px;
+                font-size: 0.62rem;
+                padding: 2px 10px;
             }
             .nexus-orbit-card {
-                width: 154px;
+                width: 112px;
             }
-            .nexus-card-glass {
-                padding: 14px 10px;
-                border-radius: 14px;
+            .nexus-capsule-glass {
+                padding: 8px 6px 7px;
+                border-radius: 16px;
             }
-            .card-icon-pill {
-                width: 36px;
-                height: 36px;
-                font-size: 1.25rem;
-                margin-bottom: 4px;
+            .capsule-icon-glow {
+                width: 28px;
+                height: 28px;
+                font-size: 0.95rem;
+                margin-bottom: 2px;
             }
             .metric-hud-num {
-                font-size: 1.38rem !important;
+                font-size: 1.02rem !important;
             }
             .metric-hud-title {
-                font-size: 0.68rem !important;
-                letter-spacing: 1px !important;
-            }
-            .metric-hud-desc {
-                font-size: 0.66rem !important;
-                line-height: 1.2 !important;
-            }
-            .card-orbit-badge {
-                font-size: 0.6rem;
-                margin-top: 4px;
+                font-size: 0.54rem;
+                letter-spacing: 0.8px;
             }
             .nexus-nav-btn {
                 font-size: 0.68rem;
-                padding: 6px 12px;
-            }
-            .nexus-gesture-hint {
-                font-size: 0.64rem;
+                padding: 5px 11px;
             }
         }
         .swiper-slide {
@@ -7496,21 +7402,7 @@
                 </div>
             </div>
 
-            <!-- HERO ACTION BUTTONS & FESTIVAL HIGHLIGHT -->
-            <div class="hero-actions-container animate__animated animate__fadeInUp">
-                <div class="hero-badge-pill">
-                    <span class="live-dot-pulse"></span>
-                    <span>₹1,00,000 TOTAL PRIZE POOL • 17+ EVENTS • 28 &amp; 29 JAN 2027</span>
-                </div>
-                
-                <div class="hero-btn-group">
-                    <a href="#events" class="btn-cyber-primary">
-                        <span class="btn-cyber-text">⚡ EXPLORE EVENTS</span>
-                    </a>
-                </div>
-            </div>
-
-            <a href="#events" class="scroll-indicator animate__animated animate__fadeIn animate__delay-2s">
+            <a href="#festival-nexus" class="scroll-indicator animate__animated animate__fadeIn animate__delay-2s">
                 <svg viewBox="0 0 24 24">
                     <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
@@ -7522,6 +7414,7 @@
     <section id="festival-nexus" class="festival-nexus-section cyber-metrics-container" aria-label="Festival Highlights &amp; Telemetry">
         <!-- Ambient Cyber Atmosphere Background Elements -->
         <div class="nexus-cosmic-bg">
+            <canvas id="nexusParticlesCanvas" class="nexus-particles-canvas"></canvas>
             <div class="nexus-glow-orb nexus-glow-1"></div>
             <div class="nexus-glow-orb nexus-glow-2"></div>
             <div class="nexus-grid-plane"></div>
@@ -7529,16 +7422,9 @@
 
         <!-- Section Header -->
         <div class="nexus-header text-center">
-            <div class="nexus-badge-pill animate__animated animate__fadeIn">
-                <span class="nexus-badge-dot"></span>
-                <span>FESTIVAL TELEMETRY • CORE NEXUS</span>
-            </div>
             <h2 class="nexus-title">
-                FESTIVAL <span class="neon-text-cyan">AT A GLANCE</span>
+                TECHNOVA <span class="neon-text-cyan">3.0</span>
             </h2>
-            <p class="nexus-subtitle">
-                STATE-LEVEL ENGINEERING TECHFEST • 28 &amp; 29 JANUARY 2027 • EKNM GPTC
-            </p>
         </div>
 
         <!-- 3D Universal Studios Orbital Stage -->
@@ -7550,7 +7436,7 @@
                 <div class="orbital-horizon-glow"></div>
             </div>
 
-            <!-- Central 3D Glowing Cyber Brain Core -->
+            <!-- Central 3D Glowing Cyber Brain Core (Enlarged Centerpiece) -->
             <div class="nexus-brain-centerpiece" id="nexusBrainCenter">
                 <!-- Deep Radial Glow & Aura Behind Brain -->
                 <div class="brain-ambient-halo"></div>
@@ -7569,78 +7455,50 @@
                 </div>
             </div>
 
-            <!-- Circulating 3D Orbit Nodes (Universal Cinema Rotation System) -->
+            <!-- Circulating 3D Orbit Nodes (Sleek Compact Telemetry Pods) -->
             <div class="nexus-orbit-carousel" id="nexusOrbitCarousel">
                 
                 <!-- Node 1: COMPETITIONS -->
                 <div class="nexus-orbit-card metric-hud-card" data-orbit-index="0" data-hud-card="1" onclick="selectOrbitCard(0)">
-                    <div class="nexus-card-glass">
-                        <div class="hud-corner hud-corner-tl"></div>
-                        <div class="hud-corner hud-corner-br"></div>
-                        <div class="card-scanner-beam"></div>
-                        <div class="card-icon-pill icon-gold">
+                    <div class="nexus-capsule-glass">
+                        <div class="capsule-icon-glow icon-gold">
                             <span class="metric-hud-icon">🏆</span>
                         </div>
                         <div class="metric-hud-num" data-target="17" data-suffix="+">17+</div>
                         <div class="metric-hud-title">COMPETITIONS</div>
-                        <div class="metric-hud-desc">Coding, AI, Hardware, Gaming &amp; Design</div>
-                        <div class="card-orbit-badge">
-                            <span class="card-orbit-dot"></span> ORBIT NODE 01
-                        </div>
                     </div>
                 </div>
 
                 <!-- Node 2: TOTAL PRIZE POOL -->
                 <div class="nexus-orbit-card metric-hud-card" data-orbit-index="1" data-hud-card="2" onclick="selectOrbitCard(1)">
-                    <div class="nexus-card-glass">
-                        <div class="hud-corner hud-corner-tl"></div>
-                        <div class="hud-corner hud-corner-br"></div>
-                        <div class="card-scanner-beam"></div>
-                        <div class="card-icon-pill icon-green">
+                    <div class="nexus-capsule-glass">
+                        <div class="capsule-icon-glow icon-green">
                             <span class="metric-hud-icon">💰</span>
                         </div>
                         <div class="metric-hud-num" data-prefix="₹" data-target="100000" data-currency="true">₹1,00,000</div>
-                        <div class="metric-hud-title">TOTAL PRIZE POOL</div>
-                        <div class="metric-hud-desc">₹1,00,000 Cash Awards, Trophies &amp; Certs</div>
-                        <div class="card-orbit-badge">
-                            <span class="card-orbit-dot"></span> ORBIT NODE 02
-                        </div>
+                        <div class="metric-hud-title">PRIZE POOL</div>
                     </div>
                 </div>
 
                 <!-- Node 3: NON-STOP TECH -->
                 <div class="nexus-orbit-card metric-hud-card" data-orbit-index="2" data-hud-card="3" onclick="selectOrbitCard(2)">
-                    <div class="nexus-card-glass">
-                        <div class="hud-corner hud-corner-tl"></div>
-                        <div class="hud-corner hud-corner-br"></div>
-                        <div class="card-scanner-beam"></div>
-                        <div class="card-icon-pill icon-cyan">
+                    <div class="nexus-capsule-glass">
+                        <div class="capsule-icon-glow icon-cyan">
                             <span class="metric-hud-icon">⚡</span>
                         </div>
                         <div class="metric-hud-num" data-target="2" data-suffix=" DAYS">2 DAYS</div>
                         <div class="metric-hud-title">NON-STOP TECH</div>
-                        <div class="metric-hud-desc">28 &amp; 29 January 2027 • EKNM GPTC</div>
-                        <div class="card-orbit-badge">
-                            <span class="card-orbit-dot"></span> ORBIT NODE 03
-                        </div>
                     </div>
                 </div>
 
                 <!-- Node 4: PARTICIPANTS -->
                 <div class="nexus-orbit-card metric-hud-card" data-orbit-index="3" data-hud-card="4" onclick="selectOrbitCard(3)">
-                    <div class="nexus-card-glass">
-                        <div class="hud-corner hud-corner-tl"></div>
-                        <div class="hud-corner hud-corner-br"></div>
-                        <div class="card-scanner-beam"></div>
-                        <div class="card-icon-pill icon-purple">
+                    <div class="nexus-capsule-glass">
+                        <div class="capsule-icon-glow icon-purple">
                             <span class="metric-hud-icon">🚀</span>
                         </div>
                         <div class="metric-hud-num" data-target="500" data-suffix="+">500+</div>
                         <div class="metric-hud-title">PARTICIPANTS</div>
-                        <div class="metric-hud-desc">Engineers &amp; Innovators Across Kerala</div>
-                        <div class="card-orbit-badge">
-                            <span class="card-orbit-dot"></span> ORBIT NODE 04
-                        </div>
                     </div>
                 </div>
 
@@ -7661,12 +7519,6 @@
             <button type="button" class="nexus-nav-btn" onclick="selectOrbitCard(3)" data-nav="3">
                 <span class="btn-glyph">🚀</span> <span>500+ Techies</span>
             </button>
-        </div>
-
-        <!-- Interactive Orbit Instruction Hint -->
-        <div class="nexus-gesture-hint">
-            <i class="fas fa-arrows-alt-h text-cyan me-1"></i>
-            <span>DRAG HORIZONTALLY OR TAP ANY NODE TO ROTATE 3D ORBIT</span>
         </div>
     </section>
 
@@ -9022,13 +8874,13 @@
                 // Radii for the 3D orbital ellipse
                 let rx, ry, rz;
                 if (isMobile) {
-                    // Confine rx so cards never clip screen boundaries
-                    rx = Math.max(90, Math.min(112, (w - 142) / 2));
-                    ry = 135; // Front sweeps down below brain, back sweeps up above brain
+                    // Confine rx so compact cyber capsules never clip screen boundaries
+                    rx = Math.max(95, Math.min(125, (w - 110) / 2));
+                    ry = 140; // Front sweeps down below enlarged brain, back sweeps up above brain
                     rz = 130; // 3D depth range
                 } else {
-                    rx = Math.max(260, Math.min(420, w * 0.38));
-                    ry = 110; // Front sweeps down below brain, back sweeps up above brain
+                    rx = Math.max(300, Math.min(460, w * 0.42));
+                    ry = 125; // Front sweeps down below enlarged brain, back sweeps up above brain
                     rz = 220;
                 }
                 return { rx, ry, rz, isMobile };
@@ -9174,11 +9026,106 @@
             renderOrbit();
         }
 
+        /* =========================================================================
+           TECHNOVA 2027: SECTION 2 NEXUS SYNAPTIC PARTICLES ENGINE
+           Renders floating cyber constellations and shimmering synaptic particles
+           specifically inside the Festival Nexus background.
+           ========================================================================= */
+        function initNexusParticles() {
+            const canvas = document.getElementById('nexusParticlesCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let w = canvas.width = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
+            let h = canvas.height = canvas.parentElement ? canvas.parentElement.clientHeight : 600;
+
+            const particleCount = window.innerWidth < 768 ? 28 : 52;
+            const particles = [];
+            const colors = ['#00e5ff', '#b026ff', '#00ff88', '#38bdf8', '#a855f7'];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.42,
+                    vy: (Math.random() - 0.5) * 0.42,
+                    radius: Math.random() * 1.8 + 0.8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.6 + 0.2,
+                    pulseSpeed: Math.random() * 0.02 + 0.01
+                });
+            }
+
+            function resizeCanvas() {
+                if (!canvas.parentElement) return;
+                w = canvas.width = canvas.parentElement.clientWidth;
+                h = canvas.height = canvas.parentElement.clientHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+
+                // Draw synaptic network connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const maxDist = 95;
+
+                        if (dist < maxDist) {
+                            const lineAlpha = (1 - dist / maxDist) * 0.18;
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 229, 255, ${lineAlpha})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Update and draw particles with cyber glow
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+                    if (p.y < 0) p.y = h;
+                    if (p.y > h) p.y = 0;
+
+                    p.alpha += Math.sin(Date.now() * p.pulseSpeed) * 0.008;
+                    const clampedAlpha = Math.max(0.15, Math.min(0.85, p.alpha));
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = clampedAlpha;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.globalAlpha = 1.0;
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
         // Initialize when DOM is ready
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initUniversalOrbitEngine);
+            document.addEventListener('DOMContentLoaded', () => {
+                initUniversalOrbitEngine();
+                initNexusParticles();
+            });
         } else {
             initUniversalOrbitEngine();
+            initNexusParticles();
         }
 
         // Trigger dynamic fly-in animation when scrolling to Explore Events section
