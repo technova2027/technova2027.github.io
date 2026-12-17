@@ -3729,8 +3729,8 @@
                 <div class="team-modal-icon-badge mb-2">
                     <i class="fas fa-users-cog"></i>
                 </div>
-                <h3 class="team-modal-title" id="teamModalEventTitle">TEAM SQUAD ROSTER</h3>
-                <div class="team-modal-subtitle" id="teamModalEventSub">Configure Squad Members</div>
+                <h3 class="team-modal-title" id="teamModalEventTitle">TEAM EVENT</h3>
+                <div class="team-modal-subtitle" id="teamModalEventSub">Configure Team Members</div>
             </div>
 
             <!-- Team Sizing & Pricing Rule Banner -->
@@ -3738,7 +3738,7 @@
                 <div class="d-flex align-items-center justify-content-between mb-1 flex-wrap gap-1">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fas fa-info-circle text-info"></i>
-                        <strong class="text-white" id="teamModalRuleHeading">TEAM SQUAD SPECIFICATION</strong>
+                        <strong class="text-white" id="teamModalRuleHeading">TEAM EVENT SPECIFICATION</strong>
                     </div>
                     <span class="badge bg-dark border border-cyan text-cyan" id="teamModalSizePill">Min 2 • Max 4</span>
                 </div>
@@ -3753,11 +3753,11 @@
             <!-- Member 1: Team Leader Card (Prominent & Auto-Filled) -->
             <div class="team-leader-card mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="leader-badge-title"><i class="fas fa-crown text-warning me-1"></i> SQUAD LEADER (REGISTERING DELEGATE)</span>
+                    <span class="leader-badge-title"><i class="fas fa-crown text-warning me-1"></i> TEAM LEADER</span>
                     <span class="badge bg-warning text-dark fw-bold" style="font-size:0.68rem;">MEMBER 1 • LEADER</span>
                 </div>
                 <div class="leader-name-display" id="teamLeaderNameDisplay">
-                    Team Leader
+                    1. TEAM LEADER
                 </div>
                 <div class="leader-sub-text">
                     <i class="fas fa-check-circle text-success me-1"></i> Auto-linked from your Registration Profile
@@ -3766,8 +3766,7 @@
 
             <!-- Teammates Section Header -->
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="section-sub-title"><i class="fas fa-user-plus text-info me-1"></i> ADDITIONAL TEAMMATES</span>
-                <span class="teammate-count-badge" id="teammatesCountBadge">1 Teammate Added</span>
+                <span class="section-sub-title"><i class="fas fa-user-plus text-info me-1"></i> ADDITIONAL TEAM MATES</span>
             </div>
 
             <!-- Dynamic Teammates Container -->
@@ -3793,7 +3792,7 @@
             <!-- Live Fee Preview Box -->
             <div class="team-modal-total-box p-3 mb-3 d-flex justify-content-between align-items-center">
                 <div>
-                    <div class="small text-secondary" style="font-size:0.75rem;">EVALUATED SQUAD ENTRY FEE</div>
+                    <div class="small text-secondary" style="font-size:0.75rem;">EVALUATED TEAM ENTRY FEE</div>
                     <div class="text-white fw-bold" id="teamModalCountPreview">2 Members @ ₹50 / member</div>
                 </div>
                 <div class="text-end">
@@ -3807,7 +3806,7 @@
                     <i class="fas fa-times me-1"></i> CANCEL
                 </button>
                 <button type="button" class="btn btn-proceed-rules flex-grow-1 py-2" onclick="confirmTeamModal()">
-                    <i class="fas fa-check-circle me-1"></i> CONFIRM SQUAD
+                    <i class="fas fa-check-circle me-1"></i> CONFIRM TEAM
                 </button>
             </div>
         </div>
@@ -4083,7 +4082,7 @@
             // Title & Subtitle
             const titleEl = document.getElementById('teamModalEventTitle');
             const subEl = document.getElementById('teamModalEventSub');
-            if (titleEl) titleEl.textContent = `${eventName.toUpperCase()} • SQUAD ROSTER`;
+            if (titleEl) titleEl.textContent = `${eventName.toUpperCase()} • TEAM EVENT`;
             if (subEl) subEl.textContent = `${slotLabel} • ${input.getAttribute('data-venue') || 'Venue TBA'}`;
 
             // Configure Rule Banner
@@ -4095,24 +4094,26 @@
 
             if (isSchoolQuiz) {
                 if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-graduation-cap text-warning me-1"></i> SCHOOL STUDENTS QUIZ SPECIFICATION';
-                if (ruleTxt) ruleTxt.innerHTML = 'Sci-Nova (Science Quiz for School Students) requires <strong>exactly 2 participants</strong> (1 Team Leader + 1 Teammate).';
+                if (ruleTxt) ruleTxt.innerHTML = 'Sci-Nova (Science Quiz for School Students) requires <strong>exactly 2 participants</strong> (1 Team Leader + Member 2).';
                 if (sizePill) sizePill.textContent = 'Exactly 2 Participants';
             } else if (maxMembers === 2 && minMembers === 2) {
                 if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-user-friends text-info me-1"></i> TEAMS OF 2 SPECIFICATION';
-                if (ruleTxt) ruleTxt.innerHTML = 'This contest is strictly for <strong>teams of exactly 2 participants</strong> (1 Team Leader + 1 Teammate).';
+                if (ruleTxt) ruleTxt.innerHTML = 'This contest is strictly for <strong>teams of exactly 2 participants</strong> (1 Team Leader + Member 2).';
                 if (sizePill) sizePill.textContent = 'Teams of 2';
             } else if (minMembers === 1 && maxMembers === 2) {
                 if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-gamepad text-info me-1"></i> INDIVIDUAL / PAIR SPECIFICATION';
                 if (ruleTxt) ruleTxt.innerHTML = 'You can participate as an <strong>individual or pair</strong> (up to 2 participants).';
                 if (sizePill) sizePill.textContent = 'Max 2 Students';
             } else {
-                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-users text-info me-1"></i> TEAM SQUAD SPECIFICATION';
-                if (ruleTxt) ruleTxt.innerHTML = 'Team size: <strong>Minimum 2 students and Maximum 4 students</strong>. Only the Team Leader registers for the squad.';
+                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-users text-info me-1"></i> TEAM EVENT SPECIFICATION';
+                if (ruleTxt) ruleTxt.innerHTML = 'Team size: <strong>Minimum 2 students and Maximum 4 students</strong>. Only the Team Leader registers for the team.';
                 if (sizePill) sizePill.textContent = 'Min 2 • Max 4';
             }
 
-            // Member 1 (Leader): Pre-fill prominent leader display
-            const leaderName = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
+            // Member 1 (Leader): Pre-fill prominent leader display with "1. NAME"
+            let rawLeaderName = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
+            rawLeaderName = rawLeaderName.replace(/^1\.\s*/, '').trim();
+            const leaderName = `1. ${rawLeaderName}`;
             const leaderDisp = document.getElementById('teamLeaderNameDisplay');
             if (leaderDisp) leaderDisp.textContent = leaderName;
 
@@ -4148,6 +4149,30 @@
             if (modal) modal.style.display = 'flex';
         }
 
+        function handleTeammateFocus(input, memberNum) {
+            const prefix = `${memberNum}. `;
+            if (!input.value || !input.value.startsWith(prefix)) {
+                input.value = prefix;
+            }
+            setTimeout(() => {
+                if (input.value === prefix) {
+                    input.setSelectionRange(prefix.length, prefix.length);
+                }
+            }, 10);
+        }
+
+        function handleTeammateInput(input, memberNum) {
+            const prefix = `${memberNum}. `;
+            let val = input.value.toUpperCase();
+            if (!val.startsWith(prefix)) {
+                const raw = val.replace(/^\d+\.\s*/, '').trimStart();
+                input.value = prefix + raw;
+            } else {
+                input.value = val;
+            }
+            updateTeamModalFeePreview();
+        }
+
         function renderTeammateRow(memberNum, nameVal = '', isRequired = false) {
             const container = document.getElementById('dynamicTeammatesContainer');
             if (!container) return;
@@ -4157,11 +4182,20 @@
             row.id = `teammateRow_${memberNum}`;
             row.setAttribute('data-member-num', memberNum);
 
+            const prefix = `${memberNum}. `;
+            let formattedVal = (nameVal || '').trim().toUpperCase();
+            if (formattedVal) {
+                const cleanName = formattedVal.replace(/^\d+\.\s*/, '').trim();
+                formattedVal = cleanName ? `${prefix}${cleanName}` : prefix;
+            } else {
+                formattedVal = prefix;
+            }
+
             const labelHtml = isRequired
-                ? `<span><i class="fas fa-user-plus text-info me-1"></i> Member ${memberNum} (Teammate ${memberNum - 1}) <span class="text-danger">*</span></span>
+                ? `<span><i class="fas fa-user-plus text-info me-1"></i> MEMBER ${memberNum} <span class="text-danger">*</span></span>
                    <span class="badge bg-info text-dark py-0 px-2" style="font-size:0.68rem;">REQUIRED</span>`
-                : `<span><i class="fas fa-user-plus text-info me-1"></i> Member ${memberNum} (Teammate ${memberNum - 1})</span>
-                   <button type="button" class="btn-remove-teammate" onclick="removeTeammateRow(${memberNum})" title="Remove this member">
+                : `<span><i class="fas fa-user-plus text-info me-1"></i> MEMBER ${memberNum}</span>
+                   <button type="button" class="btn-remove-teammate" onclick="removeTeammateRow(${memberNum})" title="Remove Member ${memberNum}">
                        <i class="fas fa-trash-alt me-1"></i> Remove
                    </button>`;
 
@@ -4170,9 +4204,11 @@
                     ${labelHtml}
                 </div>
                 <input type="text" class="teammate-input-field" id="teammateInput_${memberNum}" 
-                       placeholder="Enter full name of Teammate ${memberNum - 1}${isRequired ? ' (Required)' : ' (Optional)'}" 
-                       value="${escapeHtml(nameVal)}"
-                       oninput="updateTeamModalFeePreview()">
+                       placeholder="${prefix}ENTER FULL NAME${isRequired ? ' (REQUIRED)' : ' (OPTIONAL)'}" 
+                       value="${escapeHtml(formattedVal)}"
+                       onfocus="handleTeammateFocus(this, ${memberNum})"
+                       oninput="handleTeammateInput(this, ${memberNum})"
+                       autocomplete="off">
             `;
 
             container.appendChild(row);
@@ -4198,7 +4234,10 @@
 
             // Focus newly added input
             const newInp = document.getElementById(`teammateInput_${nextMemberNum}`);
-            if (newInp) newInp.focus();
+            if (newInp) {
+                newInp.focus();
+                handleTeammateFocus(newInp, nextMemberNum);
+            }
         }
 
         function removeTeammateRow(memberNum) {
@@ -4215,17 +4254,21 @@
                     r.setAttribute('data-member-num', newNum);
                     const inp = r.querySelector('.teammate-input-field');
                     if (inp) {
+                        const raw = inp.value.replace(/^\d+\.\s*/, '').trim();
                         inp.id = `teammateInput_${newNum}`;
-                        inp.placeholder = `Enter full name of Teammate ${newNum - 1}${newNum === 2 ? ' (Required)' : ' (Optional)'}`;
+                        inp.placeholder = `${newNum}. ENTER FULL NAME${newNum === 2 ? ' (REQUIRED)' : ' (OPTIONAL)'}`;
+                        inp.value = raw ? `${newNum}. ${raw}` : `${newNum}. `;
+                        inp.setAttribute('onfocus', `handleTeammateFocus(this, ${newNum})`);
+                        inp.setAttribute('oninput', `handleTeammateInput(this, ${newNum})`);
                     }
                     const lbl = r.querySelector('.teammate-input-label');
                     if (lbl) {
                         if (newNum === 2 && activeTeamModalContext.minMembers >= 2) {
-                            lbl.innerHTML = `<span><i class="fas fa-user-plus text-info me-1"></i> Member 2 (Teammate 1) <span class="text-danger">*</span></span>
+                            lbl.innerHTML = `<span><i class="fas fa-user-plus text-info me-1"></i> MEMBER 2 <span class="text-danger">*</span></span>
                                              <span class="badge bg-info text-dark py-0 px-2" style="font-size:0.68rem;">REQUIRED</span>`;
                         } else {
-                            lbl.innerHTML = `<span><i class="fas fa-user-plus text-info me-1"></i> Member ${newNum} (Teammate ${newNum - 1})</span>
-                                             <button type="button" class="btn-remove-teammate" onclick="removeTeammateRow(${newNum})" title="Remove this member">
+                            lbl.innerHTML = `<span><i class="fas fa-user-plus text-info me-1"></i> MEMBER ${newNum}</span>
+                                             <button type="button" class="btn-remove-teammate" onclick="removeTeammateRow(${newNum})" title="Remove Member ${newNum}">
                                                  <i class="fas fa-trash-alt me-1"></i> Remove
                                              </button>`;
                         }
@@ -4245,9 +4288,10 @@
             const count = rows.length;
             const total = count + 1; // +1 Leader
 
+            // Removed confusing right badge as requested
             const badge = document.getElementById('teammatesCountBadge');
             if (badge) {
-                badge.textContent = `${count} Teammate${count === 1 ? '' : 's'} (${total}/${maxMembers} Total)`;
+                badge.style.display = 'none';
             }
 
             const btnAdd = document.getElementById('btnAddTeammate');
@@ -4261,7 +4305,7 @@
                 if (notice) {
                     notice.style.display = 'block';
                     if (isSchoolQuiz) {
-                        notice.innerHTML = '<i class="fas fa-info-circle me-1 text-info"></i> School Quiz Squad is locked at <strong>exactly 2 participants</strong> (1 Leader + 1 Teammate).';
+                        notice.innerHTML = '<i class="fas fa-info-circle me-1 text-info"></i> School Quiz team is locked at <strong>exactly 2 participants</strong> (1 Team Leader + Member 2).';
                     } else {
                         notice.innerHTML = `<i class="fas fa-ban me-1 text-warning"></i> Maximum team limit reached (<strong>${maxMembers} members</strong>).`;
                     }
@@ -4285,7 +4329,8 @@
             // Count leader (1) + filled teammate inputs
             let count = 1;
             inputs.forEach(inp => {
-                if (inp.value.trim()) count++;
+                const raw = inp.value.replace(/^\d+\.\s*/, '').trim();
+                if (raw) count++;
             });
 
             const effectiveCount = Math.max(count, minMembers);
@@ -4293,7 +4338,7 @@
 
             const countEl = document.getElementById('teamModalCountPreview');
             const feeEl = document.getElementById('teamModalFeePreview');
-            if (countEl) countEl.textContent = `${effectiveCount} Delegates @ ₹50 / member`;
+            if (countEl) countEl.textContent = `${effectiveCount} Members @ ₹50 / member`;
             if (feeEl) feeEl.textContent = `₹${fee}`;
         }
 
@@ -4326,18 +4371,30 @@
             const input = document.getElementById(inputId);
             if (!input) return;
 
-            const leaderName = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
+            let rawLeader = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
+            rawLeader = rawLeader.replace(/^1\.\s*/, '').trim();
+            const leaderName = `1. ${rawLeader}`;
+
             const container = document.getElementById('dynamicTeammatesContainer');
             const inputs = container ? Array.from(container.querySelectorAll('.teammate-input-field')) : [];
 
-            const teammateNames = inputs.map(inp => inp.value.trim().toUpperCase()).filter(Boolean);
+            // Extract teammate names formatted cleanly as "2. NAME", "3. NAME", etc.
+            const teammateNames = [];
+            inputs.forEach((inp, idx) => {
+                const memberNum = idx + 2;
+                const raw = inp.value.replace(/^\d+\.\s*/, '').trim().toUpperCase();
+                if (raw) {
+                    teammateNames.push(`${memberNum}. ${raw}`);
+                }
+            });
+
             const errBox = document.getElementById('errTeammateValidation');
 
-            // Validation: if minMembers >= 2, Teammate 2 is required
+            // Validation: if minMembers >= 2, Member 2 is required
             if (minMembers >= 2 && teammateNames.length === 0) {
                 if (errBox) {
                     errBox.style.display = 'block';
-                    errBox.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i> Please enter Member 2 full name (minimum 2 members required).';
+                    errBox.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i> Please enter Member 2\'s full name (minimum 2 members required).';
                 }
                 const firstInp = inputs[0];
                 if (firstInp) firstInp.focus();
@@ -4458,10 +4515,10 @@
                     const squad = eventTeamMembers[eventName];
                     const badgeDiv = document.createElement('div');
                     badgeDiv.className = 'team-card-squad-badge';
-                    badgeDiv.title = 'Click to view or edit squad members';
+                    badgeDiv.title = 'Click to view or edit team members';
                     badgeDiv.innerHTML = `
                         <i class="fas fa-users text-info me-1"></i>
-                        <span class="fw-bold text-white">${squad.totalCount} Members (₹${squad.fee})</span>
+                        <span class="fw-bold text-white">${squad.totalCount} Members (${escapeHtml(squad.allMembers.join(', '))})</span>
                         <span class="btn-edit-squad-pill ms-2"><i class="fas fa-edit"></i> Edit</span>
                     `;
                     badgeDiv.onclick = function(e) {
@@ -5188,7 +5245,7 @@
                                         <span class="badge bg-success text-dark" style="font-size:0.65rem;"><i class="fas fa-users me-1"></i>TEAM (${team.totalCount} MEMBERS • ₹${team.fee})</span>
                                     </div>
                                     <div class="text-info small mt-1" style="font-size:0.72rem;">
-                                        <strong>Squad:</strong> ${escapeHtml(squadListStr)} (Leader: ${escapeHtml(team.leader)})
+                                        <strong>Team:</strong> ${escapeHtml(squadListStr)} (Leader: ${escapeHtml(team.leader)})
                                     </div>
                                     <div class="text-secondary small" style="font-size:0.70rem;">${day} • ${time} • ${venue}</div>
                                 </div>
@@ -5378,7 +5435,7 @@
                         </div>
                         ${ev.isTeam ? `
                             <div class="booked-event-squad-pill">
-                                <i class="fas fa-users me-1 text-info"></i><strong>SQUAD (${ev.totalMembers} MEMBERS):</strong> ${escapeHtml((ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', '))}
+                                <i class="fas fa-users me-1 text-info"></i><strong>TEAM (${ev.totalMembers} MEMBERS):</strong> ${escapeHtml((ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', '))}
                             </div>
                         ` : ''}
                         ${ev.desc ? `<div class="booked-event-desc">${escapeHtml((ev.desc || '').toUpperCase())}</div>` : ''}
@@ -5599,7 +5656,7 @@
                     doc.setFont("helvetica", "normal");
                     const squadMembersUpper = (ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', ');
                     const detailText = ev.isTeam 
-                        ? `[SQUAD OF ${ev.totalMembers}: ${squadMembersUpper}] • RS. 50/MEMBER`
+                        ? `[TEAM OF ${ev.totalMembers}: ${squadMembersUpper}] • RS. 50/MEMBER`
                         : `${(ev.desc || '').toUpperCase()} • [${(ev.category || 'ENTRY').toUpperCase()}]`;
                     const detailLines = doc.splitTextToSize(detailText, 62);
 
