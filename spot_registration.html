@@ -1094,8 +1094,7 @@
             .booked-event-fee { width: 100%; text-align: left; padding-left: 40px; display: flex; gap: 8px; align-items: baseline; }
         }
 
-        @media print {
-            body * { visibility: hidden; }
+        
             #successWrapper, #successWrapper * { visibility: visible; }
             #successWrapper { position: absolute; left: 0; top: 0; background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
             .success-card { border: 1px solid #333 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
@@ -2306,6 +2305,225 @@
             align-items: center;
         }
     
+    
+        /* COMPACT HERO HEADER FOR EVENT SELECTION & TERMS SECTIONS */
+        .technova-reg-header.compact-header .hero-step1-extra,
+        .technova-reg-header.compact-header .airport-board,
+        .technova-reg-header.compact-header .college-presents,
+        .technova-reg-header.compact-header .subtitle,
+        .technova-reg-header.compact-header #launch-notice {
+            display: none !important;
+        }
+        .technova-reg-header.compact-header {
+            margin-bottom: 20px !important;
+        }
+        .technova-reg-header.compact-header #main-heading {
+            margin-bottom: 0 !important;
+            font-size: clamp(2rem, 4.2vw, 2.9rem) !important;
+        }
+
+        /* ==========================================================================
+           PROMINENT HIGH-TECH CYBER DAY DIVIDER BANNERS
+           ========================================================================== */
+        .day-divider-banner {
+            background: linear-gradient(135deg, rgba(7, 18, 36, 0.96) 0%, rgba(11, 25, 48, 0.98) 100%);
+            border: 2px solid #00e5ff;
+            border-radius: 14px;
+            padding: 14px 20px;
+            box-shadow: 0 4px 25px rgba(0, 229, 255, 0.28), inset 0 0 15px rgba(0, 229, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .day-divider-banner[data-day-group="day-2"] {
+            background: linear-gradient(135deg, rgba(20, 10, 38, 0.96) 0%, rgba(28, 14, 52, 0.98) 100%);
+            border-color: #a855f7;
+            box-shadow: 0 4px 25px rgba(168, 85, 247, 0.28), inset 0 0 15px rgba(168, 85, 247, 0.1);
+        }
+        .day-divider-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: #00e5ff;
+            box-shadow: 0 0 12px #00e5ff;
+        }
+        .day-divider-banner[data-day-group="day-2"]::before {
+            background: #a855f7;
+            box-shadow: 0 0 12px #a855f7;
+        }
+        .day-banner-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 8px 18px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .day-banner-1 {
+            background: rgba(0, 229, 255, 0.22);
+            border: 2px solid #00e5ff;
+            color: #00e5ff;
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.9);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+        }
+        .day-banner-2 {
+            background: rgba(168, 85, 247, 0.22);
+            border: 2px solid #a855f7;
+            color: #f0abfc;
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.9);
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+        }
+        .day-banner-date {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+        }
+        .day-banner-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .day-campus-pill {
+            background: rgba(4, 10, 20, 0.85);
+            border: 1px solid #00e5ff;
+            color: #e2e8f0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+        }
+        .day-campus-purple {
+            border-color: #a855f7;
+        }
+        .text-purple {
+            color: #c084fc !important;
+        }
+
+        /* CRYSTAL-CLEAR HIGH-CONTRAST CYBERPRINT STYLES */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            html, body {
+                background: #080e18 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #particles-js, .navbar, .footer-credit, .event-rules-modal-overlay,
+            .success-action-buttons, .success-help-row, .hud-corner,
+            #mainUI, .technova-reg-header {
+                display: none !important;
+            }
+            #successWrapper, #successWrapper * {
+                visibility: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            #successWrapper {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                min-height: 100% !important;
+                background: #080e18 !important;
+                color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            .success-card {
+                background: #0b1424 !important;
+                border: 2px solid #00e5ff !important;
+                color: #ffffff !important;
+                box-shadow: none !important;
+                border-radius: 14px !important;
+                padding: 20px !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .success-header-badge {
+                background: rgba(0, 229, 255, 0.2) !important;
+                border: 1px solid #00e5ff !important;
+                color: #00e5ff !important;
+            }
+            .success-title {
+                color: #ffffff !important;
+                text-shadow: none !important;
+            }
+            .success-subtitle {
+                color: #94a3b8 !important;
+            }
+            .success-qr-hud-box {
+                background: #0d1828 !important;
+                border: 1.5px solid #00e5ff !important;
+            }
+            .participant-profile-grid {
+                background: #091322 !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            }
+            .prof-val {
+                color: #ffffff !important;
+                font-weight: 700 !important;
+            }
+            .prof-label {
+                color: #8da2b5 !important;
+            }
+            .booked-event-hud-card {
+                background: #0f1c30 !important;
+                border: 1.5px solid rgba(0, 229, 255, 0.45) !important;
+                page-break-inside: avoid !important;
+            }
+            .booked-event-title {
+                color: #ffffff !important;
+            }
+            .booked-event-desc {
+                color: #94a3b8 !important;
+            }
+            .booked-event-squad-pill {
+                background: rgba(0, 255, 136, 0.18) !important;
+                border: 1px solid #00ff88 !important;
+                color: #00ff88 !important;
+            }
+            .payment-hud-box {
+                background: #061c16 !important;
+                border: 2px solid #00ff88 !important;
+                page-break-inside: avoid !important;
+            }
+            .payment-amount {
+                color: #00ff88 !important;
+            }
+            .payment-title {
+                color: #ffffff !important;
+            }
+            .payment-note {
+                color: #cbd5e1 !important;
+            }
+        }
+    
     </style>
 </head>
 <body>
@@ -2324,20 +2542,20 @@
     <div class="main-content container my-4" id="mainUI">
         
         <!-- TECHNOVA HERO DETAILS & AIRPORT FLAP COUNTDOWN -->
-        <div class="technova-reg-header d-flex flex-column align-items-center text-center mb-4">
-            <div class="college-presents animate__animated animate__fadeInDown">
+        <div class="technova-reg-header d-flex flex-column align-items-center text-center mb-4" id="technovaRegHeader">
+            <div class="college-presents animate__animated animate__fadeInDown hero-step1-extra">
                 EKNM Govt Polytechnic College Thrikkarippur <br>
                 <span class="presents-text">PRESENTS</span>
             </div>
 
-            <p class="subtitle"><span id="typing-text"></span><span class="cursor">&nbsp;</span></p>
+            <p class="subtitle hero-step1-extra"><span id="typing-text"></span><span class="cursor">&nbsp;</span></p>
             
             <h1 id="main-heading" class="glitch-title animate__animated animate__fadeIn">Technova 3.0</h1>
             
-            <div id="launch-notice" class="animate__animated animate__fadeIn"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
+            <div id="launch-notice" class="animate__animated animate__fadeIn hero-step1-extra"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
             
             <!-- SOLARI SPLIT-FLAP AIRPORT BOARD -->
-            <div class="airport-board animate__animated animate__zoomIn">
+            <div class="airport-board animate__animated animate__zoomIn hero-step1-extra">
                 <div class="airport-flaps-row">
                     <!-- DAYS -->
                     <div class="airport-unit">
@@ -2523,11 +2741,21 @@
 
                             <div class="event-grid-container">
 
-                                <!-- DAY 1 HEADER -->
-                                <div class="day-divider-header mt-1 mb-2" data-day-group="day-1">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="day-badge day-badge-1"><i class="fas fa-calendar-day me-1"></i> DAY 1</span>
-                                        <span class="day-date-title">28 JANUARY 2026 • WEDNESDAY</span>
+                                <!-- DAY 1 PROMINENT CYBER BANNER -->
+                                <div class="day-divider-banner my-3" data-day-group="day-1">
+                                    <div class="day-divider-content d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="day-banner-badge day-banner-1">
+                                                <i class="fas fa-calendar-day me-1"></i> DAY 01
+                                            </div>
+                                            <div>
+                                                <div class="day-banner-date">28 JANUARY 2027 • WEDNESDAY</div>
+                                                <div class="day-banner-subtitle"><i class="fas fa-bolt text-cyan me-1"></i> 8 TECH COMPETITIONS SCHEDULED</div>
+                                            </div>
+                                        </div>
+                                        <div class="day-banner-meta d-none d-sm-block">
+                                            <span class="day-campus-pill"><i class="fas fa-map-marker-alt me-1 text-cyan"></i> EKNM GPTC CAMPUS</span>
+                                        </div>
                                     </div>
                                 </div>
     
@@ -2841,11 +3069,21 @@
                                     </div>
                                 </div>
 
-                                <!-- DAY 2 HEADER -->
-                                <div class="day-divider-header my-3" data-day-group="day-2">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="day-badge day-badge-2"><i class="fas fa-calendar-day me-1"></i> DAY 2</span>
-                                        <span class="day-date-title">29 JANUARY 2026 • THURSDAY</span>
+                                <!-- DAY 2 PROMINENT CYBER BANNER -->
+                                <div class="day-divider-banner my-4" data-day-group="day-2">
+                                    <div class="day-divider-content d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="day-banner-badge day-banner-2">
+                                                <i class="fas fa-calendar-day me-1"></i> DAY 02
+                                            </div>
+                                            <div>
+                                                <div class="day-banner-date">29 JANUARY 2027 • THURSDAY</div>
+                                                <div class="day-banner-subtitle"><i class="fas fa-trophy text-warning me-1"></i> 9 TECH COMPETITIONS &amp; FINALE</div>
+                                            </div>
+                                        </div>
+                                        <div class="day-banner-meta d-none d-sm-block">
+                                            <span class="day-campus-pill day-campus-purple"><i class="fas fa-map-marker-alt me-1 text-purple"></i> EKNM GPTC CAMPUS</span>
+                                        </div>
                                     </div>
                                 </div>
         
@@ -3246,26 +3484,26 @@
                                 </div>
                             </div>
 
-                            <!-- Live Registration Desk Counter Fee Card -->
-                            <div class="counter-payment-summary-card mb-3 p-3 rounded" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.12) 0%, rgba(0, 229, 255, 0.08) 100%); border: 1.5px solid rgba(255, 193, 7, 0.45); box-shadow: 0 0 25px rgba(255, 193, 7, 0.18);">
+                            <!-- Live Registration Desk Counter Fee Card (Simplified) -->
+                            <div class="counter-payment-summary-card mb-3 p-3 rounded" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.14) 0%, rgba(0, 229, 255, 0.08) 100%); border: 1.5px solid rgba(255, 193, 7, 0.5); box-shadow: 0 0 25px rgba(255, 193, 7, 0.2);">
                                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
                                     <div>
                                         <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-warning text-dark fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.68rem; letter-spacing:0.5px;">
+                                            <span class="badge bg-warning text-dark fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.72rem; letter-spacing:0.5px;">
                                                 <i class="fas fa-hand-holding-usd me-1"></i> DESK PAYMENT
                                             </span>
-                                            <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.85rem; letter-spacing:0.5px;">
-                                                TOTAL AMOUNT TO PAY AT COUNTER
+                                            <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.9rem; letter-spacing:0.5px;">
+                                                AMOUNT PAYABLE AT REGISTRATION COUNTER
                                             </span>
                                         </div>
-                                        <div class="text-secondary small mt-1" id="termsCounterFeeNote" style="font-size:0.76rem;">
-                                            <i class="fas fa-info-circle text-warning me-1"></i> ₹50 per delegate • <span id="termsCountNum" class="text-white fw-bold">0</span> • Pay at college registration counter on event day
+                                        <div class="text-secondary small mt-1" id="termsCounterFeeNote" style="font-size:0.78rem; color: #cbd5e1 !important;">
+                                            <i class="fas fa-info-circle text-warning me-1"></i> Pay via Cash or UPI at the offline registration desk on event day
                                         </div>
                                     </div>
                                     <div class="text-sm-end w-100 w-sm-auto pt-1 pt-sm-0">
-                                        <div class="d-inline-flex align-items-center gap-1 px-3 py-2 rounded" style="background: rgba(255, 193, 7, 0.18); border: 1.5px solid #ffc107; box-shadow: 0 0 15px rgba(255, 193, 7, 0.35);">
-                                            <span class="text-warning small fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.75rem;">PAY:</span>
-                                            <span class="text-white fw-bolder" id="termsTotalFee" style="font-family:'Orbitron', sans-serif; font-size:1.4rem; color:#ffd700 !important; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);">
+                                        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded" style="background: rgba(255, 193, 7, 0.2); border: 1.5px solid #ffc107; box-shadow: 0 0 18px rgba(255, 193, 7, 0.4);">
+                                            <span class="text-warning small fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.8rem;">TOTAL:</span>
+                                            <span class="text-white fw-bolder" id="termsTotalFee" style="font-family:'Orbitron', sans-serif; font-size:1.45rem; color:#ffd700 !important; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);">
                                                 ₹0
                                             </span>
                                         </div>
@@ -4697,6 +4935,9 @@
             document.getElementById('eventSection').style.display = 'block';
             document.getElementById('termsSection').style.display = 'none';
             
+            // Compact header on event selection screen (hide countdown, keep title)
+            document.getElementById('technovaRegHeader')?.classList.add('compact-header');
+
             // Sync current card states
             document.querySelectorAll('.event-check').forEach(input => {
                 updateCardAppearance(input);
@@ -4704,20 +4945,48 @@
             updateSelectionSummary();
 
             // Smooth scroll to top of event section
-            window.scrollTo({ top: 120, behavior: 'smooth' });
+            window.scrollTo({ top: 80, behavior: 'smooth' });
         }
 
         function backToDetails() {
             document.getElementById('eventSection').style.display = 'none';
             document.getElementById('termsSection').style.display = 'none';
             document.getElementById('regDataSection').style.display = 'block';
+
+            // Restore full countdown header on first details screen
+            document.getElementById('technovaRegHeader')?.classList.remove('compact-header');
+
             window.scrollTo({ top: 120, behavior: 'smooth' });
         }
 
         function backToEvents() {
             document.getElementById('termsSection').style.display = 'none';
             document.getElementById('eventSection').style.display = 'block';
-            window.scrollTo({ top: 120, behavior: 'smooth' });
+
+            // Keep compact header on event selection screen
+            document.getElementById('technovaRegHeader')?.classList.add('compact-header');
+
+            window.scrollTo({ top: 80, behavior: 'smooth' });
+        }
+
+        function filterEventDay(day, btn) {
+            document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const dayHeaders = document.querySelectorAll('.day-divider-banner, .day-divider-header');
+            const slotBlocks = document.querySelectorAll('.slot-group-block');
+
+            if (day === 'all') {
+                dayHeaders.forEach(h => h.style.display = 'block');
+                slotBlocks.forEach(s => s.style.display = 'block');
+            } else {
+                dayHeaders.forEach(h => {
+                    h.style.display = h.getAttribute('data-day-group') === day ? 'block' : 'none';
+                });
+                slotBlocks.forEach(s => {
+                    s.style.display = s.getAttribute('data-day-group') === day ? 'block' : 'none';
+                });
+            }
         }
 
         function showTerms() {
@@ -4782,15 +5051,16 @@
                 }).join('');
             }
 
-            // Update Live Counter Fee calculation
-            const termsCountEl = document.getElementById('termsCountNum');
+            // Update Live Counter Fee calculation (simplified amount)
             const termsTotalEl = document.getElementById('termsTotalFee');
-            if (termsCountEl) termsCountEl.textContent = `${selected.length} Event${selected.length === 1 ? '' : 's'} (${totalDelegates} Delegate${totalDelegates === 1 ? '' : 's'})`;
             if (termsTotalEl) termsTotalEl.textContent = `₹${totalFee}`;
+
+            // Keep header compact on terms screen (only heading visible)
+            document.getElementById('technovaRegHeader')?.classList.add('compact-header');
 
             document.getElementById('eventSection').style.display = 'none';
             document.getElementById('termsSection').style.display = 'block';
-            window.scrollTo({ top: 120, behavior: 'smooth' });
+            window.scrollTo({ top: 80, behavior: 'smooth' });
         }
 
         document.getElementById('regForm').addEventListener('submit', function(e) {
