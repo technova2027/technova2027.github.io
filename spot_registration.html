@@ -2680,6 +2680,30 @@
             color: #c084fc !important;
         }
 
+        /* AUTOMATIC CAPITALIZATION IN PASS VIEW, INPUTS AND PRINT */
+        #successWrapper,
+        #successWrapper *,
+        .success-pass-sheet,
+        .success-pass-sheet *,
+        .participant-profile-grid,
+        .hud-item-val,
+        .booked-events-container,
+        .booked-event-title,
+        .booked-event-cat,
+        .booked-event-squad-pill,
+        .booked-event-meta-row,
+        .booked-event-desc,
+        .payment-counter-hud,
+        .payment-calc-row,
+        .total-text,
+        .payment-note,
+        .meta-tag,
+        .teammate-input-field,
+        .leader-name-display,
+        #name, #college, #department {
+            text-transform: uppercase !important;
+        }
+
         /* CRYSTAL-CLEAR HIGH-CONTRAST CYBERPRINT STYLES */
         @media print {
             @page {
@@ -2705,6 +2729,7 @@
             }
             #successWrapper, #successWrapper * {
                 visibility: visible !important;
+                text-transform: uppercase !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
                 color-adjust: exact !important;
@@ -4087,7 +4112,7 @@
             }
 
             // Member 1 (Leader): Pre-fill prominent leader display
-            const leaderName = (document.getElementById('name')?.value || '').trim() || 'Team Leader';
+            const leaderName = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
             const leaderDisp = document.getElementById('teamLeaderNameDisplay');
             if (leaderDisp) leaderDisp.textContent = leaderName;
 
@@ -4301,11 +4326,11 @@
             const input = document.getElementById(inputId);
             if (!input) return;
 
-            const leaderName = (document.getElementById('name')?.value || '').trim() || 'Team Leader';
+            const leaderName = ((document.getElementById('name')?.value || '').trim() || 'TEAM LEADER').toUpperCase();
             const container = document.getElementById('dynamicTeammatesContainer');
             const inputs = container ? Array.from(container.querySelectorAll('.teammate-input-field')) : [];
 
-            const teammateNames = inputs.map(inp => inp.value.trim()).filter(Boolean);
+            const teammateNames = inputs.map(inp => inp.value.trim().toUpperCase()).filter(Boolean);
             const errBox = document.getElementById('errTeammateValidation');
 
             // Validation: if minMembers >= 2, Teammate 2 is required
@@ -5212,7 +5237,7 @@
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i>CONFIRMING REGISTRATION...';
 
             const selectedChecks = Array.from(document.querySelectorAll('.event-check:checked'));
-            const leaderName = document.getElementById('name').value.trim();
+            const leaderName = document.getElementById('name').value.trim().toUpperCase();
 
             let totalFee = 0;
             let totalDelegates = 0;
@@ -5225,22 +5250,22 @@
                 const isTeam = !!team;
                 const fee = team ? team.fee : 50;
                 const totalMembers = team ? team.totalCount : 1;
-                const allMembers = team ? team.allMembers : [leaderName];
-                const teamLeader = team ? team.leader : leaderName;
-                const otherMembers = team ? team.members : [];
+                const allMembers = team ? team.allMembers.map(m => (m || '').trim().toUpperCase()) : [leaderName];
+                const teamLeader = team ? (team.leader || leaderName).trim().toUpperCase() : leaderName;
+                const otherMembers = team ? team.members.map(m => (m || '').trim().toUpperCase()) : [];
 
                 totalFee += fee;
                 totalDelegates += totalMembers;
 
                 return {
                     index: idx + 1,
-                    name: c.value,
-                    day: c.getAttribute('data-day') || 'Day 1 • 28 Jan',
-                    time: c.getAttribute('data-time') || '10:45 AM',
-                    venue: c.getAttribute('data-venue') || 'Central Space',
-                    slot: c.getAttribute('data-slot-label') || '10:45 AM',
-                    desc: desc,
-                    category: cat,
+                    name: c.value.toUpperCase(),
+                    day: (c.getAttribute('data-day') || 'DAY 1 • 28 JAN').toUpperCase(),
+                    time: (c.getAttribute('data-time') || '10:45 AM').toUpperCase(),
+                    venue: (c.getAttribute('data-venue') || 'CENTRAL SPACE').toUpperCase(),
+                    slot: (c.getAttribute('data-slot-label') || '10:45 AM').toUpperCase(),
+                    desc: desc.toUpperCase(),
+                    category: cat.toUpperCase(),
                     isTeam: isTeam,
                     fee: fee,
                     totalMembers: totalMembers,
@@ -5252,7 +5277,7 @@
 
             const regId = 'TN27-' + Math.floor(100000 + Math.random() * 900000);
             const now = new Date();
-            const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const dateStr = (now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })).toUpperCase();
 
             registrationData = {
                 regId: regId,
@@ -5260,10 +5285,10 @@
                 name: leaderName,
                 mobile: document.getElementById('mobile').value.trim(),
                 email: document.getElementById('email').value.trim(),
-                college: document.getElementById('college').value.trim(),
-                department: document.getElementById('department').value.trim(),
-                semester: document.getElementById('semester').value.trim(),
-                events: eventList.map(e => e.isTeam ? `${e.name} [Team of ${e.totalMembers}: ${e.allMembers.join(', ')}]` : e.name).join(", "),
+                college: document.getElementById('college').value.trim().toUpperCase(),
+                department: document.getElementById('department').value.trim().toUpperCase(),
+                semester: document.getElementById('semester').value.trim().toUpperCase(),
+                events: eventList.map(e => e.isTeam ? `${e.name} [TEAM OF ${e.totalMembers}: ${e.allMembers.join(', ')}]` : e.name).join(", "),
                 eventList: eventList,
                 totalFee: totalFee,
                 totalDelegates: totalDelegates
@@ -5316,11 +5341,11 @@
             profGrid.innerHTML = `
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-user me-1 text-info"></i> FULL NAME</span>
-                    <span class="hud-item-val">${escapeHtml(data.name)}</span>
+                    <span class="hud-item-val">${escapeHtml((data.name || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-university me-1 text-info"></i> COLLEGE</span>
-                    <span class="hud-item-val">${escapeHtml(data.college)}</span>
+                    <span class="hud-item-val">${escapeHtml((data.college || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-phone-alt me-1 text-success"></i> MOBILE NUMBER</span>
@@ -5328,39 +5353,39 @@
                 </div>
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-laptop-code me-1 text-info"></i> DEPARTMENT</span>
-                    <span class="hud-item-val">${escapeHtml(data.department)}</span>
+                    <span class="hud-item-val">${escapeHtml((data.department || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-envelope me-1 text-info"></i> EMAIL ADDRESS</span>
-                    <span class="hud-item-val">${escapeHtml(data.email)}</span>
+                    <span class="hud-item-val">${escapeHtml((data.email || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
                     <span class="hud-item-label"><i class="fas fa-graduation-cap me-1 text-info"></i> SEMESTER / YEAR</span>
-                    <span class="hud-item-val">${escapeHtml(data.semester)}</span>
+                    <span class="hud-item-val">${escapeHtml((data.semester || '').toUpperCase())}</span>
                 </div>
             `;
 
             // Booked Events Detailed List
-            document.getElementById('eventCountBadge').textContent = `${data.eventList.length} (${data.totalDelegates || data.eventList.length} Delegates)`;
+            document.getElementById('eventCountBadge').textContent = `${data.eventList.length} (${data.totalDelegates || data.eventList.length} DELEGATES)`;
             const eventsContainer = document.getElementById('bookedEventsList');
             eventsContainer.innerHTML = data.eventList.map((ev, i) => `
                 <div class="booked-event-hud-card">
                     <div class="booked-event-num">${i + 1}</div>
                     <div class="booked-event-info">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <span class="booked-event-title">${escapeHtml(ev.name)}</span>
-                            <span class="booked-event-cat">${escapeHtml(ev.category)}</span>
+                            <span class="booked-event-title">${escapeHtml((ev.name || '').toUpperCase())}</span>
+                            <span class="booked-event-cat">${escapeHtml((ev.category || 'EVENT').toUpperCase())}</span>
                         </div>
                         ${ev.isTeam ? `
                             <div class="booked-event-squad-pill">
-                                <i class="fas fa-users me-1 text-info"></i><strong>Squad (${ev.totalMembers} Members):</strong> ${escapeHtml(ev.allMembers.join(', '))}
+                                <i class="fas fa-users me-1 text-info"></i><strong>SQUAD (${ev.totalMembers} MEMBERS):</strong> ${escapeHtml((ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', '))}
                             </div>
                         ` : ''}
-                        ${ev.desc ? `<div class="booked-event-desc">${escapeHtml(ev.desc)}</div>` : ''}
+                        ${ev.desc ? `<div class="booked-event-desc">${escapeHtml((ev.desc || '').toUpperCase())}</div>` : ''}
                         <div class="booked-event-meta-row">
-                            <span class="meta-tag"><i class="far fa-calendar-alt text-info me-1"></i>${escapeHtml(ev.day)}</span>
-                            <span class="meta-tag"><i class="far fa-clock text-warning me-1"></i>${escapeHtml(ev.time)}</span>
-                            <span class="meta-tag"><i class="fas fa-map-marker-alt text-danger me-1"></i>${escapeHtml(ev.venue)}</span>
+                            <span class="meta-tag"><i class="far fa-calendar-alt text-info me-1"></i>${escapeHtml((ev.day || '').toUpperCase())}</span>
+                            <span class="meta-tag"><i class="far fa-clock text-warning me-1"></i>${escapeHtml((ev.time || '').toUpperCase())}</span>
+                            <span class="meta-tag"><i class="fas fa-map-marker-alt text-danger me-1"></i>${escapeHtml((ev.venue || '').toUpperCase())}</span>
                         </div>
                     </div>
                     <div class="booked-event-fee">
@@ -5372,7 +5397,7 @@
             `).join('');
 
             // Payment Counter HUD Box
-            document.getElementById('payEventsCount').textContent = `${data.eventList.length} Event(s) • Total ${data.totalDelegates || data.eventList.length} Delegate(s)`;
+            document.getElementById('payEventsCount').textContent = `${data.eventList.length} EVENT(S) • TOTAL ${data.totalDelegates || data.eventList.length} DELEGATE(S)`;
             document.getElementById('payTotalAmount').textContent = `₹${data.totalFee}`;
         }
 
@@ -5442,7 +5467,7 @@
                 doc.setTextColor(255, 255, 255);
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(11);
-                doc.text(registrationData.regId || "TN27-CONFIRMED", 18, 48);
+                doc.text((registrationData.regId || "TN27-CONFIRMED").toUpperCase(), 18, 48);
 
                 doc.setFontSize(8.5);
                 doc.setTextColor(141, 162, 181);
@@ -5450,13 +5475,13 @@
                 doc.text("ISSUED ON:", 18, 55);
                 doc.setTextColor(255, 255, 255);
                 doc.setFontSize(9);
-                doc.text(registrationData.dateStr || "28 Jan 2027", 18, 60);
+                doc.text((registrationData.dateStr || "28 JAN 2027").toUpperCase(), 18, 60);
 
                 doc.setFontSize(8);
                 doc.setTextColor(255, 204, 0);
-                doc.text("NOTICE: Bring this QR Pass to the registration desk on arrival.", 18, 67);
+                doc.text("NOTICE: BRING THIS QR PASS TO THE REGISTRATION DESK ON ARRIVAL.", 18, 67);
                 doc.setTextColor(141, 162, 181);
-                doc.text("Desk verifies entry, collects fee, and issues delegate kit & ID card.", 18, 72);
+                doc.text("DESK VERIFIES ENTRY, COLLECTS FEE, AND ISSUES DELEGATE KIT & ID CARD.", 18, 72);
 
                 // Right side QR Code Frame
                 if (qrImg) {
@@ -5526,7 +5551,7 @@
                 doc.text("EMAIL:", col1X, rY);
                 doc.setTextColor(255, 255, 255);
                 doc.setFont("helvetica", "normal");
-                doc.text(registrationData.email || '', col1ValX, rY);
+                doc.text((registrationData.email || '').toUpperCase(), col1ValX, rY);
 
                 doc.setTextColor(141, 162, 181);
                 doc.setFont("helvetica", "bold");
@@ -5568,17 +5593,18 @@
                     // Split text to fit within column widths without overflow
                     doc.setFontSize(8);
                     doc.setFont("helvetica", "bold");
-                    const nameLines = doc.splitTextToSize(ev.name, 62);
+                    const nameLines = doc.splitTextToSize((ev.name || '').toUpperCase(), 62);
 
                     doc.setFontSize(6.2);
                     doc.setFont("helvetica", "normal");
+                    const squadMembersUpper = (ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', ');
                     const detailText = ev.isTeam 
-                        ? `[Squad of ${ev.totalMembers}: ${ev.allMembers.join(', ')}] • Rs. 50/member`
-                        : `${ev.desc || ''} • [${ev.category || 'ENTRY'}]`;
+                        ? `[SQUAD OF ${ev.totalMembers}: ${squadMembersUpper}] • RS. 50/MEMBER`
+                        : `${(ev.desc || '').toUpperCase()} • [${(ev.category || 'ENTRY').toUpperCase()}]`;
                     const detailLines = doc.splitTextToSize(detailText, 62);
 
                     doc.setFontSize(7.2);
-                    const venueLines = doc.splitTextToSize(ev.venue, 34);
+                    const venueLines = doc.splitTextToSize((ev.venue || '').toUpperCase(), 34);
 
                     // Calculate required row height
                     const textBlockH = (nameLines.length * 4.2) + (detailLines.length * 3.4) + 4.5;
@@ -5618,10 +5644,10 @@
                     doc.setFontSize(7.2);
                     doc.setTextColor(0, 229, 255);
                     doc.setFont("helvetica", "bold");
-                    doc.text(ev.day, 96, tblY + 4.8);
+                    doc.text((ev.day || '').toUpperCase(), 96, tblY + 4.8);
                     doc.setFont("helvetica", "normal");
                     doc.setTextColor(141, 162, 181);
-                    doc.text(ev.time, 96, tblY + 8.8);
+                    doc.text((ev.time || '').toUpperCase(), 96, tblY + 8.8);
 
                     // Venue
                     doc.setTextColor(255, 255, 255);
@@ -5632,7 +5658,7 @@
                     doc.setFontSize(8.5);
                     doc.setTextColor(0, 255, 136);
                     doc.setFont("helvetica", "bold");
-                    doc.text(`Rs. ${ev.fee}`, 182, tblY + 6.5, { align: "right" });
+                    doc.text(`RS. ${ev.fee}`, 182, tblY + 6.5, { align: "right" });
 
                     tblY += rowH;
                 });
@@ -5655,17 +5681,17 @@
 
                 doc.setTextColor(0, 229, 255);
                 doc.setFontSize(7.5);
-                doc.text(`BREAKDOWN: ${eventsList.length} Event(s) • Total ${totalDelegates} Delegate(s) @ Rs. 50/member`, 24, payY + 12);
+                doc.text(`BREAKDOWN: ${eventsList.length} EVENT(S) • TOTAL ${totalDelegates} DELEGATE(S) @ RS. 50/MEMBER`, 24, payY + 12);
 
                 doc.setFontSize(13);
                 doc.setTextColor(0, 255, 136);
                 doc.setFont("helvetica", "bold");
-                doc.text(`TOTAL AMOUNT TO BE PAID AT DESK: Rs. ${totalFee} (INR ${totalFee})`, 24, payY + 20);
+                doc.text(`TOTAL AMOUNT TO BE PAID AT DESK: RS. ${totalFee} (INR ${totalFee})`, 24, payY + 20);
 
                 doc.setFontSize(7);
                 doc.setTextColor(200, 220, 210);
                 doc.setFont("helvetica", "normal");
-                doc.text("• Pay via Cash or UPI at the offline registration counter on event day to collect badge & kit.", 24, payY + 26);
+                doc.text("• PAY VIA CASH OR UPI AT THE OFFLINE REGISTRATION COUNTER ON EVENT DAY TO COLLECT BADGE & KIT.", 24, payY + 26);
 
                 // 7. Important Guidelines / Instructions
                 const guideY = payY + 35;
@@ -5677,9 +5703,9 @@
                 doc.setFontSize(7.5);
                 doc.setTextColor(180, 195, 210);
                 doc.setFont("helvetica", "normal");
-                doc.text("1. Carry this digital pass or a printed copy along with your valid College / Student ID card.", 18, guideY + 5);
-                doc.text("2. Report to the EKNM GPTC Registration Counter at least 30 minutes prior to your first event.", 18, guideY + 9.5);
-                doc.text("3. In case of schedule inquiries or slot assistance, contact the Techfest helpdesk coordinators.", 18, guideY + 14);
+                doc.text("1. CARRY THIS DIGITAL PASS OR A PRINTED COPY ALONG WITH YOUR VALID COLLEGE / STUDENT ID CARD.", 18, guideY + 5);
+                doc.text("2. REPORT TO THE EKNM GPTC REGISTRATION COUNTER AT LEAST 30 MINUTES PRIOR TO YOUR FIRST EVENT.", 18, guideY + 9.5);
+                doc.text("3. IN CASE OF SCHEDULE INQUIRIES OR SLOT ASSISTANCE, CONTACT THE TECHFEST HELPDESK COORDINATORS.", 18, guideY + 14);
 
                 // 8. Footer
                 const footY = 272;
