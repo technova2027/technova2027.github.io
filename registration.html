@@ -1491,6 +1491,131 @@
             animation: fadeInDown 0.3s ease-out;
         }
 
+
+        /* ==========================================================================
+           TEAM SQUAD MODAL & SQUAD CARD BADGE STYLES
+           ========================================================================== */
+        .team-modal-card {
+            background: linear-gradient(145deg, #08111e, #040810);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 16px;
+            padding: 24px 22px;
+            max-width: 480px;
+            width: 95%;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 229, 255, 0.2);
+            color: #e2e8f0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .team-modal-icon-badge {
+            width: 52px;
+            height: 52px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #00e5ff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);
+        }
+
+        .team-modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .team-modal-subtitle {
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .team-rule-banner {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-left: 3px solid #00e5ff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+
+        .team-rate-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            color: #00ff88;
+            letter-spacing: 0.3px;
+        }
+
+        .team-member-row {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .team-member-row:focus-within {
+            border-color: rgba(0, 229, 255, 0.5);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+        }
+
+        .team-member-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        .team-modal-total-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.08));
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 10px;
+        }
+
+        .team-modal-fee-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .team-card-squad-badge {
+            margin-top: 8px;
+            padding: 4px 8px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 6px;
+            font-size: 0.72rem;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .team-card-squad-badge:hover {
+            background: rgba(0, 229, 255, 0.22);
+            border-color: #00e5ff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-edit-squad-pill {
+            background: rgba(0, 229, 255, 0.25);
+            color: #00e5ff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
         .event-filter-tabs {
             display: flex;
             gap: 6px;
@@ -2234,7 +2359,11 @@
                                         <div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_prayukthi" id="ec_prayukthi" data-slot="day1_1045" data-day-group="day-1" data-event-id="prayukthi" onclick="handleCardClick(event, 'c_prayukthi', 'day1_1045', 'Prayukthi', 'Day 1 • 10:45 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
-                                                       value="Prayukthi" id="c_prayukthi" 
+                                                       value="Prayukthi" id="c_prayukthi"
+                                                       data-is-team="true"
+                                                       data-min-members="2"
+                                                       data-max-members="4"
+                                                       data-team-rule="Min 2 to Max 4 Students" 
                                                        data-slot="day1_1045" 
                                                        data-slot-label="Day 1 • 10:45 AM" 
                                                        data-event-id="prayukthi"
@@ -2383,7 +2512,11 @@
                                         <div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_sci-nova" id="ec_sci-nova" data-slot="day1_1330" data-day-group="day-1" data-event-id="sci-nova" onclick="handleCardClick(event, 'c_sci-nova', 'day1_1330', 'Sci-Nova', 'Day 1 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
-                                                       value="Sci-Nova" id="c_sci-nova" 
+                                                       value="Sci-Nova" id="c_sci-nova"
+                                                       data-is-team="true"
+                                                       data-min-members="2"
+                                                       data-max-members="2"
+                                                       data-team-rule="Exactly 2 Participants (School Quiz)" 
                                                        data-slot="day1_1330" 
                                                        data-slot-label="Day 1 • 01:30 PM" 
                                                        data-event-id="sci-nova"
@@ -2410,7 +2543,11 @@
                                         <div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_prompt-2-play" id="ec_prompt-2-play" data-slot="day1_1330" data-day-group="day-1" data-event-id="prompt-2-play" onclick="handleCardClick(event, 'c_prompt-2-play', 'day1_1330', 'Prompt 2 Play', 'Day 1 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
-                                                       value="Prompt 2 Play" id="c_prompt-2-play" 
+                                                       value="Prompt 2 Play" id="c_prompt-2-play"
+                                                       data-is-team="true"
+                                                       data-min-members="1"
+                                                       data-max-members="2"
+                                                       data-team-rule="Individual or Pair (Max 2 Students)" 
                                                        data-slot="day1_1330" 
                                                        data-slot-label="Day 1 • 01:30 PM" 
                                                        data-event-id="prompt-2-play"
@@ -2696,7 +2833,11 @@
                                         <div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_cirqstorm" id="ec_cirqstorm" data-slot="day2_1030" data-day-group="day-2" data-event-id="cirqstorm" onclick="handleCardClick(event, 'c_cirqstorm', 'day2_1030', 'CirQstorm', 'Day 2 • 10:30 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
-                                                       value="CirQstorm" id="c_cirqstorm" 
+                                                       value="CirQstorm" id="c_cirqstorm"
+                                                       data-is-team="true"
+                                                       data-min-members="2"
+                                                       data-max-members="2"
+                                                       data-team-rule="Teams of 2 (Exactly 2 Participants)" 
                                                        data-slot="day2_1030" 
                                                        data-slot-label="Day 2 • 10:30 AM" 
                                                        data-event-id="cirqstorm"
@@ -2909,7 +3050,7 @@
                                             </span>
                                         </div>
                                         <div class="text-secondary small mt-1" id="termsCounterFeeNote" style="font-size:0.76rem;">
-                                            <i class="fas fa-info-circle text-warning me-1"></i> ₹50 × <span id="termsCountNum" class="text-white fw-bold">0</span> event(s) • Pay at college registration counter on event day
+                                            <i class="fas fa-info-circle text-warning me-1"></i> ₹50 per delegate • <span id="termsCountNum" class="text-white fw-bold">0</span> • Pay at college registration counter on event day
                                         </div>
                                     </div>
                                     <div class="text-sm-end w-100 w-sm-auto pt-1 pt-sm-0">
@@ -3025,6 +3166,117 @@
             </button>
         </div>
     </div>
+
+
+    <!-- TEAM SQUAD COMPOSITION MODAL -->
+    <div id="teamMembersModal" class="event-rules-modal-overlay" style="display: none;" onclick="handleTeamModalBackdrop(event)">
+        <div class="team-modal-card animate__animated animate__zoomIn" onclick="event.stopPropagation()">
+            <!-- Cyber HUD Corner Accents -->
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+
+            <!-- Modal Header -->
+            <div class="team-modal-header text-center mb-3">
+                <div class="team-modal-icon-badge mb-2">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h3 class="team-modal-title" id="teamModalEventTitle">TEAM SQUAD ROSTER</h3>
+                <div class="team-modal-subtitle" id="teamModalEventSub">Configure Squad Members</div>
+            </div>
+
+            <!-- Team Sizing & Pricing Rule Banner -->
+            <div class="team-rule-banner mb-3" id="teamModalRuleBanner">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="fas fa-info-circle text-info"></i>
+                    <strong class="text-white" id="teamModalRuleHeading">TEAM SQUAD SPECIFICATION</strong>
+                </div>
+                <div class="small text-light" id="teamModalRuleText">
+                    Minimum 2 students and Maximum 4 students per team.
+                </div>
+                <div class="team-rate-tag mt-1">
+                    <i class="fas fa-tag me-1"></i> Fee: <strong>₹50 per team member</strong>
+                </div>
+            </div>
+
+            <!-- Member Inputs Form -->
+            <div class="team-members-form">
+                <!-- Member 1: Leader (Pre-filled from Step 1 Name, Read-only) -->
+                <div class="team-member-row mb-2">
+                    <label class="team-member-label d-flex justify-content-between">
+                        <span><i class="fas fa-crown text-warning me-1"></i> Member 1 (Team Leader)</span>
+                        <span class="badge bg-warning text-dark py-0 px-2" style="font-size:0.68rem;">REGISTERING DELEGATE</span>
+                    </label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-dark border-secondary text-warning"><i class="fas fa-user-shield"></i></span>
+                        <input type="text" id="teamMemberLeader" class="form-control bg-dark text-white border-secondary" readonly>
+                    </div>
+                </div>
+
+                <!-- Member 2 (Required for min>=2) -->
+                <div class="team-member-row mb-2" id="rowMember2">
+                    <label class="team-member-label d-flex justify-content-between">
+                        <span><i class="fas fa-user me-1 text-info"></i> Member 2 <span id="member2ReqTag" class="text-danger">*</span></span>
+                        <span class="badge bg-info text-dark py-0 px-2" id="member2StatusTag" style="font-size:0.68rem;">REQUIRED</span>
+                    </label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-dark border-secondary text-info"><i class="fas fa-user-plus"></i></span>
+                        <input type="text" id="teamMember2" class="form-control bg-dark text-white border-secondary" placeholder="Enter Full Name of Teammate 2" oninput="updateTeamModalFeePreview()">
+                    </div>
+                    <div class="team-field-error small text-danger mt-1" id="errMember2" style="display: none;">
+                        <i class="fas fa-exclamation-triangle me-1"></i> Member 2 name is required.
+                    </div>
+                </div>
+
+                <!-- Member 3 (Optional / Hidden if max < 3) -->
+                <div class="team-member-row mb-2" id="rowMember3">
+                    <label class="team-member-label d-flex justify-content-between">
+                        <span><i class="fas fa-user me-1 text-secondary"></i> Member 3</span>
+                        <span class="badge bg-secondary text-dark py-0 px-2" style="font-size:0.68rem;">OPTIONAL</span>
+                    </label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="fas fa-user-plus"></i></span>
+                        <input type="text" id="teamMember3" class="form-control bg-dark text-white border-secondary" placeholder="Enter Full Name of Teammate 3 (Optional)" oninput="updateTeamModalFeePreview()">
+                    </div>
+                </div>
+
+                <!-- Member 4 (Optional / Hidden if max < 4) -->
+                <div class="team-member-row mb-3" id="rowMember4">
+                    <label class="team-member-label d-flex justify-content-between">
+                        <span><i class="fas fa-user me-1 text-secondary"></i> Member 4</span>
+                        <span class="badge bg-secondary text-dark py-0 px-2" style="font-size:0.68rem;">OPTIONAL</span>
+                    </label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="fas fa-user-plus"></i></span>
+                        <input type="text" id="teamMember4" class="form-control bg-dark text-white border-secondary" placeholder="Enter Full Name of Teammate 4 (Optional)" oninput="updateTeamModalFeePreview()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Fee Preview Box -->
+            <div class="team-modal-total-box p-2 mb-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-secondary" style="font-size:0.75rem;">SQUAD ENTRY FEE</div>
+                    <div class="text-white small fw-bold" id="teamModalCountPreview">2 Members @ ₹50 / member</div>
+                </div>
+                <div class="text-end">
+                    <span class="team-modal-fee-val" id="teamModalFeePreview">₹100</span>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary flex-grow-1 py-2" style="border-radius:10px; font-size:0.82rem;" onclick="cancelTeamModal()">
+                    <i class="fas fa-times me-1"></i> CANCEL
+                </button>
+                <button type="button" class="btn btn-proceed-rules flex-grow-1 py-2" style="border-radius:10px; font-size:0.82rem;" onclick="confirmTeamModal()">
+                    <i class="fas fa-check-circle me-1"></i> CONFIRM SQUAD
+                </button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- REGISTRATION SUCCESS MODAL / HIGH-TECH CYBER PASS -->
     <div id="successWrapper">
@@ -3259,17 +3511,231 @@
         // TECHNOVA 3.0 JAVASCRIPT EVENT SELECTION & SAME-TIME CONFLICT HANDLER
         // ==========================================================================
 
+        let eventTeamMembers = {};
+        let activeTeamModalContext = null;
+
+        function openTeamModal(inputId, slotId, eventName, slotLabel, isEdit = false) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+
+            const minMembers = parseInt(input.getAttribute('data-min-members') || '2', 10);
+            const maxMembers = parseInt(input.getAttribute('data-max-members') || '4', 10);
+            const teamRule = input.getAttribute('data-team-rule') || 'Min 2 to Max 4 Students';
+
+            activeTeamModalContext = { inputId, slotId, eventName, slotLabel, minMembers, maxMembers, isEdit };
+
+            // Title & Subtitle
+            const titleEl = document.getElementById('teamModalEventTitle');
+            const subEl = document.getElementById('teamModalEventSub');
+            if (titleEl) titleEl.textContent = `${eventName.toUpperCase()} • SQUAD ROSTER`;
+            if (subEl) subEl.textContent = `${slotLabel} • ${input.getAttribute('data-venue') || 'Venue TBA'}`;
+
+            // Configure Rule Banner
+            const ruleHdr = document.getElementById('teamModalRuleHeading');
+            const ruleTxt = document.getElementById('teamModalRuleText');
+            if (eventName === 'Sci-Nova' || (minMembers === 2 && maxMembers === 2 && eventName.toLowerCase().includes('quiz'))) {
+                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-graduation-cap text-warning me-1"></i> SCHOOL STUDENTS QUIZ SPECIFICATION';
+                if (ruleTxt) ruleTxt.innerHTML = 'Sci-Nova (Science Quiz for School Students) requires <strong>exactly 2 participants</strong> (1 Team Leader + 1 Teammate).';
+            } else if (minMembers === 2 && maxMembers === 2) {
+                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-user-friends text-info me-1"></i> TEAMS OF 2 SPECIFICATION';
+                if (ruleTxt) ruleTxt.innerHTML = 'This contest is strictly for <strong>teams of exactly 2 participants</strong> (1 Team Leader + 1 Teammate).';
+            } else if (minMembers === 1 && maxMembers === 2) {
+                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-gamepad text-info me-1"></i> INDIVIDUAL / PAIR SPECIFICATION';
+                if (ruleTxt) ruleTxt.innerHTML = 'You can participate as an <strong>individual or pair</strong> (up to 2 participants).';
+            } else {
+                if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-users text-info me-1"></i> TEAM SQUAD SPECIFICATION';
+                if (ruleTxt) ruleTxt.innerHTML = 'Team size: <strong>Minimum 2 students and Maximum 4 students</strong>. Only the Team Leader registers for the squad.';
+            }
+
+            // Member 1 (Leader): Pre-fill from Step 1 Name input
+            const leaderName = (document.getElementById('name')?.value || '').trim() || 'Team Leader';
+            const leaderInput = document.getElementById('teamMemberLeader');
+            if (leaderInput) leaderInput.value = leaderName;
+
+            // Configure Rows visibility & requirements
+            const rowM2 = document.getElementById('rowMember2');
+            const tagM2 = document.getElementById('member2StatusTag');
+            const reqM2 = document.getElementById('member2ReqTag');
+            const errM2 = document.getElementById('errMember2');
+            if (errM2) errM2.style.display = 'none';
+
+            if (minMembers >= 2) {
+                if (tagM2) { tagM2.className = 'badge bg-info text-dark py-0 px-2'; tagM2.textContent = 'REQUIRED'; }
+                if (reqM2) reqM2.style.display = 'inline';
+            } else {
+                if (tagM2) { tagM2.className = 'badge bg-secondary text-dark py-0 px-2'; tagM2.textContent = 'OPTIONAL'; }
+                if (reqM2) reqM2.style.display = 'none';
+            }
+
+            const rowM3 = document.getElementById('rowMember3');
+            const rowM4 = document.getElementById('rowMember4');
+            if (rowM3) rowM3.style.display = (maxMembers >= 3) ? 'block' : 'none';
+            if (rowM4) rowM4.style.display = (maxMembers >= 4) ? 'block' : 'none';
+
+            // Populate existing squad names if already saved
+            const existing = eventTeamMembers[eventName];
+            const inpM2 = document.getElementById('teamMember2');
+            const inpM3 = document.getElementById('teamMember3');
+            const inpM4 = document.getElementById('teamMember4');
+
+            if (existing && existing.members) {
+                if (inpM2) inpM2.value = existing.members[0] || '';
+                if (inpM3) inpM3.value = (maxMembers >= 3) ? (existing.members[1] || '') : '';
+                if (inpM4) inpM4.value = (maxMembers >= 4) ? (existing.members[2] || '') : '';
+            } else {
+                if (inpM2) inpM2.value = '';
+                if (inpM3) inpM3.value = '';
+                if (inpM4) inpM4.value = '';
+            }
+
+            updateTeamModalFeePreview();
+
+            // Display modal
+            const modal = document.getElementById('teamMembersModal');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeTeamModal() {
+            const modal = document.getElementById('teamMembersModal');
+            if (modal) modal.style.display = 'none';
+            activeTeamModalContext = null;
+        }
+
+        function cancelTeamModal() {
+            if (activeTeamModalContext && !activeTeamModalContext.isEdit) {
+                const input = document.getElementById(activeTeamModalContext.inputId);
+                if (input) {
+                    input.checked = false;
+                    updateCardAppearance(input);
+                }
+            }
+            closeTeamModal();
+        }
+
+        function handleTeamModalBackdrop(e) {
+            if (e.target && e.target.id === 'teamMembersModal') {
+                cancelTeamModal();
+            }
+        }
+
+        function updateTeamModalFeePreview() {
+            if (!activeTeamModalContext) return;
+            const minMembers = activeTeamModalContext.minMembers;
+            const maxMembers = activeTeamModalContext.maxMembers;
+
+            const m2 = (document.getElementById('teamMember2')?.value || '').trim();
+            const m3 = (document.getElementById('teamMember3')?.value || '').trim();
+            const m4 = (document.getElementById('teamMember4')?.value || '').trim();
+
+            let count = 1; // Leader
+            if (m2) count++;
+            if (m3 && maxMembers >= 3) count++;
+            if (m4 && maxMembers >= 4) count++;
+
+            const effectiveCount = Math.max(count, minMembers);
+            const fee = effectiveCount * 50;
+
+            const countEl = document.getElementById('teamModalCountPreview');
+            const feeEl = document.getElementById('teamModalFeePreview');
+            if (countEl) countEl.textContent = `${effectiveCount} Delegates @ ₹50 / member`;
+            if (feeEl) feeEl.textContent = `₹${fee}`;
+        }
+
+        function confirmTeamModal() {
+            if (!activeTeamModalContext) return;
+            const { inputId, slotId, eventName, slotLabel, minMembers, maxMembers, isEdit } = activeTeamModalContext;
+            const input = document.getElementById(inputId);
+            if (!input) return;
+
+            const leaderName = (document.getElementById('teamMemberLeader')?.value || '').trim() || (document.getElementById('name')?.value || '').trim() || 'Team Leader';
+            const m2 = (document.getElementById('teamMember2')?.value || '').trim();
+            const m3 = (document.getElementById('teamMember3')?.value || '').trim();
+            const m4 = (document.getElementById('teamMember4')?.value || '').trim();
+
+            const errM2 = document.getElementById('errMember2');
+
+            // Validation: Member 2 is required if minMembers >= 2
+            if (minMembers >= 2 && !m2) {
+                if (errM2) {
+                    errM2.style.display = 'block';
+                    errM2.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i> Please enter Teammate 2 full name (minimum 2 members required).';
+                }
+                const inpM2 = document.getElementById('teamMember2');
+                if (inpM2) inpM2.focus();
+                return;
+            } else {
+                if (errM2) errM2.style.display = 'none';
+            }
+
+            const members = [];
+            if (m2) members.push(m2);
+            if (m3 && maxMembers >= 3) members.push(m3);
+            if (m4 && maxMembers >= 4) members.push(m4);
+
+            const allMembers = [leaderName, ...members];
+            const totalCount = allMembers.length;
+            const fee = totalCount * 50;
+
+            // Save state
+            eventTeamMembers[eventName] = {
+                leader: leaderName,
+                members: members,
+                allMembers: allMembers,
+                totalCount: totalCount,
+                fee: fee,
+                minMembers: minMembers,
+                maxMembers: maxMembers
+            };
+
+            closeTeamModal();
+
+            if (!input.checked) {
+                input.checked = true;
+                processSelection(input, slotId, eventName, slotLabel);
+            } else {
+                updateCardAppearance(input);
+                updateSelectionSummary();
+            }
+        }
+
         function handleCardClick(e, inputId, slotId, eventName, slotLabel) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+
+            const isTeam = input.getAttribute('data-is-team') === 'true';
+
             // If user clicked directly on the checkbox input, let the change event handle it
             if (e.target.classList.contains('event-check')) {
-                processSelection(e.target, slotId, eventName, slotLabel);
+                if (isTeam) {
+                    if (input.checked) {
+                        input.checked = false;
+                        openTeamModal(inputId, slotId, eventName, slotLabel);
+                        return;
+                    } else {
+                        delete eventTeamMembers[eventName];
+                        updateCardAppearance(input);
+                        updateSelectionSummary();
+                        return;
+                    }
+                }
+                processSelection(input, slotId, eventName, slotLabel);
                 return;
             }
             
             e.preventDefault(); // Prevent double toggle from label
-            const input = document.getElementById(inputId);
-            if (!input) return;
             
+            if (isTeam) {
+                if (input.checked) {
+                    input.checked = false;
+                    delete eventTeamMembers[eventName];
+                    updateCardAppearance(input);
+                    updateSelectionSummary();
+                } else {
+                    openTeamModal(inputId, slotId, eventName, slotLabel);
+                }
+                return;
+            }
+
             input.checked = !input.checked;
             processSelection(input, slotId, eventName, slotLabel);
         }
@@ -3284,6 +3750,7 @@
                     if (other !== input) {
                         other.checked = false;
                         switchedFrom = other.value;
+                        delete eventTeamMembers[other.value];
                         updateCardAppearance(other);
                     }
                 });
@@ -3293,6 +3760,8 @@
                         `⏱️ <strong>Same Time Slot (${slotLabel}):</strong> Switched selection to <strong>${eventName}</strong> (replaced <em>${switchedFrom}</em>). You can attend 1 event per time slot.`
                     );
                 }
+            } else {
+                delete eventTeamMembers[eventName];
             }
             
             updateCardAppearance(input);
@@ -3302,8 +3771,33 @@
         function updateCardAppearance(input) {
             const card = input.closest('.event-card');
             if (!card) return;
+            const eventName = input.value;
+            const isTeam = input.getAttribute('data-is-team') === 'true';
+
+            // Remove existing squad badge if present
+            const oldBadge = card.querySelector('.team-card-squad-badge');
+            if (oldBadge) oldBadge.remove();
+
             if (input.checked) {
                 card.classList.add('is-selected');
+                if (isTeam && eventTeamMembers[eventName]) {
+                    const squad = eventTeamMembers[eventName];
+                    const badgeDiv = document.createElement('div');
+                    badgeDiv.className = 'team-card-squad-badge';
+                    badgeDiv.title = 'Click to view or edit squad members';
+                    badgeDiv.innerHTML = `
+                        <i class="fas fa-users text-info me-1"></i>
+                        <span class="fw-bold text-white">${squad.totalCount} Members (₹${squad.fee})</span>
+                        <span class="btn-edit-squad-pill ms-2"><i class="fas fa-edit"></i> Edit</span>
+                    `;
+                    badgeDiv.onclick = function(e) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        openTeamModal(input.id, input.getAttribute('data-slot'), eventName, input.getAttribute('data-slot-label'), true);
+                    };
+                    const body = card.querySelector('.event-card-body');
+                    if (body) body.appendChild(badgeDiv);
+                }
             } else {
                 card.classList.remove('is-selected');
             }
@@ -3324,11 +3818,30 @@
         }
 
         function updateSelectionSummary() {
-            const checked = document.querySelectorAll('.event-check:checked');
+            const checked = Array.from(document.querySelectorAll('.event-check:checked'));
             const count = checked.length;
+            
+            let totalFee = 0;
+            let totalDelegates = 0;
+
+            checked.forEach(chk => {
+                const team = eventTeamMembers[chk.value];
+                if (team) {
+                    totalFee += team.fee;
+                    totalDelegates += team.totalCount;
+                } else {
+                    totalFee += 50;
+                    totalDelegates += 1;
+                }
+            });
+
             const badgeText = document.getElementById('selectedCountText');
             if (badgeText) {
-                badgeText.textContent = `${count} Event${count === 1 ? '' : 's'} Selected`;
+                if (count === 0) {
+                    badgeText.textContent = `0 Events Selected`;
+                } else {
+                    badgeText.innerHTML = `<i class="fas fa-ticket-alt me-1"></i> ${count} Event${count === 1 ? '' : 's'} (${totalDelegates} Delegate${totalDelegates === 1 ? '' : 's'}) • <strong class="text-neon-green">Total Fee: ₹${totalFee}</strong>`;
+                }
             }
             
             const btnToTerms = document.getElementById('btnToTerms');
@@ -3336,6 +3849,11 @@
                 if (count > 0) {
                     btnToTerms.classList.remove('opacity-50');
                     btnToTerms.removeAttribute('disabled');
+                    btnToTerms.innerHTML = `PROCEED TO TERMS &amp; CONDITIONS (₹${totalFee}) <i class="fas fa-arrow-right ms-1"></i>`;
+                } else {
+                    btnToTerms.classList.add('opacity-50');
+                    btnToTerms.setAttribute('disabled', 'disabled');
+                    btnToTerms.innerHTML = `PROCEED TO TERMS &amp; CONDITIONS <i class="fas fa-arrow-right ms-1"></i>`;
                 }
             }
         }
@@ -3899,6 +4417,9 @@
                 return;
             }
 
+            let totalFee = 0;
+            let totalDelegates = 0;
+
             // Populate preview in terms section
             const listContainer = document.getElementById('termsSelectedEventsList');
             if (listContainer) {
@@ -3907,24 +4428,55 @@
                     const day = chk.getAttribute('data-day') || '';
                     const time = chk.getAttribute('data-time') || '';
                     const venue = chk.getAttribute('data-venue') || '';
-                    return `
-                        <div class="terms-event-item">
-                            <div>
-                                <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
-                                <div class="text-secondary small" style="font-size:0.72rem;">${day} • ${time} • ${venue}</div>
+                    const team = eventTeamMembers[name];
+
+                    if (team) {
+                        totalFee += team.fee;
+                        totalDelegates += team.totalCount;
+                        const squadListStr = team.allMembers.join(', ');
+                        return `
+                            <div class="terms-event-item" style="border-left: 3px solid #00ff88;">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
+                                        <span class="badge bg-success text-dark" style="font-size:0.65rem;"><i class="fas fa-users me-1"></i>TEAM (${team.totalCount} MEMBERS • ₹${team.fee})</span>
+                                    </div>
+                                    <div class="text-info small mt-1" style="font-size:0.72rem;">
+                                        <strong>Squad:</strong> ${escapeHtml(squadListStr)} (Leader: ${escapeHtml(team.leader)})
+                                    </div>
+                                    <div class="text-secondary small" style="font-size:0.70rem;">${day} • ${time} • ${venue}</div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="fw-bold text-neon-green" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">₹${team.fee}</span>
+                                </div>
                             </div>
-                            <span class="badge bg-info text-dark" style="font-size:0.68rem;">CONFIRMED</span>
-                        </div>
-                    `;
+                        `;
+                    } else {
+                        totalFee += 50;
+                        totalDelegates += 1;
+                        return `
+                            <div class="terms-event-item">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
+                                        <span class="badge bg-info text-dark" style="font-size:0.65rem;">INDIVIDUAL</span>
+                                    </div>
+                                    <div class="text-secondary small mt-1" style="font-size:0.72rem;">${day} • ${time} • ${venue}</div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="fw-bold text-info" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">₹50</span>
+                                </div>
+                            </div>
+                        `;
+                    }
                 }).join('');
             }
 
             // Update Live Counter Fee calculation
-            const fee = selected.length * 50;
             const termsCountEl = document.getElementById('termsCountNum');
             const termsTotalEl = document.getElementById('termsTotalFee');
-            if (termsCountEl) termsCountEl.textContent = selected.length;
-            if (termsTotalEl) termsTotalEl.textContent = `₹${fee}`;
+            if (termsCountEl) termsCountEl.textContent = `${selected.length} Event${selected.length === 1 ? '' : 's'} (${totalDelegates} Delegate${totalDelegates === 1 ? '' : 's'})`;
+            if (termsTotalEl) termsTotalEl.textContent = `₹${totalFee}`;
 
             document.getElementById('eventSection').style.display = 'none';
             document.getElementById('termsSection').style.display = 'block';
@@ -3938,10 +4490,26 @@
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i>CONFIRMING REGISTRATION...';
 
             const selectedChecks = Array.from(document.querySelectorAll('.event-check:checked'));
+            const leaderName = document.getElementById('name').value.trim();
+
+            let totalFee = 0;
+            let totalDelegates = 0;
+
             const eventList = selectedChecks.map((c, idx) => {
                 const card = c.closest('.event-card');
                 const desc = card ? (card.querySelector('.event-desc')?.textContent.trim() || '') : '';
                 const cat = card ? (card.querySelector('.event-category-pill')?.textContent.trim() || 'EVENT') : 'EVENT';
+                const team = eventTeamMembers[c.value];
+                const isTeam = !!team;
+                const fee = team ? team.fee : 50;
+                const totalMembers = team ? team.totalCount : 1;
+                const allMembers = team ? team.allMembers : [leaderName];
+                const teamLeader = team ? team.leader : leaderName;
+                const otherMembers = team ? team.members : [];
+
+                totalFee += fee;
+                totalDelegates += totalMembers;
+
                 return {
                     index: idx + 1,
                     name: c.value,
@@ -3951,7 +4519,12 @@
                     slot: c.getAttribute('data-slot-label') || '10:45 AM',
                     desc: desc,
                     category: cat,
-                    fee: 50
+                    isTeam: isTeam,
+                    fee: fee,
+                    totalMembers: totalMembers,
+                    teamLeader: teamLeader,
+                    otherMembers: otherMembers,
+                    allMembers: allMembers
                 };
             });
 
@@ -3962,15 +4535,16 @@
             registrationData = {
                 regId: regId,
                 dateStr: dateStr,
-                name: document.getElementById('name').value.trim(),
+                name: leaderName,
                 mobile: document.getElementById('mobile').value.trim(),
                 email: document.getElementById('email').value.trim(),
                 college: document.getElementById('college').value.trim(),
                 department: document.getElementById('department').value.trim(),
                 semester: document.getElementById('semester').value.trim(),
-                events: eventList.map(e => e.name).join(", "),
+                events: eventList.map(e => e.isTeam ? `${e.name} [Team of ${e.totalMembers}: ${e.allMembers.join(', ')}]` : e.name).join(", "),
                 eventList: eventList,
-                totalFee: eventList.length * 50
+                totalFee: totalFee,
+                totalDelegates: totalDelegates
             };
 
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(registrationData) });
@@ -4045,7 +4619,7 @@
             `;
 
             // Booked Events Detailed List
-            document.getElementById('eventCountBadge').textContent = data.eventList.length;
+            document.getElementById('eventCountBadge').textContent = `${data.eventList.length} (${data.totalDelegates || data.eventList.length} Delegates)`;
             const eventsContainer = document.getElementById('bookedEventsList');
             eventsContainer.innerHTML = data.eventList.map((ev, i) => `
                 <div class="booked-event-hud-card">
@@ -4055,6 +4629,11 @@
                             <span class="booked-event-title">${escapeHtml(ev.name)}</span>
                             <span class="booked-event-cat">${escapeHtml(ev.category)}</span>
                         </div>
+                        ${ev.isTeam ? `
+                            <div class="mt-1 mb-1 p-1 px-2 rounded" style="background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3); font-size:0.75rem; color:#00ff88;">
+                                <i class="fas fa-users me-1"></i><strong>Squad of ${ev.totalMembers}:</strong> ${escapeHtml(ev.allMembers.join(', '))}
+                            </div>
+                        ` : ''}
                         ${ev.desc ? `<div class="booked-event-desc">${escapeHtml(ev.desc)}</div>` : ''}
                         <div class="booked-event-meta-row">
                             <span class="meta-tag"><i class="far fa-calendar-alt text-info me-1"></i>${escapeHtml(ev.day)}</span>
@@ -4065,12 +4644,13 @@
                     <div class="booked-event-fee">
                         <span class="fee-label">ENTRY FEE</span>
                         <span class="fee-val">₹${ev.fee}</span>
+                        ${ev.isTeam ? `<div class="text-secondary" style="font-size:0.65rem;">(${ev.totalMembers} × ₹50)</div>` : ''}
                     </div>
                 </div>
             `).join('');
 
             // Payment Counter HUD Box
-            document.getElementById('payEventsCount').textContent = `${data.eventList.length} Event(s) × ₹50`;
+            document.getElementById('payEventsCount').textContent = `${data.eventList.length} Event(s) • Total ${data.totalDelegates || data.eventList.length} Delegate(s)`;
             document.getElementById('payTotalAmount').textContent = `₹${data.totalFee}`;
         }
 
@@ -4276,15 +4856,20 @@
                     doc.setFont("helvetica", "bold");
                     doc.text(String(i + 1), 22, tblY + 7);
 
-                    // Name + Category
+                    // Name + Category or Squad
                     doc.setTextColor(255, 255, 255);
                     doc.setFont("helvetica", "bold");
-                    doc.text(ev.name, 30, tblY + 5.2);
+                    doc.text(ev.name, 30, tblY + 4.8);
 
-                    doc.setFontSize(6.5);
+                    doc.setFontSize(6.2);
                     doc.setTextColor(141, 162, 181);
                     doc.setFont("helvetica", "normal");
-                    doc.text(`${ev.desc || ''} • [${ev.category || 'ENTRY'}]`, 30, tblY + 9);
+                    if (ev.isTeam) {
+                        doc.setTextColor(0, 255, 136);
+                        doc.text(`[TEAM OF ${ev.totalMembers}: ${ev.allMembers.join(', ')}] • Rs. 50/member`, 30, tblY + 8.8);
+                    } else {
+                        doc.text(`${ev.desc || ''} • [${ev.category || 'ENTRY'}]`, 30, tblY + 8.8);
+                    }
 
                     // Schedule
                     doc.setFontSize(7.5);
@@ -4307,7 +4892,8 @@
                 });
 
                 // 6. Registration Payment Counter Summary Box
-                const totalFee = eventsList.length * 50;
+                const totalFee = registrationData.totalFee || (eventsList.length * 50);
+                const totalDelegates = registrationData.totalDelegates || eventsList.length;
                 const payY = tblY + 6;
 
                 doc.setFillColor(6, 28, 22);
@@ -4323,7 +4909,7 @@
 
                 doc.setTextColor(0, 229, 255);
                 doc.setFontSize(7.5);
-                doc.text(`BREAKDOWN: ${eventsList.length} Event(s) × Rs. 50 per event`, 24, payY + 12);
+                doc.text(`BREAKDOWN: ${eventsList.length} Event(s) • Total ${totalDelegates} Delegate(s) @ Rs. 50/member`, 24, payY + 12);
 
                 doc.setFontSize(13);
                 doc.setTextColor(0, 255, 136);
