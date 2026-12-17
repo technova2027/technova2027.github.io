@@ -1665,9 +1665,111 @@
             border-left: 4px solid rgba(148, 163, 184, 0.45);
         }
 
+        .slot-header {
+            background: rgba(10, 18, 32, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .slot-theme-cyan .slot-header {
+            border-color: rgba(0, 229, 255, 0.4);
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.14) 0%, rgba(8, 24, 44, 0.85) 100%);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+        }
+
+        .slot-theme-violet .slot-header {
+            border-color: rgba(168, 85, 247, 0.45);
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.15) 0%, rgba(24, 12, 42, 0.85) 100%);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+        }
+
+        .slot-theme-amber .slot-header {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(38, 22, 10, 0.85) 100%);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+
+        .slot-theme-emerald .slot-header {
+            border-color: rgba(16, 185, 129, 0.45);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(10, 34, 22, 0.85) 100%);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+
+        .slot-theme-single .slot-header {
+            border-color: rgba(0, 240, 255, 0.25);
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+        }
+
+        .slot-time-hud {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slot-time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00ff88;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.4);
+        }
+
+        .slot-clock-icon {
+            color: #00ff88;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            animation: clockGlowPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes clockGlowPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px #00ff88); }
+            100% { transform: scale(1.18); filter: drop-shadow(0 0 8px #00ff88); }
+        }
+
+        .slot-day-pill {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(0, 240, 255, 0.18);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.45);
+        }
+
+        .slot-time-main {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.8), 0 0 24px rgba(0, 255, 136, 0.4);
+        }
+
+        .slot-time-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            display: none;
+        }
+        @media (min-width: 576px) {
+            .slot-time-label { display: inline-block; }
+        }
+
         .slot-title-text {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.88rem;
             font-weight: 800;
             letter-spacing: 0.5px;
             color: #f8fafc;
@@ -1675,25 +1777,50 @@
 
         .slot-simul-badge {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.62rem;
+            font-size: 0.68rem;
             font-weight: 800;
-            background: rgba(255, 193, 7, 0.15);
-            color: #ffc107;
-            border: 1px solid rgba(255, 193, 7, 0.45);
-            padding: 2px 8px;
-            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.22);
+            color: #fef08a;
+            border: 1.5px solid rgba(245, 158, 11, 0.7);
+            padding: 5px 11px;
+            border-radius: 8px;
             letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .pulse-beacon {
+            width: 8px;
+            height: 8px;
+            background-color: #f59e0b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #f59e0b;
+            animation: beaconPulse 1.4s infinite ease-in-out;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        @keyframes beaconPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.4; }
         }
 
         .slot-single-badge {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.62rem;
-            font-weight: 700;
-            background: rgba(0, 229, 255, 0.1);
-            color: #38bdf8;
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            padding: 2px 8px;
-            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            background: rgba(0, 229, 255, 0.15);
+            color: #7dd3fc;
+            border: 1.5px solid rgba(0, 229, 255, 0.5);
+            padding: 5px 11px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
         }
 
         .event-card {
@@ -1763,9 +1890,39 @@
             border: 1px solid rgba(195, 110, 255, 0.4);
         }
 
-        .event-time-tag, .event-venue-tag {
-            font-size: 0.68rem;
-            color: #94a3b8;
+        .event-time-tag {
+            font-family: 'Orbitron', sans-serif !important;
+            font-size: 0.76rem !important;
+            font-weight: 800 !important;
+            color: #00ff88 !important;
+            background: rgba(0, 255, 136, 0.12) !important;
+            border: 1px solid rgba(0, 255, 136, 0.45) !important;
+            padding: 3px 8px !important;
+            border-radius: 6px !important;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            letter-spacing: 0.4px !important;
+        }
+
+        .event-card:hover .event-time-tag {
+            background: rgba(0, 255, 136, 0.22) !important;
+            border-color: #00ff88 !important;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.4) !important;
+        }
+
+        .event-card.is-selected .event-time-tag {
+            background: #00ff88 !important;
+            color: #041424 !important;
+            border-color: #00ff88 !important;
+            text-shadow: none !important;
+            font-weight: 900 !important;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.8) !important;
+        }
+
+        .event-venue-tag {
+            font-size: 0.70rem;
+            color: #cbd5e1;
             font-weight: 600;
         }
 
@@ -2058,9 +2215,19 @@
     
                                 <!-- SLOT GROUP: day1_1045 (Cyan Simultaneous Slot) -->
                                 <div class="slot-group-block slot-theme-cyan mb-3" data-day-group="day-1" data-slot="day1_1045">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 10:45 AM</span>
-                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 1</span>
+                                                <span class="slot-time-main">10:45 AM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-simul-badge">
+                                            <span class="pulse-beacon"></span>
+                                            <i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2150,9 +2317,18 @@
         
                                 <!-- SLOT GROUP: day1_1100 (Single Slot) -->
                                 <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1100">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 11:00 AM</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 1</span>
+                                                <span class="slot-time-main">11:00 AM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-single-badge">
+                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2188,9 +2364,19 @@
         
                                 <!-- SLOT GROUP: day1_1330 (Violet Simultaneous Slot) -->
                                 <div class="slot-group-block slot-theme-violet mb-3" data-day-group="day-1" data-slot="day1_1330">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 01:30 PM</span>
-                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 1</span>
+                                                <span class="slot-time-main">01:30 PM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-simul-badge">
+                                            <span class="pulse-beacon"></span>
+                                            <i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2280,9 +2466,18 @@
         
                                 <!-- SLOT GROUP: day1_1430 (Single Slot) -->
                                 <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1430">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 1 • 02:30 PM</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 1</span>
+                                                <span class="slot-time-main">02:30 PM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-single-badge">
+                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2326,9 +2521,19 @@
         
                                 <!-- SLOT GROUP: day2_1000 (Amber Simultaneous Slot) -->
                                 <div class="slot-group-block slot-theme-amber mb-3" data-day-group="day-2" data-slot="day2_1000">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:00 AM</span>
-                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 4 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 2</span>
+                                                <span class="slot-time-main">10:00 AM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-simul-badge">
+                                            <span class="pulse-beacon"></span>
+                                            <i class="fas fa-bolt me-1 text-warning"></i> 4 SIMULTANEOUS EVENTS — SELECT ANY 1
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2445,9 +2650,19 @@
         
                                 <!-- SLOT GROUP: day2_1030 (Emerald Simultaneous Slot) -->
                                 <div class="slot-group-block slot-theme-emerald mb-3" data-day-group="day-2" data-slot="day2_1030">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 10:30 AM</span>
-                                        <span class="slot-simul-badge"><i class="fas fa-bolt me-1"></i> 2 SIMULTANEOUS EVENTS — SELECT ANY 1</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 2</span>
+                                                <span class="slot-time-main">10:30 AM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-simul-badge">
+                                            <span class="pulse-beacon"></span>
+                                            <i class="fas fa-bolt me-1 text-warning"></i> 2 SIMULTANEOUS EVENTS — SELECT ANY 1
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2510,9 +2725,18 @@
         
                                 <!-- SLOT GROUP: day2_1130 (Single Slot) -->
                                 <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1130">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 11:30 AM</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 2</span>
+                                                <span class="slot-time-main">11:30 AM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-single-badge">
+                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2548,9 +2772,18 @@
         
                                 <!-- SLOT GROUP: day2_1200 (Single Slot) -->
                                 <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1200">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 12:00 PM</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 2</span>
+                                                <span class="slot-time-main">12:00 PM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-single-badge">
+                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
@@ -2586,9 +2819,18 @@
         
                                 <!-- SLOT GROUP: day2_1330 (Single Slot) -->
                                 <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1330">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center mb-2">
-                                        <span class="slot-title-text"><i class="far fa-calendar-check me-1 text-info"></i> DAY 2 • 01:30 PM</span>
-                                        <span class="slot-single-badge"><i class="far fa-clock me-1"></i> SINGLE EVENT SLOT</span>
+                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <div class="slot-time-hud">
+                                            <div class="slot-time-badge">
+                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
+                                                <span class="slot-day-pill">DAY 2</span>
+                                                <span class="slot-time-main">01:30 PM</span>
+                                            </div>
+                                            <span class="slot-time-label">TIME SLOT</span>
+                                        </div>
+                                        <span class="slot-single-badge">
+                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
+                                        </span>
                                     </div>
                                     <div class="row g-2">
         
