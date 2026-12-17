@@ -439,7 +439,7 @@
             border-radius: 22px;
             border: 2px solid rgba(0, 229, 255, 0.4);
             box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 229, 255, 0.15), inset 0 0 20px rgba(0, 255, 136, 0.05);
-            overflow: hidden;
+            overflow: visible;
             z-index: 5;
         }
 
@@ -1100,16 +1100,82 @@
             border: 1.5px solid rgba(168, 85, 247, 0.35);
             box-shadow: 0 0 25px rgba(168, 85, 247, 0.08);
         }
+        
+        /* PERSISTENT STICKY DAY TABS & SCROLL-SPY STYLING */
+        .event-filter-tabs-wrapper {
+            position: sticky;
+            top: 64px;
+            z-index: 900;
+            background: rgba(8, 16, 24, 0.97);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .filter-tab-btn.btn-tab-day1.active {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 255, 136, 0.2)) !important;
+            border-color: #00e5ff !important;
+            color: #00e5ff !important;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.45) !important;
+        }
+
+        .filter-tab-btn.btn-tab-day2.active {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(192, 132, 252, 0.2)) !important;
+            border-color: #c084fc !important;
+            color: #c084fc !important;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.45) !important;
+        }
+
+        .sticky-current-day-pill {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .sticky-current-day-pill.day-pill-cyan {
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+        }
+
+        .sticky-current-day-pill.day-pill-purple {
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid #a855f7;
+            color: #c084fc;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+        }
+
+        /* STICKY DAY HEADER INSIDE EVENT CONTAINERS */
         .day-simple-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(11, 20, 36, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            padding-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
             margin-bottom: 16px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
+
         .day-simple-pill {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.78rem;
@@ -2876,11 +2942,18 @@
                                 <div id="slotConflictMsg">Switched selection: Only 1 event can be attended per time slot.</div>
                             </div>
 
-                            <!-- Day Filter Navigation Tabs -->
-                            <div class="event-filter-tabs mb-3">
-                                <button type="button" class="filter-tab-btn active" onclick="filterEventDay('all', this)">ALL EVENTS (17)</button>
-                                <button type="button" class="filter-tab-btn" onclick="filterEventDay('day-1', this)">DAY 1 • 28 JAN (8)</button>
-                                <button type="button" class="filter-tab-btn" onclick="filterEventDay('day-2', this)">DAY 2 • 29 JAN (9)</button>
+                            <!-- Day Filter Navigation Tabs (Sticky & Persistent) -->
+                            <div class="event-filter-tabs-wrapper mb-3">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="event-filter-tabs">
+                                        <button type="button" id="tabBtnAll" class="filter-tab-btn active" onclick="filterEventDay('all', this)">ALL EVENTS (17)</button>
+                                        <button type="button" id="tabBtnDay1" class="filter-tab-btn btn-tab-day1" onclick="filterEventDay('day-1', this)">DAY 1 • 28 JAN (8)</button>
+                                        <button type="button" id="tabBtnDay2" class="filter-tab-btn btn-tab-day2" onclick="filterEventDay('day-2', this)">DAY 2 • 29 JAN (9)</button>
+                                    </div>
+                                    <div id="stickyCurrentDayPill" class="sticky-current-day-pill day-pill-cyan" title="Currently viewed event day">
+                                        <i class="fas fa-calendar-day me-1"></i> <span id="stickyCurrentDayText">DAY 1 ACTIVE</span>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="event-grid-container">
@@ -4919,19 +4992,92 @@
             window.scrollTo({ top: 80, behavior: 'smooth' });
         }
 
+        let activeFilterDay = 'all';
+
         function filterEventDay(day, btn) {
+            activeFilterDay = day;
             document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
 
             const dayContainers = document.querySelectorAll('.day-unified-container');
+            const grid = document.querySelector('.event-grid-container');
+
             if (day === 'all') {
                 dayContainers.forEach(c => c.style.display = 'block');
+                if (grid) grid.scrollTop = 0;
+                updateActiveDayOnScroll();
             } else {
                 dayContainers.forEach(c => {
-                    c.style.display = c.getAttribute('data-day-group') === day ? 'block' : 'none';
+                    const match = c.getAttribute('data-day-group') === day;
+                    c.style.display = match ? 'block' : 'none';
                 });
+                if (grid) grid.scrollTop = 0;
+                updateActiveDayIndicator(day);
             }
         }
+
+        function updateActiveDayIndicator(day) {
+            const pill = document.getElementById('stickyCurrentDayPill');
+            const pillText = document.getElementById('stickyCurrentDayText');
+            const tabDay1 = document.getElementById('tabBtnDay1');
+            const tabDay2 = document.getElementById('tabBtnDay2');
+            const tabAll = document.getElementById('tabBtnAll');
+
+            if (day === 'day-2') {
+                if (tabDay2) tabDay2.classList.add('active');
+                if (tabDay1) tabDay1.classList.remove('active');
+                if (activeFilterDay !== 'all' && tabAll) tabAll.classList.remove('active');
+                if (pill) {
+                    pill.className = 'sticky-current-day-pill day-pill-purple';
+                    if (pillText) pillText.textContent = 'DAY 2 ACTIVE';
+                }
+            } else {
+                if (tabDay1) tabDay1.classList.add('active');
+                if (tabDay2) tabDay2.classList.remove('active');
+                if (activeFilterDay !== 'all' && tabAll) tabAll.classList.remove('active');
+                if (pill) {
+                    pill.className = 'sticky-current-day-pill day-pill-cyan';
+                    if (pillText) pillText.textContent = 'DAY 1 ACTIVE';
+                }
+            }
+        }
+
+        function updateActiveDayOnScroll() {
+            const day1Container = document.querySelector('.day-unified-container[data-day-group="day-1"]');
+            const day2Container = document.querySelector('.day-unified-container[data-day-group="day-2"]');
+            const grid = document.querySelector('.event-grid-container');
+
+            if (!day2Container) return;
+
+            const day1Visible = day1Container && day1Container.style.display !== 'none';
+            const day2Visible = day2Container.style.display !== 'none';
+
+            if (day1Visible && day2Visible) {
+                let isDay2 = false;
+                if (grid && grid.scrollHeight > grid.clientHeight) {
+                    const day2TopInGrid = day2Container.offsetTop - grid.offsetTop;
+                    isDay2 = (grid.scrollTop + 60) >= day2TopInGrid;
+                } else {
+                    const rect = day2Container.getBoundingClientRect();
+                    isDay2 = rect.top <= 260;
+                }
+
+                if (isDay2) {
+                    updateActiveDayIndicator('day-2');
+                } else {
+                    updateActiveDayIndicator('day-1');
+                }
+            }
+        }
+
+        // Attach scroll listeners to both grid and window for continuous persistence
+        window.addEventListener('DOMContentLoaded', () => {
+            const grid = document.querySelector('.event-grid-container');
+            if (grid) {
+                grid.addEventListener('scroll', updateActiveDayOnScroll, { passive: true });
+            }
+            window.addEventListener('scroll', updateActiveDayOnScroll, { passive: true });
+        });
 
         function showTerms() {
             const selected = Array.from(document.querySelectorAll('.event-check:checked'));
