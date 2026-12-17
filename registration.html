@@ -1132,20 +1132,65 @@
             white-space: nowrap !important;
             overflow: hidden;
             text-overflow: ellipsis;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            cursor: pointer;
         }
 
+        /* ALL EVENTS TAB - DISTINCT GOLD / AMBER THEME */
+        .filter-tab-btn.btn-tab-all {
+            background: rgba(251, 191, 36, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+        }
+        .filter-tab-btn.btn-tab-all:hover {
+            color: #ffffff;
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.15);
+        }
+        .filter-tab-btn.btn-tab-all.active {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.2)) !important;
+            border-color: #fbbf24 !important;
+            color: #fbbf24 !important;
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.5) !important;
+        }
+
+        /* DAY 1 TAB - DISTINCT CYAN THEME */
+        .filter-tab-btn.btn-tab-day1 {
+            background: rgba(0, 229, 255, 0.06);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            color: #a5f3fc;
+        }
+        .filter-tab-btn.btn-tab-day1:hover {
+            color: #ffffff;
+            border-color: #00e5ff;
+            background: rgba(0, 229, 255, 0.15);
+        }
         .filter-tab-btn.btn-tab-day1.active {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 255, 136, 0.2)) !important;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.28), rgba(0, 255, 136, 0.2)) !important;
             border-color: #00e5ff !important;
             color: #00e5ff !important;
-            box-shadow: 0 0 16px rgba(0, 229, 255, 0.45) !important;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.5) !important;
         }
 
+        /* DAY 2 TAB - DISTINCT PURPLE THEME */
+        .filter-tab-btn.btn-tab-day2 {
+            background: rgba(168, 85, 247, 0.06);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: #e9d5ff;
+        }
+        .filter-tab-btn.btn-tab-day2:hover {
+            color: #ffffff;
+            border-color: #c084fc;
+            background: rgba(168, 85, 247, 0.15);
+        }
         .filter-tab-btn.btn-tab-day2.active {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(192, 132, 252, 0.2)) !important;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(192, 132, 252, 0.2)) !important;
             border-color: #c084fc !important;
             color: #c084fc !important;
-            box-shadow: 0 0 16px rgba(168, 85, 247, 0.45) !important;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.5) !important;
         }
 
         /* STICKY DAY HEADER INSIDE EVENT CONTAINERS */
@@ -1192,11 +1237,32 @@
             color: #ffffff;
             letter-spacing: 0.8px;
         }
+        .text-cyan {
+            color: #00e5ff !important;
+        }
         .day-simple-count {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .day-theme-cyan .day-simple-count,
+        .day-simple-count.text-cyan {
+            color: #00e5ff !important;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+        }
+        .day-theme-purple .day-simple-count,
+        .day-simple-count.text-purple {
+            color: #c084fc !important;
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
         }
         .slot-subheading {
             display: flex;
@@ -2936,7 +3002,7 @@
                             <!-- Day Filter Navigation Tabs (Sticky & Single-Row on all screens) -->
                             <div class="event-filter-tabs-wrapper mb-3">
                                 <div class="event-filter-tabs">
-                                    <button type="button" id="tabBtnAll" class="filter-tab-btn active" onclick="filterEventDay('all', this)">ALL (17)</button>
+                                    <button type="button" id="tabBtnAll" class="filter-tab-btn btn-tab-all active" onclick="filterEventDay('all', this)">ALL (17)</button>
                                     <button type="button" id="tabBtnDay1" class="filter-tab-btn btn-tab-day1" onclick="filterEventDay('day-1', this)">DAY 1 (8)</button>
                                     <button type="button" id="tabBtnDay2" class="filter-tab-btn btn-tab-day2" onclick="filterEventDay('day-2', this)">DAY 2 (9)</button>
                                 </div>
@@ -5010,11 +5076,15 @@
             if (day === 'day-2') {
                 if (tabDay2) tabDay2.classList.add('active');
                 if (tabDay1) tabDay1.classList.remove('active');
-                if (activeFilterDay !== 'all' && tabAll) tabAll.classList.remove('active');
-            } else {
+                if (tabAll) tabAll.classList.remove('active');
+            } else if (day === 'day-1') {
                 if (tabDay1) tabDay1.classList.add('active');
                 if (tabDay2) tabDay2.classList.remove('active');
-                if (activeFilterDay !== 'all' && tabAll) tabAll.classList.remove('active');
+                if (tabAll) tabAll.classList.remove('active');
+            } else if (day === 'all') {
+                if (tabAll) tabAll.classList.add('active');
+                if (tabDay1) tabDay1.classList.remove('active');
+                if (tabDay2) tabDay2.classList.remove('active');
             }
         }
 
@@ -5041,7 +5111,13 @@
                 if (isDay2) {
                     updateActiveDayIndicator('day-2');
                 } else {
-                    updateActiveDayIndicator('day-1');
+                    if (grid && grid.scrollTop > 40) {
+                        updateActiveDayIndicator('day-1');
+                    } else if (activeFilterDay === 'all') {
+                        updateActiveDayIndicator('all');
+                    } else {
+                        updateActiveDayIndicator('day-1');
+                    }
                 }
             }
         }
