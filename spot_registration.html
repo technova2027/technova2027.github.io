@@ -1083,6 +1083,155 @@
             transform: translateY(-2px);
         }
 
+        
+        /* UNIFIED DAY CONTAINERS & SINGLE THEMES */
+        .day-unified-container {
+            background: rgba(11, 20, 36, 0.7);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+        .day-theme-cyan {
+            border: 1.5px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.08);
+        }
+        .day-theme-purple {
+            border: 1.5px solid rgba(168, 85, 247, 0.35);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.08);
+        }
+        .day-simple-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .day-simple-pill {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        .day-simple-pill-cyan {
+            background: rgba(0, 229, 255, 0.2);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+        }
+        .day-simple-pill-purple {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #a855f7;
+            color: #c084fc;
+        }
+        .day-simple-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.8px;
+        }
+        .day-simple-count {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .slot-subheading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid #00e5ff;
+        }
+        .day-theme-purple .slot-subheading {
+            border-left-color: #a855f7;
+        }
+        .slot-pill {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #00e5ff;
+            letter-spacing: 0.5px;
+        }
+        .slot-pill-purple {
+            color: #c084fc;
+        }
+        .slot-simul-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.4px;
+        }
+        .slot-simul-purple {
+            border-color: rgba(168, 85, 247, 0.25);
+        }
+
+        /* Day 1 unified cyan theme for event cards */
+        .day-theme-cyan .event-card {
+            background: rgba(6, 15, 28, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+        }
+        .day-theme-cyan .event-card:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+        }
+        .day-theme-cyan .event-check:checked + .event-card-body,
+        .day-theme-cyan .event-card:has(.event-check:checked) {
+            border-color: #00e5ff !important;
+            background: rgba(0, 229, 255, 0.08) !important;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.45) !important;
+        }
+        .day-theme-cyan .selection-indicator {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: rgba(0, 229, 255, 0.4);
+            color: #00e5ff;
+        }
+        .day-theme-cyan .event-check:checked ~ .selection-indicator {
+            background: #00e5ff;
+            color: #04070c;
+            border-color: #00e5ff;
+        }
+
+        /* Day 2 unified purple theme for event cards */
+        .day-theme-purple .event-card {
+            background: rgba(18, 10, 30, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+        .day-theme-purple .event-card:hover {
+            border-color: #a855f7;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+        }
+        .day-theme-purple .event-check:checked + .event-card-body,
+        .day-theme-purple .event-card:has(.event-check:checked) {
+            border-color: #a855f7 !important;
+            background: rgba(168, 85, 247, 0.08) !important;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.45) !important;
+        }
+        .day-theme-purple .selection-indicator {
+            background: rgba(168, 85, 247, 0.15);
+            border-color: rgba(168, 85, 247, 0.4);
+            color: #c084fc;
+        }
+        .day-theme-purple .event-check:checked ~ .selection-indicator {
+            background: #a855f7;
+            color: #ffffff;
+            border-color: #a855f7;
+        }
+
         /* Mobile responsiveness */
         @media screen and (max-width: 768px) {
             #successWrapper { padding: 16px 12px 140px 12px !important; }
@@ -1094,12 +1243,7 @@
             .booked-event-fee { width: 100%; text-align: left; padding-left: 40px; display: flex; gap: 8px; align-items: baseline; }
         }
 
-        
-            #successWrapper, #successWrapper * { visibility: visible; }
-            #successWrapper { position: absolute; left: 0; top: 0; background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
-            .success-card { border: 1px solid #333 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
-            .success-action-buttons { display: none !important; }
-        }
+
         
         /* LIVE VALIDATION & REAL-TIME FEEDBACK STYLES */
         .is-invalid-custom { 
@@ -2740,44 +2884,20 @@
                             </div>
 
                             <div class="event-grid-container">
-
-                                <!-- DAY 1 PROMINENT CYBER BANNER -->
-                                <div class="day-divider-banner my-3" data-day-group="day-1">
-                                    <div class="day-divider-content d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="day-banner-badge day-banner-1">
-                                                <i class="fas fa-calendar-day me-1"></i> DAY 01
-                                            </div>
-                                            <div>
-                                                <div class="day-banner-date">28 JANUARY 2027 • WEDNESDAY</div>
-                                                <div class="day-banner-subtitle"><i class="fas fa-bolt text-cyan me-1"></i> 8 TECH COMPETITIONS SCHEDULED</div>
-                                            </div>
-                                        </div>
-                                        <div class="day-banner-meta d-none d-sm-block">
-                                            <span class="day-campus-pill"><i class="fas fa-map-marker-alt me-1 text-cyan"></i> EKNM GPTC CAMPUS</span>
-                                        </div>
-                                    </div>
-                                </div>
-    
-                                <!-- SLOT GROUP: day1_1045 (Cyan Simultaneous Slot) -->
-                                <div class="slot-group-block slot-theme-cyan mb-3" data-day-group="day-1" data-slot="day1_1045">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 1</span>
-                                                <span class="slot-time-main">10:45 AM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-simul-badge">
-                                            <span class="pulse-beacon"></span>
-                                            <i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="day-unified-container day-theme-cyan" data-day-group="day-1">
+    <div class="day-simple-header">
+        <div class="d-flex align-items-center gap-2">
+            <span class="day-simple-pill day-simple-pill-cyan">DAY 1</span>
+            <span class="day-simple-title">28 JANUARY 2027 • WEDNESDAY</span>
+        </div>
+        <span class="day-simple-count text-cyan"><i class="fas fa-calendar-alt me-1"></i> 8 Events</span>
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 10:45 AM</span>
+        <span class="slot-simul-badge"><i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — CHOOSE 1</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_prayukthi" id="ec_prayukthi" data-slot="day1_1045" data-day-group="day-1" data-event-id="prayukthi" onclick="handleCardClick(event, 'c_prayukthi', 'day1_1045', 'Prayukthi', 'Day 1 • 10:45 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Prayukthi" id="c_prayukthi"
@@ -2807,8 +2927,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_pyquest" id="ec_pyquest" data-slot="day1_1045" data-day-group="day-1" data-event-id="pyquest" onclick="handleCardClick(event, 'c_pyquest', 'day1_1045', 'PyQuest', 'Day 1 • 10:45 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="PyQuest" id="c_pyquest" 
@@ -2834,8 +2953,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_execora" id="ec_execora" data-slot="day1_1045" data-day-group="day-1" data-event-id="execora" onclick="handleCardClick(event, 'c_execora', 'day1_1045', 'ExecORA', 'Day 1 • 10:45 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="ExecORA" id="c_execora" 
@@ -2861,28 +2979,12 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day1_1100 (Single Slot) -->
-                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1100">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 1</span>
-                                                <span class="slot-time-main">11:00 AM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-single-badge">
-                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 11:00 AM</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_techvista" id="ec_techvista" data-slot="day1_1100" data-day-group="day-1" data-event-id="techvista" onclick="handleCardClick(event, 'c_techvista', 'day1_1100', 'TechVista', 'Day 1 • 11:00 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="TechVista" id="c_techvista" 
@@ -2908,29 +3010,13 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day1_1330 (Violet Simultaneous Slot) -->
-                                <div class="slot-group-block slot-theme-violet mb-3" data-day-group="day-1" data-slot="day1_1330">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 1</span>
-                                                <span class="slot-time-main">01:30 PM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-simul-badge">
-                                            <span class="pulse-beacon"></span>
-                                            <i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — SELECT ANY 1
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 01:30 PM</span>
+        <span class="slot-simul-badge"><i class="fas fa-bolt me-1 text-warning"></i> 3 SIMULTANEOUS EVENTS — CHOOSE 1</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_sci-nova" id="ec_sci-nova" data-slot="day1_1330" data-day-group="day-1" data-event-id="sci-nova" onclick="handleCardClick(event, 'c_sci-nova', 'day1_1330', 'Sci-Nova', 'Day 1 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Sci-Nova" id="c_sci-nova"
@@ -2960,8 +3046,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_prompt-2-play" id="ec_prompt-2-play" data-slot="day1_1330" data-day-group="day-1" data-event-id="prompt-2-play" onclick="handleCardClick(event, 'c_prompt-2-play', 'day1_1330', 'Prompt 2 Play', 'Day 1 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Prompt 2 Play" id="c_prompt-2-play"
@@ -2991,8 +3076,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_mic-drop" id="ec_mic-drop" data-slot="day1_1330" data-day-group="day-1" data-event-id="mic-drop" onclick="handleCardClick(event, 'c_mic-drop', 'day1_1330', 'Mic Drop', 'Day 1 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Mic Drop" id="c_mic-drop" 
@@ -3018,28 +3102,12 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day1_1430 (Single Slot) -->
-                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-1" data-slot="day1_1430">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 1</span>
-                                                <span class="slot-time-main">02:30 PM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-single-badge">
-                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 02:30 PM</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_execora-finale" id="ec_execora-finale" data-slot="day1_1430" data-day-group="day-1" data-event-id="execora-finale" onclick="handleCardClick(event, 'c_execora-finale', 'day1_1430', 'ExecORA: Grand Finale', 'Day 1 • 02:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="ExecORA: Grand Finale" id="c_execora-finale" 
@@ -3065,47 +3133,23 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
+    </div>
+</div>
 
-                                <!-- DAY 2 PROMINENT CYBER BANNER -->
-                                <div class="day-divider-banner my-4" data-day-group="day-2">
-                                    <div class="day-divider-content d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="day-banner-badge day-banner-2">
-                                                <i class="fas fa-calendar-day me-1"></i> DAY 02
-                                            </div>
-                                            <div>
-                                                <div class="day-banner-date">29 JANUARY 2027 • THURSDAY</div>
-                                                <div class="day-banner-subtitle"><i class="fas fa-trophy text-warning me-1"></i> 9 TECH COMPETITIONS &amp; FINALE</div>
-                                            </div>
-                                        </div>
-                                        <div class="day-banner-meta d-none d-sm-block">
-                                            <span class="day-campus-pill day-campus-purple"><i class="fas fa-map-marker-alt me-1 text-purple"></i> EKNM GPTC CAMPUS</span>
-                                        </div>
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day2_1000 (Amber Simultaneous Slot) -->
-                                <div class="slot-group-block slot-theme-amber mb-3" data-day-group="day-2" data-slot="day2_1000">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 2</span>
-                                                <span class="slot-time-main">10:00 AM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-simul-badge">
-                                            <span class="pulse-beacon"></span>
-                                            <i class="fas fa-bolt me-1 text-warning"></i> 4 SIMULTANEOUS EVENTS — SELECT ANY 1
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="day-unified-container day-theme-purple mt-4" data-day-group="day-2">
+    <div class="day-simple-header">
+        <div class="d-flex align-items-center gap-2">
+            <span class="day-simple-pill day-simple-pill-purple">DAY 2</span>
+            <span class="day-simple-title">29 JANUARY 2027 • THURSDAY</span>
+        </div>
+        <span class="day-simple-count text-purple"><i class="fas fa-calendar-alt me-1"></i> 9 Events</span>
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill slot-pill-purple"><i class="far fa-clock me-1 text-purple"></i> 10:00 AM</span>
+        <span class="slot-simul-badge slot-simul-purple"><i class="fas fa-bolt me-1 text-warning"></i> 4 SIMULTANEOUS EVENTS — CHOOSE 1</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_qubix" id="ec_qubix" data-slot="day2_1000" data-day-group="day-2" data-event-id="qubix" onclick="handleCardClick(event, 'c_qubix', 'day2_1000', 'QuBiX', 'Day 2 • 10:00 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="QuBiX" id="c_qubix"
@@ -3135,8 +3179,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_technobots" id="ec_technobots" data-slot="day2_1000" data-day-group="day-2" data-event-id="technobots" onclick="handleCardClick(event, 'c_technobots', 'day2_1000', 'TechnoBots', 'Day 2 • 10:00 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="TechnoBots" id="c_technobots"
@@ -3166,8 +3209,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_idea-spark" id="ec_idea-spark" data-slot="day2_1000" data-day-group="day-2" data-event-id="idea-spark" onclick="handleCardClick(event, 'c_idea-spark', 'day2_1000', 'Idea Spark', 'Day 2 • 10:00 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Idea Spark" id="c_idea-spark"
@@ -3197,8 +3239,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_webnova" id="ec_webnova" data-slot="day2_1000" data-day-group="day-2" data-event-id="webnova" onclick="handleCardClick(event, 'c_webnova', 'day2_1000', 'WebNova', 'Day 2 • 10:00 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="WebNova" id="c_webnova" 
@@ -3224,29 +3265,13 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day2_1030 (Emerald Simultaneous Slot) -->
-                                <div class="slot-group-block slot-theme-emerald mb-3" data-day-group="day-2" data-slot="day2_1030">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 2</span>
-                                                <span class="slot-time-main">10:30 AM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-simul-badge">
-                                            <span class="pulse-beacon"></span>
-                                            <i class="fas fa-bolt me-1 text-warning"></i> 2 SIMULTANEOUS EVENTS — SELECT ANY 1
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill slot-pill-purple"><i class="far fa-clock me-1 text-purple"></i> 10:30 AM</span>
+        <span class="slot-simul-badge slot-simul-purple"><i class="fas fa-bolt me-1 text-warning"></i> 2 SIMULTANEOUS EVENTS — CHOOSE 1</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_tech-forum" id="ec_tech-forum" data-slot="day2_1030" data-day-group="day-2" data-event-id="tech-forum" onclick="handleCardClick(event, 'c_tech-forum', 'day2_1030', 'Tech-Forum', 'Day 2 • 10:30 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Tech-Forum" id="c_tech-forum" 
@@ -3272,8 +3297,7 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                        <div class="col-12 col-md-6 col-lg-6">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_cirqstorm" id="ec_cirqstorm" data-slot="day2_1030" data-day-group="day-2" data-event-id="cirqstorm" onclick="handleCardClick(event, 'c_cirqstorm', 'day2_1030', 'CirQstorm', 'Day 2 • 10:30 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="CirQstorm" id="c_cirqstorm"
@@ -3303,28 +3327,12 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day2_1130 (Single Slot) -->
-                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1130">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 2</span>
-                                                <span class="slot-time-main">11:30 AM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-single-badge">
-                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill slot-pill-purple"><i class="far fa-clock me-1 text-purple"></i> 11:30 AM</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_fame-mirror" id="ec_fame-mirror" data-slot="day2_1130" data-day-group="day-2" data-event-id="fame-mirror" onclick="handleCardClick(event, 'c_fame-mirror', 'day2_1130', 'Fame Mirror', 'Day 2 • 11:30 AM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Fame Mirror" id="c_fame-mirror" 
@@ -3350,28 +3358,12 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day2_1200 (Single Slot) -->
-                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1200">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 2</span>
-                                                <span class="slot-time-main">12:00 PM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-single-badge">
-                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill slot-pill-purple"><i class="far fa-clock me-1 text-purple"></i> 12:00 PM</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_bug-busters" id="ec_bug-busters" data-slot="day2_1200" data-day-group="day-2" data-event-id="bug-busters" onclick="handleCardClick(event, 'c_bug-busters', 'day2_1200', 'Bug Busters', 'Day 2 • 12:00 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="Bug Busters" id="c_bug-busters" 
@@ -3397,28 +3389,12 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
-        
-                                <!-- SLOT GROUP: day2_1330 (Single Slot) -->
-                                <div class="slot-group-block slot-theme-single mb-3" data-day-group="day-2" data-slot="day2_1330">
-                                    <div class="slot-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <div class="slot-time-hud">
-                                            <div class="slot-time-badge">
-                                                <span class="slot-clock-icon"><i class="fas fa-clock"></i></span>
-                                                <span class="slot-day-pill">DAY 2</span>
-                                                <span class="slot-time-main">01:30 PM</span>
-                                            </div>
-                                            <span class="slot-time-label">TIME SLOT</span>
-                                        </div>
-                                        <span class="slot-single-badge">
-                                            <i class="fas fa-check-circle me-1 text-info"></i> SINGLE EVENT SLOT — NO CONFLICT
-                                        </span>
-                                    </div>
-                                    <div class="row g-2">
-        
-                                        <div class="col-12 col-md-6 col-lg-6">
+    </div>
+    <div class="slot-subheading mb-2 mt-3">
+        <span class="slot-pill slot-pill-purple"><i class="far fa-clock me-1 text-purple"></i> 01:30 PM</span>
+    </div>
+    <div class="row g-2 mb-2">
+<div class="col-12 col-md-6 col-lg-6">
                                             <label class="event-card" for="c_sparq" id="ec_sparq" data-slot="day2_1330" data-day-group="day-2" data-event-id="sparq" onclick="handleCardClick(event, 'c_sparq', 'day2_1330', 'SparQ', 'Day 2 • 01:30 PM')">
                                                 <input type="checkbox" class="event-check form-check-input" 
                                                        value="SparQ" id="c_sparq"
@@ -3448,26 +3424,24 @@
                                                 </div>
                                             </label>
                                         </div>
-            
-                                    </div>
-                                </div>
+    </div>
+</div>
 
                             </div>
-
-                            <!-- Navigation Buttons -->
+<!-- Navigation Buttons -->
                             <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
                                 <button type="button" class="btn-back-nav" onclick="backToDetails()">
                                     <i class="fas fa-arrow-left me-1"></i> BACK TO DETAILS
                                 </button>
                                 <button type="button" id="btnToTerms" class="btn-nav flex-grow-1" onclick="showTerms()">
-                                    PROCEED TO TERMS &amp; CONDITIONS <i class="fas fa-arrow-right ms-1"></i>
+                                    PROCEED TO REVIEW &amp; PAYMENT <i class="fas fa-arrow-right ms-1"></i>
                                 </button>
                             </div>
                         </div>
     
 
                         <div id="termsSection">
-                            <h2>Terms & Conditions</h2>
+                            <h2 class="text-white text-center mb-3" style="font-family:'Orbitron', sans-serif; font-size:1.35rem;">Review &amp; Payment</h2>
 
                             <!-- Selected Events Summary Preview -->
                             <div class="selected-summary-panel mb-3">
@@ -3484,44 +3458,20 @@
                                 </div>
                             </div>
 
-                            <!-- Live Registration Desk Counter Fee Card (Simplified) -->
-                            <div class="counter-payment-summary-card mb-3 p-3 rounded" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.14) 0%, rgba(0, 229, 255, 0.08) 100%); border: 1.5px solid rgba(255, 193, 7, 0.5); box-shadow: 0 0 25px rgba(255, 193, 7, 0.2);">
-                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
-                                    <div>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-warning text-dark fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.72rem; letter-spacing:0.5px;">
-                                                <i class="fas fa-hand-holding-usd me-1"></i> DESK PAYMENT
-                                            </span>
-                                            <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.9rem; letter-spacing:0.5px;">
-                                                AMOUNT PAYABLE AT REGISTRATION COUNTER
-                                            </span>
-                                        </div>
-                                        <div class="text-secondary small mt-1" id="termsCounterFeeNote" style="font-size:0.78rem; color: #cbd5e1 !important;">
-                                            <i class="fas fa-info-circle text-warning me-1"></i> Pay via Cash or UPI at the offline registration desk on event day
-                                        </div>
-                                    </div>
-                                    <div class="text-sm-end w-100 w-sm-auto pt-1 pt-sm-0">
-                                        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded" style="background: rgba(255, 193, 7, 0.2); border: 1.5px solid #ffc107; box-shadow: 0 0 18px rgba(255, 193, 7, 0.4);">
-                                            <span class="text-warning small fw-bold" style="font-family:'Orbitron', sans-serif; font-size:0.8rem;">TOTAL:</span>
-                                            <span class="text-white fw-bolder" id="termsTotalFee" style="font-family:'Orbitron', sans-serif; font-size:1.45rem; color:#ffd700 !important; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);">
-                                                ₹0
-                                            </span>
-                                        </div>
-                                    </div>
+                            <!-- Simplified Centered Total & Desk Payment Information -->
+                            <div class="counter-payment-summary-card mb-4 p-4 rounded text-center" style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.08) 0%, rgba(255, 193, 7, 0.08) 100%); border: 1.5px solid rgba(0, 229, 255, 0.35); box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);">
+                                <div class="text-uppercase fw-bold mb-1" style="letter-spacing: 1.8px; font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: #a5f3fc;">
+                                    TOTAL AMOUNT
                                 </div>
-                            </div>
-
-                            <div class="terms-container">
-                                <ul class="terms-list">
-                                    <li>Ensure all registration details are correct; registration fee is non-refundable.</li>
-                                    <li>In case of simultaneous event schedules, participants pick any one event for that time slot.</li>
-                                    <li>For team/group events, only the Team Leader needs to register on behalf of the team.</li>
-                                    <li>All Decisions made by the organising committee will be final and binding.</li>
-                                </ul>
-                                <div class="form-check text-center mt-3">
-                                    <input class="form-check-input d-inline-block float-none" type="checkbox" id="agreeCheck" required>
-                                    <label class="form-check-label small text-white fw-bold ms-2" for="agreeCheck">I AGREE TO THE TERMS AND CONDITIONS</label>
+                                <div class="my-2">
+                                    <span class="fw-bolder" id="termsTotalFee" style="font-family: 'Orbitron', sans-serif; font-size: 2.8rem; color: #ffd700; text-shadow: 0 0 22px rgba(255, 215, 0, 0.65);">
+                                        ₹0
+                                    </span>
                                 </div>
+                                <div class="text-white small fw-semibold mt-2" style="font-size: 0.95rem; letter-spacing: 0.5px;">
+                                    <i class="fas fa-money-bill-wave text-warning me-1"></i> Pay via UPI or Cash at registration desk
+                                </div>
+                                <input type="checkbox" id="agreeCheck" checked style="display:none;">
                             </div>
 
                             <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
@@ -3529,7 +3479,7 @@
                                     <i class="fas fa-arrow-left me-1"></i> BACK TO EVENTS
                                 </button>
                                 <button type="submit" id="submitBtn" class="btn-submit flex-grow-1">
-                                    FINALIZE REGISTRATION <i class="fas fa-check ms-1"></i>
+                                    CONFIRM REGISTRATION <i class="fas fa-check ms-1"></i>
                                 </button>
                             </div>
                         </div>
@@ -4423,11 +4373,11 @@
                 if (count > 0) {
                     btnToTerms.classList.remove('opacity-50');
                     btnToTerms.removeAttribute('disabled');
-                    btnToTerms.innerHTML = `PROCEED TO TERMS &amp; CONDITIONS (₹${totalFee}) <i class="fas fa-arrow-right ms-1"></i>`;
+                    btnToTerms.innerHTML = `PROCEED TO REVIEW &amp; PAYMENT (₹${totalFee}) <i class="fas fa-arrow-right ms-1"></i>`;
                 } else {
                     btnToTerms.classList.add('opacity-50');
                     btnToTerms.setAttribute('disabled', 'disabled');
-                    btnToTerms.innerHTML = `PROCEED TO TERMS &amp; CONDITIONS <i class="fas fa-arrow-right ms-1"></i>`;
+                    btnToTerms.innerHTML = `PROCEED TO REVIEW &amp; PAYMENT <i class="fas fa-arrow-right ms-1"></i>`;
                 }
             }
         }
@@ -4973,18 +4923,12 @@
             document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
 
-            const dayHeaders = document.querySelectorAll('.day-divider-banner, .day-divider-header');
-            const slotBlocks = document.querySelectorAll('.slot-group-block');
-
+            const dayContainers = document.querySelectorAll('.day-unified-container');
             if (day === 'all') {
-                dayHeaders.forEach(h => h.style.display = 'block');
-                slotBlocks.forEach(s => s.style.display = 'block');
+                dayContainers.forEach(c => c.style.display = 'block');
             } else {
-                dayHeaders.forEach(h => {
-                    h.style.display = h.getAttribute('data-day-group') === day ? 'block' : 'none';
-                });
-                slotBlocks.forEach(s => {
-                    s.style.display = s.getAttribute('data-day-group') === day ? 'block' : 'none';
+                dayContainers.forEach(c => {
+                    c.style.display = c.getAttribute('data-day-group') === day ? 'block' : 'none';
                 });
             }
         }
