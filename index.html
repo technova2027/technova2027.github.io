@@ -4893,6 +4893,12 @@
             color: #b026ff;
             box-shadow: 0 0 16px rgba(176, 38, 255, 0.5);
         }
+        .capsule-icon-glow.icon-pink {
+            background: radial-gradient(circle, rgba(255, 42, 109, 0.3) 0%, rgba(255, 42, 109, 0.05) 70%);
+            border: 1px solid rgba(255, 42, 109, 0.6);
+            color: #ff2a6d;
+            box-shadow: 0 0 16px rgba(255, 42, 109, 0.5);
+        }
         .metric-hud-icon {
             font-size: 1.35rem;
             display: inline-block;
@@ -7522,6 +7528,17 @@
                     </div>
                 </div>
 
+                <!-- Node 5: FREE FOR SCHOOL STUDENTS -->
+                <div class="nexus-orbit-card metric-hud-card" data-orbit-index="4" data-hud-card="5" onclick="selectOrbitCard(4)">
+                    <div class="nexus-capsule-glass">
+                        <div class="capsule-icon-glow icon-pink">
+                            <span class="metric-hud-icon">🎓</span>
+                        </div>
+                        <div class="metric-hud-num">100% FREE</div>
+                        <div class="metric-hud-title">FOR SCHOOL STUDENTS</div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -7538,6 +7555,9 @@
             </button>
             <button type="button" class="nexus-nav-btn" onclick="selectOrbitCard(3)" data-nav="3">
                 <span class="btn-glyph">🚀</span> <span>500+ Techies</span>
+            </button>
+            <button type="button" class="nexus-nav-btn" onclick="selectOrbitCard(4)" data-nav="4">
+                <span class="btn-glyph">🎓</span> <span>Free for Schools</span>
             </button>
         </div>
     </section>
