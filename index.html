@@ -8903,8 +8903,10 @@
             let dragVelocity = 0;
             let animFrameId = null;
 
-            // Auto-rotation speed (approx 1 full revolution per 22 seconds)
-            const autoSpeed = (2 * Math.PI) / (22 * 60);
+            // Step-and-Dwell Kinematics: Pauses on each front node, then suddenly accelerates and rotates
+            let lastStepTime = performance.now();
+            const DWELL_TIME = 2600; // Pause dwell duration at each card in ms
+            const CARD_STEP = (2 * Math.PI) / totalCards; // Angular step per node (72 deg for 5 cards)
 
             function updateOrbitDimensions() {
                 const w = arena.clientWidth || 360;
@@ -8928,29 +8930,49 @@
 
             function renderOrbit() {
                 const { rx, ry, rz, isMobile } = updateOrbitDimensions();
+                const now = performance.now();
 
                 if (!isDragging && targetAngle !== null) {
-                    // Smooth lerp to target angle
+                    // Smooth, snappy cinematic lerp towards target card (suddenly accelerates and eases to a halt)
                     const diff = targetAngle - currentAngle;
-                    currentAngle += diff * 0.08;
-                    if (Math.abs(diff) < 0.001) {
+                    currentAngle += diff * 0.085;
+                    if (Math.abs(diff) < 0.0015) {
                         currentAngle = targetAngle;
                         targetAngle = null;
+                        // Keep angle normalized between 0 and 2*PI once stationary
+                        currentAngle = currentAngle % (2 * Math.PI);
+                        if (currentAngle < 0) currentAngle += 2 * Math.PI;
+                        lastStepTime = performance.now(); // Start dwell pause timer on arrival
                     }
                 } else if (!isDragging && !isHovered) {
-                    // Auto-rotate with slight residual velocity decay if thrown
+                    // Residual velocity decay if thrown by user
                     if (Math.abs(dragVelocity) > 0.0005) {
                         currentAngle += dragVelocity;
                         dragVelocity *= 0.92;
-                    } else {
-                        currentAngle += autoSpeed;
+                        lastStepTime = performance.now();
+                    } else if (dragVelocity !== 0) {
+                        // Drag velocity settled: snap smoothly to nearest front-facing card
                         dragVelocity = 0;
+                        const nearestIdx = Math.round(-currentAngle / CARD_STEP);
+                        targetAngle = -(nearestIdx * CARD_STEP);
+                        lastStepTime = performance.now();
+                    } else {
+                        // Dynamic Non-Uniform Auto-Rotation:
+                        // Dwells on current card, then triggers a sudden accelerated sweep to next card
+                        if (now - lastStepTime > DWELL_TIME) {
+                            targetAngle = currentAngle - CARD_STEP;
+                            lastStepTime = now;
+                        }
                     }
+                } else if (isHovered || isDragging) {
+                    // Freeze dwell timer while user is hovering or dragging
+                    lastStepTime = performance.now();
                 }
 
-                // Keep angle normalized between 0 and 2*PI
-                if (currentAngle >= 2 * Math.PI) currentAngle -= 2 * Math.PI;
-                if (currentAngle < 0) currentAngle += 2 * Math.PI;
+                if (targetAngle === null) {
+                    if (currentAngle >= 2 * Math.PI) currentAngle -= 2 * Math.PI;
+                    if (currentAngle < 0) currentAngle += 2 * Math.PI;
+                }
 
                 let highestZ = -Infinity;
                 let activeIndex = 0;
@@ -8998,15 +9020,17 @@
                     card.style.opacity = opacity.toFixed(3);
                     card.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
 
-                    // Active highlight class
-                    if (idx === activeIndex && z > 0) {
+                });
+
+                // Update active classes for cards and navigation pill buttons
+                cards.forEach((card, idx) => {
+                    if (idx === activeIndex) {
                         card.classList.add('is-front-node');
                     } else {
                         card.classList.remove('is-front-node');
                     }
                 });
 
-                // Update navigation pill buttons
                 navBtns.forEach((btn, idx) => {
                     if (idx === activeIndex) {
                         btn.classList.add('active');
@@ -9020,7 +9044,10 @@
 
             // Quick-select node to rotate it to the front (phi = 0 => z = max)
             window.selectOrbitCard = function(index) {
-                let desired = -(index * (2 * Math.PI / totalCards));
+                currentAngle = currentAngle % (2 * Math.PI);
+                if (currentAngle < 0) currentAngle += 2 * Math.PI;
+
+                let desired = -(index * CARD_STEP);
                 while (desired < 0) desired += 2 * Math.PI;
                 
                 // Find shortest angular path
@@ -9030,6 +9057,7 @@
 
                 targetAngle = currentAngle + delta;
                 dragVelocity = 0;
+                lastStepTime = performance.now();
             };
 
             // Touch / Pointer Drag Interactions
