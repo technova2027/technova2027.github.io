@@ -3149,7 +3149,7 @@
                                                         <span class="event-title">TechVista</span>
                                                         <span class="event-category-pill cat-badge-school">SCHOOL LEVEL</span>
                                                     </div>
-                                                    <span class="event-desc mb-2">Tech Talk for School Students</span>
+                                                    <span class="event-desc mb-2">Tech Talk for School Students • <strong class="text-neon-green">FREE ENTRY (₹0)</strong></span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>11:00 AM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
@@ -3185,7 +3185,7 @@
                                                         <span class="event-title">Sci-Nova</span>
                                                         <span class="event-category-pill cat-badge-team">TEAMS OF 2 (SCHOOL)</span>
                                                     </div>
-                                                    <span class="event-desc mb-2">Science Quiz for School Students</span>
+                                                    <span class="event-desc mb-2">Science Quiz for School Students • <strong class="text-neon-green">FREE ENTRY (₹0)</strong></span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Room 204</span>
@@ -3318,7 +3318,7 @@
                                                         <span class="event-title">QuBiX</span>
                                                         <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 4)</span>
                                                     </div>
-                                                    <span class="event-desc mb-2">Project Contest for School Students</span>
+                                                    <span class="event-desc mb-2">Project Contest for School Students • <strong class="text-neon-green">FREE ENTRY (₹0)</strong></span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Central Space</span>
@@ -3348,7 +3348,7 @@
                                                         <span class="event-title">TechnoBots</span>
                                                         <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 4)</span>
                                                     </div>
-                                                    <span class="event-desc mb-2">Robo Demo Contest for School Students</span>
+                                                    <span class="event-desc mb-2">Robo Demo Contest for School Students • <strong class="text-neon-green">FREE ENTRY (₹0)</strong></span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:00 AM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Quadrangle</span>
@@ -3618,7 +3618,7 @@
                                         ₹0
                                     </span>
                                 </div>
-                                <div class="text-white small fw-semibold mt-2" style="font-size: 0.95rem; letter-spacing: 0.5px;">
+                                <div id="termsDeskPayNotice" class="text-white small fw-semibold mt-2" style="font-size: 0.95rem; letter-spacing: 0.5px;">
                                     <i class="fas fa-money-bill-wave text-warning me-1"></i> Pay via UPI or Cash at registration desk
                                 </div>
                                 <input type="checkbox" id="agreeCheck" checked style="display:none;">
@@ -3639,7 +3639,7 @@
             </div>
         </div>
 
-        <p class="footer-credit">WEBSITE POWERED BY TEAM CT, GRWPC</p>
+        <p class="footer-credit">WEBSITE POWERED BY TEAM CT, EKNM GOVT. POLYTECHNIC COLLEGE, TRIKKARIPUR</p>
     </div>
 
     <!-- EVENT SELECTION RULES & GUIDELINES MODAL POPUP -->
@@ -3667,8 +3667,8 @@
                         <i class="fas fa-ticket-alt"></i>
                     </div>
                     <div class="rule-content">
-                        <div class="rule-item-title">₹50 Entry Fee Per Event</div>
-                        <div class="rule-item-desc">Registration fee is <strong>₹50 per event</strong>. Register for as many events as your schedule permits!</div>
+                        <div class="rule-item-title">₹50 Entry Fee (FREE for School Students)</div>
+                        <div class="rule-item-desc">Registration fee is <strong>₹50 per event</strong> for college students, and <strong>100% FREE (₹0)</strong> for all school students!</div>
                     </div>
                 </div>
 
@@ -3894,7 +3894,7 @@
                         <span class="total-text">TOTAL PAYABLE AT DESK:</span>
                         <span class="total-amount-glow" id="payTotalAmount">₹0</span>
                     </div>
-                    <div class="payment-note">
+                    <div class="payment-note" id="payDeskNote">
                         <i class="fas fa-info-circle me-1 text-info"></i>
                         Please pay this exact amount at the Techfest Registration Desk upon arrival to collect your official participant lanyard, ID badge, and entry tokens.
                     </div>
@@ -3904,7 +3904,7 @@
             <!-- Support & Helpline -->
             <div class="success-help-row mt-4">
                 <div><i class="fas fa-headset text-info me-1"></i> Registration Desk Queries: <strong>7994484172</strong></div>
-                <div class="powered-credit">POWERED BY TEAM CT, GRWPC</div>
+                <div class="powered-credit">POWERED BY TEAM CT, EKNM GOVT. POLYTECHNIC COLLEGE, TRIKKARIPUR</div>
             </div>
 
             <!-- Action Buttons -->
@@ -4055,6 +4055,26 @@
             'CirQstorm': { min: 2, max: 2, label: 'CirQstorm • Circuit Making Contest', rule: 'Teams of 2 (Exactly 2 Participants)', isSchoolQuiz: false },
             'SparQ': { min: 2, max: 2, label: 'SparQ • The Grand Quiz Contest', rule: 'Teams of 2 (Exactly 2 Participants)', isSchoolQuiz: false }
         };
+
+        const SCHOOL_EVENT_NAMES = ['TechVista', 'Sci-Nova', 'QuBiX', 'TechnoBots'];
+
+        function isSchoolParticipant() {
+            const dept = (document.getElementById('department')?.value || '').trim().toLowerCase();
+            const sem = (document.getElementById('semester')?.value || '').trim().toLowerCase();
+            return dept === 'school student' || sem.includes('school');
+        }
+
+        function isSchoolEvent(eventName) {
+            if (!eventName) return false;
+            return SCHOOL_EVENT_NAMES.some(s => s.toLowerCase() === eventName.trim().toLowerCase());
+        }
+
+        function getEventUnitFee(eventName) {
+            if (isSchoolParticipant() || isSchoolEvent(eventName)) {
+                return 0;
+            }
+            return 50;
+        }
 
         function checkIsTeamEvent(input, eventName) {
             if (TEAM_EVENTS_CONFIG[eventName]) return true;
@@ -4321,7 +4341,7 @@
 
         function updateTeamModalFeePreview() {
             if (!activeTeamModalContext) return;
-            const { minMembers } = activeTeamModalContext;
+            const { minMembers, eventName } = activeTeamModalContext;
 
             const container = document.getElementById('dynamicTeammatesContainer');
             const inputs = container ? Array.from(container.querySelectorAll('.teammate-input-field')) : [];
@@ -4334,12 +4354,18 @@
             });
 
             const effectiveCount = Math.max(count, minMembers);
-            const fee = effectiveCount * 50;
+            const unitFee = getEventUnitFee(eventName);
+            const fee = effectiveCount * unitFee;
 
             const countEl = document.getElementById('teamModalCountPreview');
             const feeEl = document.getElementById('teamModalFeePreview');
-            if (countEl) countEl.textContent = `${effectiveCount} Members @ ₹50 / member`;
-            if (feeEl) feeEl.textContent = `₹${fee}`;
+            if (unitFee === 0) {
+                if (countEl) countEl.innerHTML = `${effectiveCount} Members • <span class="text-neon-green" style="font-weight:700;">FREE for School Students</span>`;
+                if (feeEl) feeEl.innerHTML = `<span class="text-neon-green">FREE (₹0)</span>`;
+            } else {
+                if (countEl) countEl.textContent = `${effectiveCount} Members @ ₹50 / member`;
+                if (feeEl) feeEl.textContent = `₹${fee}`;
+            }
         }
 
         function closeTeamModal() {
@@ -4405,7 +4431,8 @@
 
             const allMembers = [leaderName, ...teammateNames];
             const totalCount = allMembers.length;
-            const fee = totalCount * 50;
+            const unitFee = getEventUnitFee(eventName);
+            const fee = totalCount * unitFee;
 
             // Save state
             eventTeamMembers[eventName] = {
@@ -4413,6 +4440,7 @@
                 members: teammateNames,
                 allMembers: allMembers,
                 totalCount: totalCount,
+                unitFee: unitFee,
                 fee: fee,
                 minMembers: minMembers,
                 maxMembers: maxMembers
@@ -4556,12 +4584,16 @@
             let totalDelegates = 0;
 
             checked.forEach(chk => {
-                const team = eventTeamMembers[chk.value];
+                const evName = chk.value;
+                const unitFee = getEventUnitFee(evName);
+                const team = eventTeamMembers[evName];
                 if (team) {
+                    team.unitFee = unitFee;
+                    team.fee = team.totalCount * unitFee;
                     totalFee += team.fee;
                     totalDelegates += team.totalCount;
                 } else {
-                    totalFee += 50;
+                    totalFee += unitFee;
                     totalDelegates += 1;
                 }
             });
@@ -4571,7 +4603,10 @@
                 if (count === 0) {
                     badgeText.textContent = `0 Events Selected`;
                 } else {
-                    badgeText.innerHTML = `<i class="fas fa-ticket-alt me-1"></i> ${count} Event${count === 1 ? '' : 's'} (${totalDelegates} Delegate${totalDelegates === 1 ? '' : 's'}) • <strong class="text-neon-green">Total Fee: ₹${totalFee}</strong>`;
+                    const feeDisplay = totalFee === 0 
+                        ? `<strong class="text-neon-green">Total Fee: FREE (₹0)</strong>` 
+                        : `<strong class="text-neon-green">Total Fee: ₹${totalFee}</strong>`;
+                    badgeText.innerHTML = `<i class="fas fa-ticket-alt me-1"></i> ${count} Event${count === 1 ? '' : 's'} (${totalDelegates} Delegate${totalDelegates === 1 ? '' : 's'}) • ${feeDisplay}`;
                 }
             }
             
@@ -4580,7 +4615,8 @@
                 if (count > 0) {
                     btnToTerms.classList.remove('opacity-50');
                     btnToTerms.removeAttribute('disabled');
-                    btnToTerms.innerHTML = `PROCEED TO REVIEW &amp; PAYMENT (₹${totalFee}) <i class="fas fa-arrow-right ms-1"></i>`;
+                    const payBtnText = totalFee === 0 ? `PROCEED TO REVIEW &amp; CONFIRM (FREE)` : `PROCEED TO REVIEW &amp; PAYMENT (₹${totalFee})`;
+                    btnToTerms.innerHTML = `${payBtnText} <i class="fas fa-arrow-right ms-1"></i>`;
                 } else {
                     btnToTerms.classList.add('opacity-50');
                     btnToTerms.setAttribute('disabled', 'disabled');
@@ -4889,6 +4925,7 @@
                     if (fb) fb.style.display = 'none';
                 }
                 checkAllFields();
+                updateSelectionSummary();
             });
         }
 
@@ -4901,6 +4938,7 @@
                     if (fb) fb.style.display = 'none';
                 }
                 checkAllFields();
+                updateSelectionSummary();
             });
         }
 
@@ -5231,18 +5269,23 @@
                     const day = chk.getAttribute('data-day') || '';
                     const time = chk.getAttribute('data-time') || '';
                     const venue = chk.getAttribute('data-venue') || '';
+                    const unitFee = getEventUnitFee(name);
                     const team = eventTeamMembers[name];
 
                     if (team) {
+                        team.unitFee = unitFee;
+                        team.fee = team.totalCount * unitFee;
                         totalFee += team.fee;
                         totalDelegates += team.totalCount;
                         const squadListStr = team.allMembers.join(', ');
+                        const teamFeeBadge = team.fee === 0 ? 'FREE ENTRY' : `₹${team.fee}`;
+                        const teamFeeDisplay = team.fee === 0 ? 'FREE (₹0)' : `₹${team.fee}`;
                         return `
                             <div class="terms-event-item" style="border-left: 3px solid #00ff88;">
                                 <div>
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
-                                        <span class="badge bg-success text-dark" style="font-size:0.65rem;"><i class="fas fa-users me-1"></i>TEAM (${team.totalCount} MEMBERS • ₹${team.fee})</span>
+                                        <span class="badge bg-success text-dark" style="font-size:0.65rem;"><i class="fas fa-users me-1"></i>TEAM (${team.totalCount} MEMBERS • ${teamFeeBadge})</span>
                                     </div>
                                     <div class="text-info small mt-1" style="font-size:0.72rem;">
                                         <strong>Team:</strong> ${escapeHtml(squadListStr)} (Leader: ${escapeHtml(team.leader)})
@@ -5250,24 +5293,26 @@
                                     <div class="text-secondary small" style="font-size:0.70rem;">${day} • ${time} • ${venue}</div>
                                 </div>
                                 <div class="text-end">
-                                    <span class="fw-bold text-neon-green" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">₹${team.fee}</span>
+                                    <span class="fw-bold text-neon-green" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">${teamFeeDisplay}</span>
                                 </div>
                             </div>
                         `;
                     } else {
-                        totalFee += 50;
+                        const fee = unitFee;
+                        totalFee += fee;
                         totalDelegates += 1;
+                        const feeDisplay = fee === 0 ? 'FREE (₹0)' : `₹${fee}`;
                         return `
                             <div class="terms-event-item">
                                 <div>
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <span class="fw-bold text-white" style="font-family:'Orbitron', sans-serif; font-size:0.82rem;">${idx + 1}. ${name}</span>
-                                        <span class="badge bg-info text-dark" style="font-size:0.65rem;">INDIVIDUAL</span>
+                                        <span class="badge bg-info text-dark" style="font-size:0.65rem;">${fee === 0 ? 'INDIVIDUAL • FREE' : 'INDIVIDUAL'}</span>
                                     </div>
                                     <div class="text-secondary small mt-1" style="font-size:0.72rem;">${day} • ${time} • ${venue}</div>
                                 </div>
                                 <div class="text-end">
-                                    <span class="fw-bold text-info" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">₹50</span>
+                                    <span class="fw-bold ${fee === 0 ? 'text-neon-green' : 'text-info'}" style="font-family:'Orbitron', sans-serif; font-size:0.85rem;">${feeDisplay}</span>
                                 </div>
                             </div>
                         `;
@@ -5277,7 +5322,16 @@
 
             // Update Live Counter Fee calculation (simplified amount)
             const termsTotalEl = document.getElementById('termsTotalFee');
-            if (termsTotalEl) termsTotalEl.textContent = `₹${totalFee}`;
+            if (termsTotalEl) termsTotalEl.textContent = totalFee === 0 ? 'FREE (₹0)' : `₹${totalFee}`;
+
+            const termsDeskNotice = document.getElementById('termsDeskPayNotice');
+            if (termsDeskNotice) {
+                if (totalFee === 0) {
+                    termsDeskNotice.innerHTML = '<i class="fas fa-check-circle text-neon-green me-1"></i> 100% FREE for School Students • No Desk Payment Required';
+                } else {
+                    termsDeskNotice.innerHTML = '<i class="fas fa-money-bill-wave text-warning me-1"></i> Pay via UPI or Cash at registration desk';
+                }
+            }
 
             // Keep header compact on terms screen (only heading visible)
             document.getElementById('technovaRegHeader')?.classList.add('compact-header');
@@ -5305,7 +5359,8 @@
                 const cat = card ? (card.querySelector('.event-category-pill')?.textContent.trim() || 'EVENT') : 'EVENT';
                 const team = eventTeamMembers[c.value];
                 const isTeam = !!team;
-                const fee = team ? team.fee : 50;
+                const unitFee = getEventUnitFee(c.value);
+                const fee = team ? (team.totalCount * unitFee) : unitFee;
                 const totalMembers = team ? team.totalCount : 1;
                 const allMembers = team ? team.allMembers.map(m => (m || '').trim().toUpperCase()) : [leaderName];
                 const teamLeader = team ? (team.leader || leaderName).trim().toUpperCase() : leaderName;
@@ -5447,15 +5502,24 @@
                     </div>
                     <div class="booked-event-fee">
                         <span class="fee-label">ENTRY FEE</span>
-                        <span class="fee-val">₹${ev.fee}</span>
-                        ${ev.isTeam ? `<div class="text-secondary" style="font-size:0.65rem;">(${ev.totalMembers} × ₹50)</div>` : ''}
+                        <span class="fee-val">${ev.fee === 0 ? '<span class="text-neon-green">FREE</span>' : `₹${ev.fee}`}</span>
+                        ${ev.isTeam ? `<div class="text-secondary" style="font-size:0.65rem;">(${ev.totalMembers} × ${ev.fee === 0 ? 'FREE' : '₹50'})</div>` : ''}
                     </div>
                 </div>
             `).join('');
 
             // Payment Counter HUD Box
             document.getElementById('payEventsCount').textContent = `${data.eventList.length} EVENT(S) • TOTAL ${data.totalDelegates || data.eventList.length} DELEGATE(S)`;
-            document.getElementById('payTotalAmount').textContent = `₹${data.totalFee}`;
+            document.getElementById('payTotalAmount').textContent = data.totalFee === 0 ? 'FREE (₹0)' : `₹${data.totalFee}`;
+
+            const deskNoteEl = document.getElementById('payDeskNote');
+            if (deskNoteEl) {
+                if (data.totalFee === 0) {
+                    deskNoteEl.innerHTML = '<i class="fas fa-check-circle me-1 text-neon-green"></i> <strong>100% Free Registration for School Students.</strong> No desk payment is required. Please show this digital pass at the registration counter to collect your participant badge & kit.';
+                } else {
+                    deskNoteEl.innerHTML = '<i class="fas fa-info-circle me-1 text-info"></i> Please pay this exact amount at the Techfest Registration Desk upon arrival to collect your official participant lanyard, ID badge, and entry tokens.';
+                }
+            }
         }
 
         function downloadPDF() {
@@ -5655,8 +5719,9 @@
                     doc.setFontSize(6.2);
                     doc.setFont("helvetica", "normal");
                     const squadMembersUpper = (ev.allMembers || []).map(m => (m || '').toUpperCase()).join(', ');
+                    const feeRateText = ev.fee === 0 ? 'FREE ENTRY' : 'RS. 50/MEMBER';
                     const detailText = ev.isTeam 
-                        ? `[TEAM OF ${ev.totalMembers}: ${squadMembersUpper}] • RS. 50/MEMBER`
+                        ? `[TEAM OF ${ev.totalMembers}: ${squadMembersUpper}] • ${feeRateText}`
                         : `${(ev.desc || '').toUpperCase()} • [${(ev.category || 'ENTRY').toUpperCase()}]`;
                     const detailLines = doc.splitTextToSize(detailText, 62);
 
@@ -5715,13 +5780,14 @@
                     doc.setFontSize(8.5);
                     doc.setTextColor(0, 255, 136);
                     doc.setFont("helvetica", "bold");
-                    doc.text(`RS. ${ev.fee}`, 182, tblY + 6.5, { align: "right" });
+                    const feeStr = ev.fee === 0 ? "FREE" : `RS. ${ev.fee}`;
+                    doc.text(feeStr, 182, tblY + 6.5, { align: "right" });
 
                     tblY += rowH;
                 });
 
                 // 6. Registration Payment Counter Summary Box
-                const totalFee = registrationData.totalFee || (eventsList.length * 50);
+                const totalFee = registrationData.totalFee !== undefined ? registrationData.totalFee : (eventsList.length * 50);
                 const totalDelegates = registrationData.totalDelegates || eventsList.length;
                 const payY = tblY + 6;
 
@@ -5738,17 +5804,26 @@
 
                 doc.setTextColor(0, 229, 255);
                 doc.setFontSize(7.5);
-                doc.text(`BREAKDOWN: ${eventsList.length} EVENT(S) • TOTAL ${totalDelegates} DELEGATE(S) @ RS. 50/MEMBER`, 24, payY + 12);
+                const breakdownText = totalFee === 0 
+                    ? `BREAKDOWN: ${eventsList.length} EVENT(S) • TOTAL ${totalDelegates} DELEGATE(S) • FREE REGISTRATION`
+                    : `BREAKDOWN: ${eventsList.length} EVENT(S) • TOTAL ${totalDelegates} DELEGATE(S) @ RS. 50/MEMBER`;
+                doc.text(breakdownText, 24, payY + 12);
 
-                doc.setFontSize(13);
+                doc.setFontSize(totalFee === 0 ? 11 : 13);
                 doc.setTextColor(0, 255, 136);
                 doc.setFont("helvetica", "bold");
-                doc.text(`TOTAL AMOUNT TO BE PAID AT DESK: RS. ${totalFee} (INR ${totalFee})`, 24, payY + 20);
+                const totalText = totalFee === 0 
+                    ? `TOTAL AMOUNT TO BE PAID AT DESK: FREE (RS. 0 • NO FEE FOR SCHOOL STUDENTS)`
+                    : `TOTAL AMOUNT TO BE PAID AT DESK: RS. ${totalFee} (INR ${totalFee})`;
+                doc.text(totalText, 24, payY + 20);
 
                 doc.setFontSize(7);
                 doc.setTextColor(200, 220, 210);
                 doc.setFont("helvetica", "normal");
-                doc.text("• PAY VIA CASH OR UPI AT THE OFFLINE REGISTRATION COUNTER ON EVENT DAY TO COLLECT BADGE & KIT.", 24, payY + 26);
+                const noteText = totalFee === 0
+                    ? "• 100% FREE ENTRY FOR SCHOOL STUDENTS. NO PAYMENT REQUIRED AT DESK. SHOW PASS TO COLLECT KIT."
+                    : "• PAY VIA CASH OR UPI AT THE OFFLINE REGISTRATION COUNTER ON EVENT DAY TO COLLECT BADGE & KIT.";
+                doc.text(noteText, 24, payY + 26);
 
                 // 7. Important Guidelines / Instructions
                 const guideY = payY + 35;
@@ -5778,7 +5853,7 @@
                 doc.setFontSize(7.5);
                 doc.setTextColor(0, 255, 136);
                 doc.setFont("courier", "bold");
-                doc.text("POWERED BY TEAM CT, GRWPC • EKNM GOVERNMENT POLYTECHNIC COLLEGE", 105, footY + 6.5, { align: "center" });
+                doc.text("POWERED BY TEAM CT • EKNM GOVT. POLYTECHNIC COLLEGE, TRIKKARIPUR", 105, footY + 6.5, { align: "center" });
 
                 doc.save(`Technova2027_Pass_${registrationData.name.replace(/\s+/g, '_')}.pdf`);
             }, 350);
