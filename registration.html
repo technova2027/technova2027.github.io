@@ -2987,7 +2987,7 @@
             <div class="col-lg-8">
                 <div class="card p-4 p-md-5 glass-panel">
 
-                    <form id="regForm">
+                    <form id="regForm" novalidate>
                         <div id="regDataSection">
                             <h2>Registration</h2>
                             <div class="mb-4">
@@ -3047,6 +3047,7 @@
                                         <option>Electrical Engg</option>
                                         <option>Auto Mobile Engg</option>
                                         <option>Management</option>
+                                        <option value="School Student" style="display:none;">School Student</option>
                                         <option>Others</option>
                                     </select>
                                     <div id="deptFeedback" class="validation-feedback-box error" style="display:none;"></div>
@@ -4192,6 +4193,7 @@
                     semInput.classList.remove('is-valid-custom', 'is-invalid-custom');
                 }
                 if (deptInput) {
+                    deptInput.required = false;
                     deptInput.value = 'School Student';
                     deptInput.classList.remove('is-invalid-custom');
                     deptInput.classList.add('is-valid-custom');
@@ -4212,6 +4214,7 @@
                     semInput.classList.remove('is-valid-custom', 'is-invalid-custom');
                 }
                 if (deptInput) {
+                    deptInput.required = true;
                     if (deptInput.value === 'School Student') {
                         deptInput.value = '';
                         deptInput.classList.remove('is-valid-custom', 'is-invalid-custom');
