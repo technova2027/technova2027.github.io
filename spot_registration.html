@@ -559,6 +559,63 @@
         
         .event-desc { color: #eee; font-size: 0.7rem; line-height: 1.2; display: block; }
 
+        /* Institution Category Selector (College vs School) */
+        .inst-type-selector {
+            background: rgba(18, 35, 58, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 12px;
+            padding: 4px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+        .btn-inst-type {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: #94a3b8;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .btn-inst-type:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .btn-inst-type.active {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.15));
+            border-color: #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+        .audience-filter-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            background: rgba(0, 229, 255, 0.08);
+            color: #a5f3fc;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+        .audience-filter-pill.school {
+            border-color: rgba(0, 255, 136, 0.5);
+            background: rgba(0, 255, 136, 0.1);
+            color: #6ee7b7;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
         .terms-container { 
             background: rgba(0, 0, 0, 0.3); 
             border-radius: 15px; padding: 20px; 
@@ -2959,14 +3016,27 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label" for="college">College / School Name</label>
-                                <input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" placeholder="Enter college or school name" required>
+                                <label class="form-label d-block mb-2" style="font-weight:600; letter-spacing:0.5px;">Participant Category</label>
+                                <div class="inst-type-selector d-flex gap-2">
+                                    <button type="button" id="btnTypeCollege" class="btn-inst-type active" onclick="setInstitutionType('college')">
+                                        <i class="fas fa-graduation-cap me-2 text-cyan"></i>College Student
+                                    </button>
+                                    <button type="button" id="btnTypeSchool" class="btn-inst-type" onclick="setInstitutionType('school')">
+                                        <i class="fas fa-school me-2 text-warning"></i>School Student <span class="badge bg-success ms-1" style="font-size:0.68rem; font-weight:700;">FREE</span>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="institutionType" value="college">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label" for="college" id="lblCollege">College / Polytechnic Name</label>
+                                <input type="text" id="college" class="form-control check-trigger fly-right" style="animation-delay: 0.8s" placeholder="Enter college or polytechnic name" required>
                                 <div id="collegeFeedback" class="validation-feedback-box error" style="display:none;"></div>
                             </div>
 
-                            <div class="row">
-                                <div class="col-md-7 mb-4">
-                                    <label class="form-label mb-1" for="department">Department</label>
+                            <div class="row" id="academicDetailsRow">
+                                <div class="col-md-7 mb-4" id="deptCol">
+                                    <label class="form-label mb-1" for="department" id="lblDept">Department</label>
                                     <select id="department" class="form-select check-trigger fly-left" style="animation-delay: 1s" required>
                                         <option value="" disabled selected>Select Department</option>
                                         <option>Computer Engg</option>
@@ -2977,13 +3047,12 @@
                                         <option>Electrical Engg</option>
                                         <option>Auto Mobile Engg</option>
                                         <option>Management</option>
-                                        <option>School Student</option>
                                         <option>Others</option>
                                     </select>
                                     <div id="deptFeedback" class="validation-feedback-box error" style="display:none;"></div>
                                 </div>
-                                <div class="col-md-5 mb-4">
-                                    <label class="form-label mb-1" for="semester">Semester / Year</label>
+                                <div class="col-md-5 mb-4" id="semCol">
+                                    <label class="form-label mb-1" for="semester" id="lblSem">Semester / Year</label>
                                     <select id="semester" class="form-select check-trigger fly-right" style="animation-delay: 1.2s" required>
                                         <option value="" disabled selected>Select Sem / Year</option>
                                         <option disabled>── Semesters ──</option>
@@ -2994,7 +3063,6 @@
                                         <option>2nd Year</option>
                                         <option>3rd Year</option>
                                         <option>4th Year</option>
-                                        <option>School (Class 8-12)</option>
                                     </select>
                                     <div id="semFeedback" class="validation-feedback-box error" style="display:none;"></div>
                                 </div>
@@ -3010,8 +3078,13 @@
 
                         
                         <div id="eventSection">
-                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
-                                <h2 class="m-0 text-white" style="font-family:'Orbitron', sans-serif; font-size:1.35rem;">Choose Events</h2>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25 gap-2">
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h2 class="m-0 text-white" style="font-family:'Orbitron', sans-serif; font-size:1.35rem;">Choose Events</h2>
+                                    <span id="audienceFilterIndicator" class="audience-filter-pill">
+                                        <i class="fas fa-graduation-cap me-1 text-cyan"></i> COLLEGE EVENTS
+                                    </span>
+                                </div>
                                 <div id="selectionSummaryBadge" class="selected-events-pill">
                                     <i class="fas fa-check-circle text-success me-1"></i>
                                     <span id="selectedCountText">0 Events Selected</span>
@@ -4058,10 +4131,218 @@
 
         const SCHOOL_EVENT_NAMES = ['TechVista', 'Sci-Nova', 'QuBiX', 'TechnoBots'];
 
+        const COLLEGE_SEMESTERS_HTML = `
+            <option value="" disabled selected>Select Sem / Year</option>
+            <option disabled>── Semesters ──</option>
+            <option>S1</option><option>S2</option><option>S3</option>
+            <option>S4</option><option>S5</option><option>S6</option>
+            <option disabled>── Years ──</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        `;
+
+        const SCHOOL_CLASSES_HTML = `
+            <option value="" disabled selected>Select Class</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11 / Plus One</option>
+            <option>Class 12 / Plus Two</option>
+        `;
+
         function isSchoolParticipant() {
+            const instType = document.getElementById('institutionType')?.value;
+            if (instType === 'school') return true;
+            if (instType === 'college') return false;
             const dept = (document.getElementById('department')?.value || '').trim().toLowerCase();
             const sem = (document.getElementById('semester')?.value || '').trim().toLowerCase();
-            return dept === 'school student' || sem.includes('school');
+            return dept === 'school student' || sem.includes('school') || sem.includes('class');
+        }
+
+        function setInstitutionType(type) {
+            const instInput = document.getElementById('institutionType');
+            const btnCollege = document.getElementById('btnTypeCollege');
+            const btnSchool = document.getElementById('btnTypeSchool');
+            const lblCollege = document.getElementById('lblCollege');
+            const collegeInput = document.getElementById('college');
+            const deptCol = document.getElementById('deptCol');
+            const semCol = document.getElementById('semCol');
+            const lblSem = document.getElementById('lblSem');
+            const deptInput = document.getElementById('department');
+            const semInput = document.getElementById('semester');
+
+            const prevType = instInput ? instInput.value : 'college';
+            if (instInput) instInput.value = type;
+
+            if (type === 'school') {
+                btnSchool?.classList.add('active');
+                btnCollege?.classList.remove('active');
+                if (lblCollege) lblCollege.textContent = 'School Name';
+                if (collegeInput) collegeInput.placeholder = 'Enter school name';
+                if (deptCol) deptCol.style.display = 'none';
+                if (semCol) {
+                    semCol.className = 'col-12 mb-4';
+                }
+                if (lblSem) lblSem.textContent = 'Class / Standard';
+                if (semInput) {
+                    semInput.innerHTML = SCHOOL_CLASSES_HTML;
+                    semInput.value = '';
+                    semInput.classList.remove('is-valid-custom', 'is-invalid-custom');
+                }
+                if (deptInput) {
+                    deptInput.value = 'School Student';
+                    deptInput.classList.remove('is-invalid-custom');
+                    deptInput.classList.add('is-valid-custom');
+                }
+            } else {
+                btnCollege?.classList.add('active');
+                btnSchool?.classList.remove('active');
+                if (lblCollege) lblCollege.textContent = 'College / Polytechnic Name';
+                if (collegeInput) collegeInput.placeholder = 'Enter college or polytechnic name';
+                if (deptCol) deptCol.style.display = '';
+                if (semCol) {
+                    semCol.className = 'col-md-5 mb-4';
+                }
+                if (lblSem) lblSem.textContent = 'Semester / Year';
+                if (semInput) {
+                    semInput.innerHTML = COLLEGE_SEMESTERS_HTML;
+                    semInput.value = '';
+                    semInput.classList.remove('is-valid-custom', 'is-invalid-custom');
+                }
+                if (deptInput) {
+                    if (deptInput.value === 'School Student') {
+                        deptInput.value = '';
+                        deptInput.classList.remove('is-valid-custom', 'is-invalid-custom');
+                    }
+                }
+            }
+
+            // Clear any validation feedbacks on department/semester
+            const deptFb = document.getElementById('deptFeedback');
+            if (deptFb) deptFb.style.display = 'none';
+            const semFb = document.getElementById('semFeedback');
+            if (semFb) semFb.style.display = 'none';
+
+            // Purge selections not belonging to the chosen audience
+            if (prevType !== type) {
+                purgeIncompatibleSelectedEvents(type === 'school');
+            }
+
+            applyAudienceFilter();
+            if (typeof checkAllFields === 'function') checkAllFields();
+            if (typeof updateSelectionSummary === 'function') updateSelectionSummary();
+        }
+
+        function purgeIncompatibleSelectedEvents(isSchool) {
+            document.querySelectorAll('.event-check:checked').forEach(c => {
+                const eventName = c.value;
+                const isSchoolEv = isSchoolEvent(eventName);
+                if (isSchool && !isSchoolEv) {
+                    c.checked = false;
+                    delete eventTeamMembers[eventName];
+                    updateCardAppearance(c);
+                } else if (!isSchool && isSchoolEv) {
+                    c.checked = false;
+                    delete eventTeamMembers[eventName];
+                    updateCardAppearance(c);
+                }
+            });
+        }
+
+        function applyAudienceFilter() {
+            const isSchool = isSchoolParticipant();
+
+            // 1. Header indicator badge
+            const indicator = document.getElementById('audienceFilterIndicator');
+            if (indicator) {
+                if (isSchool) {
+                    indicator.className = 'audience-filter-pill school';
+                    indicator.innerHTML = '<i class="fas fa-school me-1 text-neon-green"></i> SCHOOL EVENTS (FREE ENTRY • ₹0)';
+                } else {
+                    indicator.className = 'audience-filter-pill';
+                    indicator.innerHTML = '<i class="fas fa-graduation-cap me-1 text-cyan"></i> COLLEGE EVENTS';
+                }
+            }
+
+            // 2. Filter individual event card columns
+            document.querySelectorAll('.event-card').forEach(card => {
+                const check = card.querySelector('.event-check');
+                if (!check) return;
+                const eventName = check.value;
+                const isSchoolEv = isSchoolEvent(eventName);
+                const colWrapper = card.closest('.col-12');
+
+                const shouldShow = isSchool ? isSchoolEv : !isSchoolEv;
+                if (colWrapper) {
+                    colWrapper.style.display = shouldShow ? '' : 'none';
+                }
+            });
+
+            // 3. Update slot subheadings, rows, and simultaneous counts
+            document.querySelectorAll('.day-unified-container').forEach(dayContainer => {
+                const rows = dayContainer.querySelectorAll('.row.g-2');
+                rows.forEach(row => {
+                    const visibleCards = Array.from(row.querySelectorAll('.col-12')).filter(c => c.style.display !== 'none');
+                    const subheading = row.previousElementSibling && row.previousElementSibling.classList.contains('slot-subheading') 
+                        ? row.previousElementSibling 
+                        : null;
+
+                    if (visibleCards.length === 0) {
+                        row.style.display = 'none';
+                        if (subheading) subheading.style.display = 'none';
+                    } else {
+                        row.style.display = '';
+                        if (subheading) {
+                            subheading.style.display = '';
+                            const simulBadge = subheading.querySelector('.slot-simul-badge');
+                            if (simulBadge) {
+                                if (visibleCards.length > 1) {
+                                    simulBadge.style.display = '';
+                                    simulBadge.innerHTML = `<i class="fas fa-bolt me-1 text-warning"></i> ${visibleCards.length} SIMULTANEOUS EVENTS — CHOOSE 1`;
+                                } else {
+                                    simulBadge.style.display = 'none';
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+
+            // 4. Update Day count labels and sticky tab buttons
+            let day1Count = 0;
+            let day2Count = 0;
+
+            document.querySelectorAll('.event-card').forEach(card => {
+                const colWrapper = card.closest('.col-12');
+                if (colWrapper && colWrapper.style.display !== 'none') {
+                    const dayGroup = card.getAttribute('data-day-group');
+                    if (dayGroup === 'day-1') day1Count++;
+                    if (dayGroup === 'day-2') day2Count++;
+                }
+            });
+
+            const totalCount = day1Count + day2Count;
+
+            const day1HeaderCount = document.querySelector('[data-day-group="day-1"] .day-simple-count');
+            if (day1HeaderCount) {
+                day1HeaderCount.innerHTML = `<i class="fas fa-calendar-alt me-1"></i> ${day1Count} Events`;
+            }
+
+            const day2HeaderCount = document.querySelector('[data-day-group="day-2"] .day-simple-count');
+            if (day2HeaderCount) {
+                day2HeaderCount.innerHTML = `<i class="fas fa-calendar-alt me-1"></i> ${day2Count} Events`;
+            }
+
+            const tabAll = document.getElementById('tabBtnAll');
+            if (tabAll) tabAll.textContent = `ALL (${totalCount})`;
+
+            const tabDay1 = document.getElementById('tabBtnDay1');
+            if (tabDay1) tabDay1.textContent = `DAY 1 (${day1Count})`;
+
+            const tabDay2 = document.getElementById('tabBtnDay2');
+            if (tabDay2) tabDay2.textContent = `DAY 2 (${day2Count})`;
         }
 
         function isSchoolEvent(eventName) {
@@ -4947,9 +5228,10 @@
         // --------------------------------------------------------------------------
         function checkAllFields() {
             if (!btnSelectEvents) return false;
+            const isSchool = isSchoolParticipant();
             const nameOk = nameInput && !!nameInput.value.trim();
             const collegeOk = collegeInput && !!collegeInput.value.trim();
-            const deptOk = deptInput && !!deptInput.value;
+            const deptOk = isSchool ? true : (deptInput && !!deptInput.value);
             const semOk = semInput && !!semInput.value;
             const mobileOk = mobileInput && mobileInput.value.length === 10 && !isDuplicate;
             const emailOk = isEmailValid;
@@ -5026,7 +5308,8 @@
                 missing.push('Valid Email Address');
             }
 
-            // College
+            // College / School
+            const isSchool = isSchoolParticipant();
             if (!collegeInput || !collegeInput.value.trim()) {
                 if (collegeInput) {
                     collegeInput.classList.add('is-invalid-custom', 'shake-field');
@@ -5036,35 +5319,44 @@
                 const fb = document.getElementById('collegeFeedback');
                 if (fb) {
                     fb.style.display = 'flex';
-                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please enter college or school name</span>`;
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please enter ${isSchool ? 'school name' : 'college or polytechnic name'}</span>`;
                 }
-                missing.push('College/School Name');
+                missing.push(isSchool ? 'School Name' : 'College / Polytechnic Name');
             } else {
                 collegeInput.classList.remove('is-invalid-custom');
                 const fb = document.getElementById('collegeFeedback');
                 if (fb) fb.style.display = 'none';
             }
 
-            // Department
-            if (!deptInput || !deptInput.value) {
-                if (deptInput) {
-                    deptInput.classList.add('is-invalid-custom', 'shake-field');
-                    setTimeout(() => deptInput.classList.remove('shake-field'), 500);
-                    if (!firstInvalid) firstInvalid = deptInput;
+            // Department (Only required for College students)
+            if (!isSchool) {
+                if (!deptInput || !deptInput.value) {
+                    if (deptInput) {
+                        deptInput.classList.add('is-invalid-custom', 'shake-field');
+                        setTimeout(() => deptInput.classList.remove('shake-field'), 500);
+                        if (!firstInvalid) firstInvalid = deptInput;
+                    }
+                    const fb = document.getElementById('deptFeedback');
+                    if (fb) {
+                        fb.style.display = 'flex';
+                        fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your department</span>`;
+                    }
+                    missing.push('Department');
+                } else {
+                    deptInput.classList.remove('is-invalid-custom');
+                    const fb = document.getElementById('deptFeedback');
+                    if (fb) fb.style.display = 'none';
                 }
-                const fb = document.getElementById('deptFeedback');
-                if (fb) {
-                    fb.style.display = 'flex';
-                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your department</span>`;
-                }
-                missing.push('Department');
             } else {
-                deptInput.classList.remove('is-invalid-custom');
+                if (deptInput) {
+                    deptInput.value = 'School Student';
+                    deptInput.classList.remove('is-invalid-custom');
+                }
                 const fb = document.getElementById('deptFeedback');
                 if (fb) fb.style.display = 'none';
             }
 
-            // Semester
+            // Semester / Class
             if (!semInput || !semInput.value) {
                 if (semInput) {
                     semInput.classList.add('is-invalid-custom', 'shake-field');
@@ -5074,9 +5366,9 @@
                 const fb = document.getElementById('semFeedback');
                 if (fb) {
                     fb.style.display = 'flex';
-                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your semester/year</span>`;
+                    fb.innerHTML = `<i class="fas fa-exclamation-circle"></i><span>Please select your ${isSchool ? 'class' : 'semester/year'}</span>`;
                 }
-                missing.push('Semester/Year');
+                missing.push(isSchool ? 'Class / Standard' : 'Semester/Year');
             } else {
                 semInput.classList.remove('is-invalid-custom');
                 const fb = document.getElementById('semFeedback');
@@ -5132,6 +5424,9 @@
             
             // Compact header on event selection screen (hide countdown, keep title)
             document.getElementById('technovaRegHeader')?.classList.add('compact-header');
+
+            // Apply audience filter to only show relevant events and slots
+            applyAudienceFilter();
 
             // Sync current card states
             document.querySelectorAll('.event-check').forEach(input => {
@@ -5244,6 +5539,7 @@
 
         // Attach scroll listeners to both grid and window for continuous persistence
         window.addEventListener('DOMContentLoaded', () => {
+            setInstitutionType('college');
             const grid = document.querySelector('.event-grid-container');
             if (grid) {
                 grid.addEventListener('scroll', updateActiveDayOnScroll, { passive: true });
@@ -5449,6 +5745,7 @@
             });
 
             // Participant Profile Grid
+            const isSchool = (data.department || '').toUpperCase() === 'SCHOOL STUDENT';
             const profGrid = document.getElementById('participantProfile');
             profGrid.innerHTML = `
                 <div class="hud-profile-item">
@@ -5456,7 +5753,7 @@
                     <span class="hud-item-val">${escapeHtml((data.name || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
-                    <span class="hud-item-label"><i class="fas fa-university me-1 text-info"></i> COLLEGE</span>
+                    <span class="hud-item-label"><i class="fas ${isSchool ? 'fa-school' : 'fa-university'} me-1 text-info"></i> ${isSchool ? 'SCHOOL' : 'COLLEGE'}</span>
                     <span class="hud-item-val">${escapeHtml((data.college || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
@@ -5464,7 +5761,7 @@
                     <span class="hud-item-val text-neon-green">${escapeHtml(data.mobile)}</span>
                 </div>
                 <div class="hud-profile-item">
-                    <span class="hud-item-label"><i class="fas fa-laptop-code me-1 text-info"></i> DEPARTMENT</span>
+                    <span class="hud-item-label"><i class="fas ${isSchool ? 'fa-tag' : 'fa-laptop-code'} me-1 text-info"></i> ${isSchool ? 'CATEGORY' : 'DEPARTMENT'}</span>
                     <span class="hud-item-val">${escapeHtml((data.department || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
@@ -5472,7 +5769,7 @@
                     <span class="hud-item-val">${escapeHtml((data.email || '').toUpperCase())}</span>
                 </div>
                 <div class="hud-profile-item">
-                    <span class="hud-item-label"><i class="fas fa-graduation-cap me-1 text-info"></i> SEMESTER / YEAR</span>
+                    <span class="hud-item-label"><i class="fas fa-graduation-cap me-1 text-info"></i> ${isSchool ? 'CLASS / STANDARD' : 'SEMESTER / YEAR'}</span>
                     <span class="hud-item-val">${escapeHtml((data.semester || '').toUpperCase())}</span>
                 </div>
             `;
@@ -5638,6 +5935,7 @@
                 const col2ValX = 138;
                 const rowH = 10;
                 let rY = profY + 12;
+                const isSchoolTicket = (registrationData.department || '').toUpperCase() === 'SCHOOL STUDENT';
 
                 // Row 1
                 doc.setFontSize(8);
@@ -5649,7 +5947,7 @@
                 doc.text((registrationData.name || '').toUpperCase(), col1ValX, rY);
 
                 doc.setTextColor(141, 162, 181);
-                doc.text("COLLEGE:", col2X, rY);
+                doc.text(isSchoolTicket ? "SCHOOL:" : "COLLEGE:", col2X, rY);
                 doc.setTextColor(255, 255, 255);
                 doc.text(doc.splitTextToSize((registrationData.college || '').toUpperCase(), 52)[0] || '', col2ValX, rY);
 
@@ -5662,7 +5960,7 @@
                 doc.text(registrationData.mobile || '', col1ValX, rY);
 
                 doc.setTextColor(141, 162, 181);
-                doc.text("DEPT:", col2X, rY);
+                doc.text(isSchoolTicket ? "CATEGORY:" : "DEPT:", col2X, rY);
                 doc.setTextColor(255, 255, 255);
                 doc.text((registrationData.department || '').toUpperCase(), col2ValX, rY);
 
@@ -5676,7 +5974,7 @@
 
                 doc.setTextColor(141, 162, 181);
                 doc.setFont("helvetica", "bold");
-                doc.text("SEMESTER:", col2X, rY);
+                doc.text(isSchoolTicket ? "CLASS:" : "SEMESTER:", col2X, rY);
                 doc.setTextColor(255, 255, 255);
                 doc.text((registrationData.semester || '').toUpperCase(), col2ValX, rY);
 
