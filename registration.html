@@ -4142,7 +4142,7 @@
             }
         });
 
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzb97bG3GTT1wMH7M9j8RDXkoqoFD_MWXFkUZS0przdUO51s-7Zyutn0FbRSRnjjH8X5A/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwKjrjjrV5hJUrqaP5nWjYAW2HW50y6EI3_k9bfzriS8ktMuAHpYe1i8K6IyPFV-jsndA/exec';
         let registrationData = {};
         let isDuplicate = false;
         let isMobileValid = false;
@@ -5050,6 +5050,32 @@
             const feedback = document.getElementById('mobileFeedback');
             const statusIcon = document.getElementById('mobileStatusIcon');
 
+            // Immediate local storage defense shield check
+            if (localStorage.getItem('tn26_reg_' + mobileNumber)) {
+                if (spin) spin.style.display = 'none';
+                mobileInput.classList.remove('is-validating-custom');
+                isDuplicate = true;
+                isMobileValid = false;
+                mobileInput.classList.remove('is-valid-custom', 'is-warning-custom');
+                mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+
+                if (badge) {
+                    badge.className = 'validation-badge invalid';
+                    if (countText) countText.innerHTML = `<i class="fas fa-exclamation-circle me-1"></i>Registered`;
+                }
+                if (statusIcon) {
+                    statusIcon.innerHTML = `<i class="fas fa-times-circle text-danger"></i>`;
+                }
+                if (feedback) {
+                    feedback.className = 'validation-feedback-box error';
+                    feedback.style.display = 'flex';
+                    feedback.innerHTML = `<i class="fas fa-times-circle"></i><span>⚠️ Mobile number already registered! Please use another number.</span>`;
+                }
+                checkAllFields();
+                return Promise.resolve(false);
+            }
+
             return fetch(`${scriptURL}?action=search&mobile=${encodeURIComponent(mobileNumber)}`)
                 .then(res => res.text())
                 .then(responseText => {
@@ -5734,7 +5760,16 @@
                 return;
             }
 
-            // Real-time pre-flight duplicate verification against database
+            // Real-time pre-flight duplicate verification against database and local guard
+            if (localStorage.getItem('tn26_reg_' + mobileVal)) {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+                isDuplicate = true;
+                isMobileValid = false;
+                showDuplicateErrorDialog(mobileVal);
+                return;
+            }
+
             try {
                 const dupCheckRes = await fetch(`${scriptURL}?action=search&mobile=${encodeURIComponent(mobileVal)}`);
                 const dupText = (await dupCheckRes.text()).trim();
@@ -5797,6 +5832,7 @@
             const dateStr = (now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })).toUpperCase();
 
             registrationData = {
+                action: "register",
                 regId: regId,
                 dateStr: dateStr,
                 name: leaderName,
@@ -5810,6 +5846,12 @@
                 totalFee: totalFee,
                 totalDelegates: totalDelegates
             };
+
+            try {
+                localStorage.setItem('tn26_reg_' + registrationData.mobile, Date.now().toString());
+            } catch (storageErr) {
+                console.warn('LocalStorage save warning:', storageErr);
+            }
 
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(registrationData) });
 
