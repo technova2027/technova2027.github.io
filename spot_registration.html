@@ -624,7 +624,7 @@
 
         .terms-list { font-size: 0.85rem; color: #fff; list-style-type: decimal; font-weight: 600; text-align: left; }
 
-        .btn-nav, .btn-submit { 
+        .btn-nav { 
             background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); 
             border: none; 
             padding: 16px; 
@@ -638,15 +638,45 @@
             box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
             transition: all 0.3s ease;
             cursor: pointer;
+            display: block;
         }
 
-        .btn-nav:hover, .btn-submit:hover {
+        .btn-nav:hover {
             box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
             transform: translateY(-2px);
             color: #04070c;
         }
 
-        .btn-submit { display: block; }
+        /* Confirm Registration Button - styled in gold matching Total Fee (#ffd700) */
+        .btn-submit { 
+            background: linear-gradient(135deg, #ffd700, #ff9900); 
+            border: 1.5px solid #ffe57f; 
+            padding: 16px; 
+            font-weight: 900; 
+            font-family: 'Orbitron', sans-serif; 
+            letter-spacing: 2px;
+            width: 100%; 
+            margin-top: 20px; 
+            border-radius: 10px; 
+            color: #04070c;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #ffe54c, #ffa200);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            color: #04070c;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
+        }
 
         /* --- HIGH-TECH CYBER DELEGATE PASS / SUCCESS SCREEN --- */
         #successWrapper {
@@ -5750,7 +5780,7 @@
             const btn = document.getElementById('submitBtn');
             const originalBtnHtml = btn.innerHTML;
             btn.disabled = true; 
-            btn.innerHTML = '<i class="fas fa-shield-alt fa-spin me-2"></i>VERIFYING DUPLICATE STATUS...';
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i>REGISTERING FOR TECHNOVA...';
 
             const mobileVal = (document.getElementById('mobile')?.value || '').trim();
             if (!mobileVal || mobileVal.length !== 10) {
