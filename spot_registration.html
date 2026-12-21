@@ -3782,6 +3782,47 @@
         </div>
     </div>
 
+    <!-- DUPLICATE REGISTRATION BLOCKED MODAL POPUP -->
+    <div id="duplicateModal" class="event-rules-modal-overlay" style="display:none; z-index: 100000;" onclick="closeDuplicateModal()">
+        <div class="event-rules-modal-card" style="border-color: rgba(255, 75, 75, 0.7); box-shadow: 0 0 35px rgba(255, 50, 50, 0.35); max-width: 480px;" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button type="button" class="event-rules-close-btn" onclick="closeDuplicateModal()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="text-center mb-3">
+                <div class="rules-header-badge mb-2" style="background: rgba(255, 50, 50, 0.15); border-color: rgba(255, 75, 75, 0.5); color: #ff5252;">
+                    <i class="fas fa-shield-alt text-danger me-1"></i> DUPLICATE DETECTED
+                </div>
+                <h3 class="rules-modal-title" style="color: #ff5252; font-size: 1.25rem;">Mobile Already Registered</h3>
+                <p class="rules-modal-subtitle">Each participant is allowed only one registration</p>
+            </div>
+
+            <!-- Content Banner -->
+            <div style="background: rgba(255, 50, 50, 0.08); border: 1px solid rgba(255, 75, 75, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 20px; font-size: 0.9rem; line-height: 1.55; color: #f1f5f9;">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fas fa-phone-slash text-danger fs-5"></i>
+                    <span id="duplicateModalMobile" style="font-family: 'Space Grotesk', monospace; font-size: 1.15rem; font-weight: 700; color: #00e5ff; letter-spacing: 1px;"></span>
+                </div>
+                The mobile number entered is already registered in the Technova database.
+                <div class="mt-2 text-white-50" style="font-size: 0.82rem;">
+                    If you have already registered and wish to change events or have queries, please visit the <strong>Registration &amp; Help Desk</strong> on campus or contact the coordinators.
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-step-back w-50 py-2" onclick="closeDuplicateModal()" style="border-radius: 12px; font-weight: 700;">
+                    CLOSE
+                </button>
+                <button type="button" class="btn w-50 py-2" onclick="editMobileFromDuplicateModal()" style="background: linear-gradient(135deg, #ff416c, #ff4b2b); color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.5px; border-radius: 12px; border: none; box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);">
+                    <i class="fas fa-edit me-1"></i> CHANGE MOBILE
+                </button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- TEAM SQUAD COMPOSITION MODAL -->
     <div id="teamMembersModal" class="event-rules-modal-overlay" style="display: none;" onclick="handleTeamModalBackdrop(event)">
@@ -5009,10 +5050,10 @@
             const feedback = document.getElementById('mobileFeedback');
             const statusIcon = document.getElementById('mobileStatusIcon');
 
-            fetch(`${scriptURL}?action=search&mobile=${mobileNumber}`)
+            return fetch(`${scriptURL}?action=search&mobile=${encodeURIComponent(mobileNumber)}`)
                 .then(res => res.text())
                 .then(responseText => {
-                    if (mobileInput.value !== mobileNumber) return; // Value changed while async
+                    if (mobileInput.value !== mobileNumber) return false; // Value changed while async
 
                     if (spin) spin.style.display = 'none';
                     mobileInput.classList.remove('is-validating-custom');
@@ -5038,6 +5079,8 @@
                             feedback.style.display = 'flex';
                             feedback.innerHTML = `<i class="fas fa-times-circle"></i><span>⚠️ Mobile number already registered! Please use another number.</span>`;
                         }
+                        checkAllFields();
+                        return false;
                     } else {
                         // Available & Valid
                         isDuplicate = false;
@@ -5057,12 +5100,13 @@
                             feedback.style.display = 'flex';
                             feedback.innerHTML = `<i class="fas fa-check-circle"></i><span>✓ Mobile number verified &amp; available!</span>`;
                         }
+                        checkAllFields();
+                        return true;
                     }
-                    checkAllFields();
                 })
                 .catch(() => {
                     // Graceful network fallback: accept 10-digit number
-                    if (mobileInput.value !== mobileNumber) return;
+                    if (mobileInput.value !== mobileNumber) return false;
                     if (spin) spin.style.display = 'none';
                     mobileInput.classList.remove('is-validating-custom', 'is-invalid-custom', 'is-warning-custom');
                     isDuplicate = false;
@@ -5082,6 +5126,7 @@
                         feedback.innerHTML = `<i class="fas fa-check-circle"></i><span>✓ 10-digit mobile number accepted.</span>`;
                     }
                     checkAllFields();
+                    return true;
                 });
         }
 
@@ -5230,7 +5275,7 @@
             const collegeOk = collegeInput && !!collegeInput.value.trim();
             const deptOk = isSchool ? true : (deptInput && !!deptInput.value);
             const semOk = semInput && !!semInput.value;
-            const mobileOk = mobileInput && mobileInput.value.length === 10 && !isDuplicate;
+            const mobileOk = mobileInput && mobileInput.value.length === 10 && !isDuplicate && isMobileValid;
             const emailOk = isEmailValid;
 
             const allValid = nameOk && collegeOk && deptOk && semOk && mobileOk && emailOk;
@@ -5292,7 +5337,26 @@
                     setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
                     if (!firstInvalid) firstInvalid = mobileInput;
                 }
+                const fb = document.getElementById('mobileFeedback');
+                if (fb) {
+                    fb.className = 'validation-feedback-box error';
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-times-circle"></i><span>⚠️ Mobile number already registered! Please use another number.</span>`;
+                }
                 missing.push('Unique Mobile Number (Already registered)');
+            } else if (!isMobileValid) {
+                if (mobileInput) {
+                    mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+                    if (!firstInvalid) firstInvalid = mobileInput;
+                }
+                const fb = document.getElementById('mobileFeedback');
+                if (fb) {
+                    fb.className = 'validation-feedback-box warning';
+                    fb.style.display = 'flex';
+                    fb.innerHTML = `<i class="fas fa-spinner fa-spin text-info me-1"></i><span>Verifying mobile number availability...</span>`;
+                }
+                missing.push('Verified Mobile Number (Checking availability...)');
             }
 
             // Email
@@ -5395,10 +5459,31 @@
             return true;
         }
 
-        function showEvents() {
+        async function showEvents() {
+            const mobVal = mobileInput ? mobileInput.value.trim() : '';
+
+            // If 10 digits entered but validation is still pending or was not checked yet:
+            if (mobVal.length === 10 && (!isMobileValid || isDuplicate)) {
+                if (btnSelectEvents) {
+                    btnSelectEvents.disabled = true;
+                    btnSelectEvents.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i>CHECKING AVAILABILITY...`;
+                }
+                await executeMobileCheck(mobVal);
+                if (btnSelectEvents) {
+                    btnSelectEvents.disabled = false;
+                    btnSelectEvents.innerHTML = isMobileValid 
+                        ? `PROCEED TO SELECT EVENTS <i class="fas fa-arrow-right ms-2"></i>`
+                        : `SELECT EVENTS <i class="fas fa-arrow-right ms-2"></i>`;
+                }
+            }
+
             if (!validateStep1()) {
+                if (isDuplicate) {
+                    showDuplicateErrorDialog(mobVal);
+                }
                 return;
             }
+
             // Show the Guidelines popup modal
             const rulesModal = document.getElementById('eventRulesModal');
             if (rulesModal) {
@@ -5634,10 +5719,37 @@
             window.scrollTo({ top: 80, behavior: 'smooth' });
         }
 
-        document.getElementById('regForm').addEventListener('submit', function(e) {
+        document.getElementById('regForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
+            const originalBtnHtml = btn.innerHTML;
             btn.disabled = true; 
+            btn.innerHTML = '<i class="fas fa-shield-alt fa-spin me-2"></i>VERIFYING DUPLICATE STATUS...';
+
+            const mobileVal = (document.getElementById('mobile')?.value || '').trim();
+            if (!mobileVal || mobileVal.length !== 10) {
+                alert('Please enter a valid 10-digit mobile number.');
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+                return;
+            }
+
+            // Real-time pre-flight duplicate verification against database
+            try {
+                const dupCheckRes = await fetch(`${scriptURL}?action=search&mobile=${encodeURIComponent(mobileVal)}`);
+                const dupText = (await dupCheckRes.text()).trim();
+                if (dupText && dupText !== "NotFound") {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnHtml;
+                    isDuplicate = true;
+                    isMobileValid = false;
+                    showDuplicateErrorDialog(mobileVal);
+                    return;
+                }
+            } catch (err) {
+                console.warn('Backend duplicate pre-check warning (network issue):', err);
+            }
+
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i>CONFIRMING REGISTRATION...';
 
             const selectedChecks = Array.from(document.querySelectorAll('.event-check:checked'));
@@ -5706,6 +5818,41 @@
                 downloadPDF();
             }, 1200);
         });
+
+        function showDuplicateErrorDialog(mobileNumber) {
+            const modal = document.getElementById('duplicateModal');
+            const mobSpan = document.getElementById('duplicateModalMobile');
+            if (mobSpan) mobSpan.textContent = '+91 ' + (mobileNumber || (mobileInput ? mobileInput.value : ''));
+            if (modal) {
+                modal.style.display = 'flex';
+            } else {
+                alert(`⚠️ DUPLICATE REGISTRATION DETECTED!\n\nThe mobile number +91 ${mobileNumber} is already registered in the Technova database.\n\nEach participant may only register once. If you need assistance, please visit the Help Desk.`);
+            }
+        }
+
+        function closeDuplicateModal() {
+            const modal = document.getElementById('duplicateModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function editMobileFromDuplicateModal() {
+            closeDuplicateModal();
+            backToDetails();
+            setTimeout(() => {
+                if (mobileInput) {
+                    mobileInput.focus();
+                    mobileInput.select();
+                    mobileInput.classList.add('is-invalid-custom', 'shake-field');
+                    setTimeout(() => mobileInput.classList.remove('shake-field'), 500);
+                    const fb = document.getElementById('mobileFeedback');
+                    if (fb) {
+                        fb.className = 'validation-feedback-box error';
+                        fb.style.display = 'flex';
+                        fb.innerHTML = `<i class="fas fa-times-circle"></i><span>⚠️ Mobile number already registered! Please enter a different number.</span>`;
+                    }
+                }
+            }, 300);
+        }
 
         function escapeHtml(str) {
             if (!str) return '';
