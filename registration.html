@@ -1796,6 +1796,13 @@
         }
         .rule-team { border-left: 3px solid #a855f7; }
 
+        .rule-single-reg .rule-icon-box {
+            background: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+        .rule-single-reg { border-left: 3px solid #ef4444; }
+
         .rule-item-title {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
@@ -3144,7 +3151,7 @@
             <span class="day-simple-pill day-simple-pill-cyan">DAY 1</span>
             <span class="day-simple-title">28 JANUARY 2027</span>
         </div>
-        <span class="day-simple-count text-cyan"><i class="fas fa-calendar-alt me-1"></i> 8 Events</span>
+        <span class="day-simple-count text-cyan"><i class="fas fa-calendar-alt me-1"></i> 7 Events</span>
     </div>
     <div class="slot-subheading mb-2 mt-3">
         <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 10:45 AM</span>
@@ -3222,7 +3229,7 @@
                                                         <span class="event-title">ExecORA</span>
                                                         <span class="event-category-pill cat-badge-indiv">INDIVIDUAL</span>
                                                     </div>
-                                                    <span class="event-desc mb-2">Best Manager Contest (Prelims)</span>
+                                                    <span class="event-desc mb-2">Best Manager Contest • Prelims (10:45 AM) &amp; Grand Finale (02:30 PM)</span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>10:45 AM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Seminar Hall</span>
@@ -3348,37 +3355,6 @@
                                                     <span class="event-desc mb-2">Stand Up Comedy Contest</span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
                                                         <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>01:30 PM</span>
-                                                        <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
-                                                    </div>
-                                                </div>
-                                                <div class="selection-indicator">
-                                                    <i class="fas fa-check check-icon"></i>
-                                                </div>
-                                            </label>
-                                        </div>
-    </div>
-    <div class="slot-subheading mb-2 mt-3">
-        <span class="slot-pill"><i class="far fa-clock me-1 text-cyan"></i> 02:30 PM</span>
-    </div>
-    <div class="row g-2 mb-2">
-<div class="col-12 col-md-6 col-lg-6">
-                                            <label class="event-card" for="c_execora-finale" id="ec_execora-finale" data-slot="day1_1430" data-day-group="day-1" data-event-id="execora-finale" onclick="handleCardClick(event, 'c_execora-finale', 'day1_1430', 'ExecORA: Grand Finale', 'Day 1 • 02:30 PM')">
-                                                <input type="checkbox" class="event-check form-check-input" 
-                                                       value="ExecORA: Grand Finale" id="c_execora-finale" 
-                                                       data-slot="day1_1430" 
-                                                       data-slot-label="Day 1 • 02:30 PM" 
-                                                       data-event-id="execora-finale"
-                                                       data-day="Day 1 • 28 Jan"
-                                                       data-time="02:30 PM"
-                                                       data-venue="Main Stage">
-                                                <div class="event-card-body flex-grow-1">
-                                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                                        <span class="event-title">ExecORA: Grand Finale</span>
-                                                        <span class="event-category-pill cat-badge-indiv">FINALISTS ONLY</span>
-                                                    </div>
-                                                    <span class="event-desc mb-2">Best Manager Contest (Final Round)</span>
-                                                    <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
-                                                        <span class="event-time-tag"><i class="far fa-clock me-1 text-info"></i>02:30 PM</span>
                                                         <span class="event-venue-tag"><i class="fas fa-map-marker-alt me-1 text-danger"></i>Main Stage</span>
                                                     </div>
                                                 </div>
@@ -3754,10 +3730,10 @@
                     <i class="fas fa-shield-alt text-info me-1"></i> TECHNOVA 3.0 GUIDELINES
                 </div>
                 <h3 class="rules-modal-title">Important Event Rules</h3>
-                <p class="rules-modal-subtitle">Please review these 4 key guidelines before selecting events</p>
+                <p class="rules-modal-subtitle">Please review these 5 key guidelines before selecting events</p>
             </div>
 
-            <!-- 4 Rules Cards -->
+            <!-- 5 Rules Cards -->
             <div class="rules-grid mb-3">
                 <!-- Rule 1: Fee -->
                 <div class="rule-item-card rule-fee">
@@ -3770,7 +3746,18 @@
                     </div>
                 </div>
 
-                <!-- Rule 2: Multiple Events -->
+                <!-- Rule 2: Single Registration Per Mobile -->
+                <div class="rule-item-card rule-single-reg">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-phone-slash"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">Only 1 Registration Per Mobile Number</div>
+                        <div class="rule-item-desc">Strictly <strong>only 1 registration is allowed per mobile number</strong>. Please select <strong>all desired events now</strong> in this submission. If you decide to register for more events later, it will <strong>not be possible</strong>.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 3: Multiple Events -->
                 <div class="rule-item-card rule-multi">
                     <div class="rule-icon-box">
                         <i class="fas fa-layer-group"></i>
@@ -3781,7 +3768,7 @@
                     </div>
                 </div>
 
-                <!-- Rule 3: Same Time Slot -->
+                <!-- Rule 4: Same Time Slot -->
                 <div class="rule-item-card rule-slot">
                     <div class="rule-icon-box">
                         <i class="fas fa-bolt"></i>
@@ -3792,7 +3779,7 @@
                     </div>
                 </div>
 
-                <!-- Rule 4: Team Events -->
+                <!-- Rule 5: Team Events -->
                 <div class="rule-item-card rule-team">
                     <div class="rule-icon-box">
                         <i class="fas fa-users"></i>
