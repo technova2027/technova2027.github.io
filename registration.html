@@ -1676,13 +1676,15 @@
         .event-rules-modal-card {
             background: linear-gradient(145deg, #0c1527, #080e1a);
             border: 1.5px solid rgba(0, 229, 255, 0.4);
-            border-radius: 20px;
-            padding: 24px 22px;
-            max-width: 520px;
+            border-radius: 18px;
+            padding: 16px 16px 14px 16px;
+            max-width: 480px;
+            max-height: 94dvh;
             width: 100%;
             position: relative;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 229, 255, 0.22);
             animation: rulesModalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
         }
 
         @keyframes rulesModalScaleUp {
@@ -1692,19 +1694,20 @@
 
         .event-rules-close-btn {
             position: absolute;
-            top: 14px;
-            right: 14px;
+            top: 12px;
+            right: 12px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #94a3b8;
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: all 0.2s ease;
+            font-size: 0.8rem;
         }
         .event-rules-close-btn:hover {
             background: rgba(239, 68, 68, 0.2);
@@ -1714,57 +1717,59 @@
 
         .rules-header-badge {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.62rem;
             font-weight: 800;
             color: #38bdf8;
             background: rgba(0, 229, 255, 0.12);
             border: 1px solid rgba(0, 229, 255, 0.35);
-            padding: 3px 12px;
+            padding: 2px 10px;
             border-radius: 20px;
             display: inline-block;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
         }
 
         .rules-modal-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.22rem;
+            font-size: 1.1rem;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 0.5px;
-            margin: 0 0 4px 0;
+            margin: 0 0 2px 0;
+            line-height: 1.2;
         }
 
         .rules-modal-subtitle {
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             color: #94a3b8;
             margin: 0;
+            line-height: 1.2;
         }
 
         .rules-grid {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 6px;
         }
 
         .rule-item-card {
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            border-radius: 10px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: transform 0.2s ease;
         }
 
         .rule-icon-box {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 0.82rem;
             flex-shrink: 0;
         }
 
@@ -1805,16 +1810,17 @@
 
         .rule-item-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 800;
             color: #f1f5f9;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
+            line-height: 1.15;
         }
 
         .rule-item-desc {
-            font-size: 0.76rem;
+            font-size: 0.71rem;
             color: #cbd5e1;
-            line-height: 1.35;
+            line-height: 1.22;
         }
 
         .btn-proceed-rules {
@@ -1822,18 +1828,55 @@
             color: #030712;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             letter-spacing: 0.8px;
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.35);
+            border-radius: 10px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 18px rgba(0, 229, 255, 0.35);
             transition: all 0.25s ease;
             cursor: pointer;
         }
         .btn-proceed-rules:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 28px rgba(0, 229, 255, 0.55);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(0, 229, 255, 0.55);
             color: #000;
+        }
+
+        @media (max-height: 720px), (max-width: 420px) {
+            .event-rules-modal-card {
+                padding: 12px 12px 10px 12px;
+                border-radius: 14px;
+            }
+            .rules-modal-title {
+                font-size: 1rem;
+            }
+            .rules-header-badge {
+                font-size: 0.58rem;
+                padding: 1px 7px;
+            }
+            .rules-grid {
+                gap: 5px;
+            }
+            .rule-item-card {
+                padding: 5px 8px;
+                gap: 8px;
+            }
+            .rule-icon-box {
+                width: 26px;
+                height: 26px;
+                font-size: 0.74rem;
+            }
+            .rule-item-title {
+                font-size: 0.72rem;
+            }
+            .rule-item-desc {
+                font-size: 0.67rem;
+            }
+            .btn-proceed-rules {
+                padding: 8px 12px;
+                font-size: 0.78rem;
+            }
         }
 
         .slot-conflict-alert {
@@ -3725,35 +3768,35 @@
             </button>
 
             <!-- Header -->
-            <div class="text-center mb-3">
-                <div class="rules-header-badge mb-2">
+            <div class="text-center mb-2">
+                <div class="rules-header-badge mb-1">
                     <i class="fas fa-shield-alt text-info me-1"></i> TECHNOVA 3.0 GUIDELINES
                 </div>
-                <h3 class="rules-modal-title">Important Event Rules</h3>
-                <p class="rules-modal-subtitle">Please review these 5 key guidelines before selecting events</p>
+                <h3 class="rules-modal-title">Event Rules</h3>
+                <p class="rules-modal-subtitle">Quick guidelines before selecting events</p>
             </div>
 
-            <!-- 5 Rules Cards -->
-            <div class="rules-grid mb-3">
-                <!-- Rule 1: Fee -->
-                <div class="rule-item-card rule-fee">
-                    <div class="rule-icon-box">
-                        <i class="fas fa-ticket-alt"></i>
-                    </div>
-                    <div class="rule-content">
-                        <div class="rule-item-title">₹50 Entry Fee (FREE for School Students)</div>
-                        <div class="rule-item-desc">Registration fee is <strong>₹50 per event</strong> for college students, and <strong>100% FREE (₹0)</strong> for all school students!</div>
-                    </div>
-                </div>
-
-                <!-- Rule 2: Single Registration Per Mobile -->
+            <!-- 5 Rules Cards (Compact & Concise) -->
+            <div class="rules-grid mb-2">
+                <!-- Rule 1: Single Registration Per Mobile -->
                 <div class="rule-item-card rule-single-reg">
                     <div class="rule-icon-box">
                         <i class="fas fa-phone-slash"></i>
                     </div>
                     <div class="rule-content">
-                        <div class="rule-item-title">Only 1 Registration Per Mobile Number</div>
-                        <div class="rule-item-desc">Strictly <strong>only 1 registration is allowed per mobile number</strong>. Please select <strong>all desired events now</strong> in this submission. If you decide to register for more events later, it will <strong>not be possible</strong>.</div>
+                        <div class="rule-item-title">1 Registration Per Mobile</div>
+                        <div class="rule-item-desc">Only 1 submission allowed. Select all desired events now.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 2: Fee -->
+                <div class="rule-item-card rule-fee">
+                    <div class="rule-icon-box">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-item-title">₹50 Entry Fee • School FREE</div>
+                        <div class="rule-item-desc">₹50/event for college • 100% Free (₹0) for school students.</div>
                     </div>
                 </div>
 
@@ -3764,7 +3807,7 @@
                     </div>
                     <div class="rule-content">
                         <div class="rule-item-title">Multiple Events Allowed</div>
-                        <div class="rule-item-desc">You can participate in <strong>multiple events</strong> across different time slots on Day 1 & Day 2.</div>
+                        <div class="rule-item-desc">Join multiple events across different time slots.</div>
                     </div>
                 </div>
 
@@ -3774,8 +3817,8 @@
                         <i class="fas fa-bolt"></i>
                     </div>
                     <div class="rule-content">
-                        <div class="rule-item-title">Same Time Slot Conflict</div>
-                        <div class="rule-item-desc">If events share the <strong>same time slot</strong>, you can attend only <strong>1 event</strong>. Selecting another will auto-switch your choice.</div>
+                        <div class="rule-item-title">Same Slot Auto-Switch</div>
+                        <div class="rule-item-desc">Max 1 event per slot; choosing another auto-switches.</div>
                     </div>
                 </div>
 
@@ -3785,15 +3828,15 @@
                         <i class="fas fa-users"></i>
                     </div>
                     <div class="rule-content">
-                        <div class="rule-item-title">Team Leader Registration Only</div>
-                        <div class="rule-item-desc">For team/group events, <strong>only the Team Leader</strong> needs to register on behalf of the squad.</div>
+                        <div class="rule-item-title">Team Leader Registers</div>
+                        <div class="rule-item-desc">Only team leader registers and enters team mates.</div>
                     </div>
                 </div>
             </div>
 
             <!-- Action CTA Button -->
-            <button type="button" class="btn btn-proceed-rules w-100 py-3" onclick="proceedFromRulesModal()">
-                <span>UNDERSTOOD • CHOOSE EVENTS</span>
+            <button type="button" class="btn btn-proceed-rules w-100" onclick="proceedFromRulesModal()">
+                <span>I AGREE • CHOOSE EVENTS</span>
                 <i class="fas fa-arrow-right ms-2"></i>
             </button>
         </div>
