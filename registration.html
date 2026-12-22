@@ -3854,6 +3854,56 @@
     </div>
 
 
+    <!-- SIMULTANEOUS SLOT TEAM SWITCH WARNING MODAL -->
+    <div id="teamSwitchWarningModal" class="event-rules-modal-overlay" style="display:none; z-index: 100001;" onclick="cancelTeamSwitch()">
+        <div class="event-rules-modal-card" style="border-color: rgba(255, 179, 0, 0.7); box-shadow: 0 0 35px rgba(255, 179, 0, 0.35); max-width: 490px;" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button type="button" class="event-rules-close-btn" onclick="cancelTeamSwitch()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="text-center mb-3">
+                <div class="rules-header-badge mb-2" style="background: rgba(255, 179, 0, 0.15); border-color: rgba(255, 179, 0, 0.5); color: #ffb300;">
+                    <i class="fas fa-exclamation-triangle text-warning me-1"></i> SIMULTANEOUS TIME SLOT CONFLICT
+                </div>
+                <h3 class="rules-modal-title" style="color: #ffb300; font-size: 1.22rem;">Teammate Details Will Be Lost</h3>
+                <p class="rules-modal-subtitle" id="teamSwitchSlotSubtitle">You can attend only 1 event per time slot</p>
+            </div>
+
+            <!-- Content Card -->
+            <div style="background: rgba(255, 179, 0, 0.08); border: 1px solid rgba(255, 179, 0, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 20px; font-size: 0.9rem; line-height: 1.55; color: #f1f5f9;">
+                <div class="d-flex align-items-center justify-content-between mb-2 pb-2" style="border-bottom: 1px dashed rgba(255, 179, 0, 0.25);">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-users-slash text-warning fs-5"></i>
+                        <span id="teamSwitchOldEvent" style="font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 800; color: #00e5ff; letter-spacing: 0.5px;">EVENT</span>
+                    </div>
+                    <span id="teamSwitchMemberBadge" class="badge" style="background: rgba(255, 179, 0, 0.2); color: #ffb300; border: 1px solid rgba(255, 179, 0, 0.4); font-size: 0.75rem; padding: 4px 8px; border-radius: 8px;">Teammates Entered</span>
+                </div>
+                <p class="mb-2" style="color: #e2e8f0; font-size: 0.88rem;">
+                    You have already entered your team mates' details for <strong id="teamSwitchOldEventText" class="text-info">this event</strong>.
+                </p>
+                <div class="p-2 mb-2 rounded" style="background: rgba(0, 0, 0, 0.35); border-left: 3px solid #ffb300; font-size: 0.82rem; color: #ffca28;">
+                    <i class="fas fa-info-circle me-1"></i> Since only <strong>1 event</strong> can be attended in this time slot, switching to <strong id="teamSwitchTargetEventText" class="text-white">New Event</strong> will automatically replace it, and <strong>the details of your team mates will be lost once you switch</strong>.
+                </div>
+                <div class="text-white-50" style="font-size: 0.8rem;">
+                    Are you sure you want to discard your team squad and switch to this event?
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-step-back w-50 py-2" onclick="cancelTeamSwitch()" style="border-radius: 12px; font-weight: 700;">
+                    <i class="fas fa-undo me-1"></i> KEEP TEAM EVENT
+                </button>
+                <button type="button" class="btn w-50 py-2" onclick="confirmTeamSwitch()" style="background: linear-gradient(135deg, #ff9800, #ff5722); color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.5px; border-radius: 12px; border: none; box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);">
+                    <i class="fas fa-exchange-alt me-1"></i> SWITCH EVENT
+                </button>
+            </div>
+        </div>
+    </div>
+
+
     <!-- TEAM SQUAD COMPOSITION MODAL -->
     <div id="teamMembersModal" class="event-rules-modal-overlay" style="display: none;" onclick="handleTeamModalBackdrop(event)">
         <div class="team-modal-card animate__animated animate__zoomIn" onclick="event.stopPropagation()">
@@ -4806,6 +4856,101 @@
             }
         }
 
+        let pendingTeamSwitchContext = null;
+
+        function getConflictingTeamEventWithMembers(slotId, excludeInput) {
+            if (!slotId) return null;
+            const checkedInSlot = document.querySelectorAll(`.event-check[data-slot="${slotId}"]:checked`);
+            for (const other of checkedInSlot) {
+                if (other !== excludeInput) {
+                    const tData = eventTeamMembers[other.value];
+                    if (tData && tData.members && tData.members.length > 0) {
+                        return other;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function openTeamSwitchWarningModal(inputId, slotId, targetEventName, slotLabel, isTargetTeam, oldEventName, oldTeamData) {
+            pendingTeamSwitchContext = {
+                targetInputId: inputId,
+                slotId: slotId,
+                targetEventName: targetEventName,
+                slotLabel: slotLabel,
+                isTargetTeam: isTargetTeam,
+                oldEventName: oldEventName,
+                oldTeamData: oldTeamData
+            };
+
+            const modal = document.getElementById('teamSwitchWarningModal');
+            if (!modal) return;
+
+            const oldEventEl = document.getElementById('teamSwitchOldEvent');
+            const oldEventTextEl = document.getElementById('teamSwitchOldEventText');
+            const memberBadgeEl = document.getElementById('teamSwitchMemberBadge');
+            const targetEventTextEl = document.getElementById('teamSwitchTargetEventText');
+            const slotSubtitleEl = document.getElementById('teamSwitchSlotSubtitle');
+
+            const memberCount = oldTeamData && oldTeamData.members ? oldTeamData.members.length : 0;
+            const memberLabel = memberCount === 1 ? '1 Teammate' : `${memberCount} Teammates`;
+
+            if (oldEventEl) oldEventEl.textContent = (oldEventName || '').toUpperCase();
+            if (oldEventTextEl) oldEventTextEl.textContent = (oldEventName || '').toUpperCase();
+            if (memberBadgeEl) memberBadgeEl.textContent = `${memberLabel} Entered`;
+            if (targetEventTextEl) targetEventTextEl.textContent = (targetEventName || '').toUpperCase();
+            if (slotSubtitleEl) slotSubtitleEl.textContent = `Same Time Slot: ${slotLabel || 'Simultaneous Event'}`;
+
+            modal.style.display = 'flex';
+        }
+
+        function cancelTeamSwitch() {
+            const modal = document.getElementById('teamSwitchWarningModal');
+            if (modal) modal.style.display = 'none';
+
+            if (pendingTeamSwitchContext) {
+                const targetInput = document.getElementById(pendingTeamSwitchContext.targetInputId);
+                if (targetInput) {
+                    targetInput.checked = false;
+                    updateCardAppearance(targetInput);
+                }
+            }
+            pendingTeamSwitchContext = null;
+        }
+
+        function confirmTeamSwitch() {
+            const modal = document.getElementById('teamSwitchWarningModal');
+            if (modal) modal.style.display = 'none';
+
+            if (!pendingTeamSwitchContext) return;
+            const { targetInputId, slotId, targetEventName, slotLabel, isTargetTeam, oldEventName } = pendingTeamSwitchContext;
+            pendingTeamSwitchContext = null;
+
+            // 1. Uncheck old team event & delete team member details
+            const oldInput = document.querySelector(`.event-check[data-slot="${slotId}"][value="${oldEventName}"]`);
+            if (oldInput) {
+                oldInput.checked = false;
+                updateCardAppearance(oldInput);
+            }
+            delete eventTeamMembers[oldEventName];
+
+            // 2. Notify user that teammate details were lost due to slot auto-switch
+            showSlotConflictNotification(
+                `⏱️ <strong>Same Time Slot (${slotLabel}):</strong> Switched selection to <strong>${targetEventName}</strong> (replaced <em>${oldEventName}</em>). <span class="text-warning"><i class="fas fa-exclamation-triangle me-1"></i>Teammate details previously entered for <strong>${oldEventName}</strong> were removed.</span>`
+            );
+
+            // 3. Select target event
+            const targetInput = document.getElementById(targetInputId);
+            if (!targetInput) return;
+
+            if (isTargetTeam) {
+                openTeamModal(targetInputId, slotId, targetEventName, slotLabel);
+            } else {
+                targetInput.checked = true;
+                processSelection(targetInput, slotId, targetEventName, slotLabel);
+            }
+        }
+
         function handleCardClick(e, inputId, slotId, eventName, slotLabel) {
             const input = document.getElementById(inputId);
             if (!input) return;
@@ -4817,12 +4962,25 @@
                 if (isTeam) {
                     if (input.checked) {
                         input.checked = false;
+                        const conflicting = getConflictingTeamEventWithMembers(slotId, input);
+                        if (conflicting) {
+                            openTeamSwitchWarningModal(inputId, slotId, eventName, slotLabel, true, conflicting.value, eventTeamMembers[conflicting.value]);
+                            return;
+                        }
                         openTeamModal(inputId, slotId, eventName, slotLabel);
                         return;
                     } else {
                         delete eventTeamMembers[eventName];
                         updateCardAppearance(input);
                         updateSelectionSummary();
+                        return;
+                    }
+                }
+                if (input.checked) {
+                    const conflicting = getConflictingTeamEventWithMembers(slotId, input);
+                    if (conflicting) {
+                        input.checked = false;
+                        openTeamSwitchWarningModal(inputId, slotId, eventName, slotLabel, false, conflicting.value, eventTeamMembers[conflicting.value]);
                         return;
                     }
                 }
@@ -4839,9 +4997,22 @@
                     updateCardAppearance(input);
                     updateSelectionSummary();
                 } else {
+                    const conflicting = getConflictingTeamEventWithMembers(slotId, input);
+                    if (conflicting) {
+                        openTeamSwitchWarningModal(inputId, slotId, eventName, slotLabel, true, conflicting.value, eventTeamMembers[conflicting.value]);
+                        return;
+                    }
                     openTeamModal(inputId, slotId, eventName, slotLabel);
                 }
                 return;
+            }
+
+            if (!input.checked) {
+                const conflicting = getConflictingTeamEventWithMembers(slotId, input);
+                if (conflicting) {
+                    openTeamSwitchWarningModal(inputId, slotId, eventName, slotLabel, false, conflicting.value, eventTeamMembers[conflicting.value]);
+                    return;
+                }
             }
 
             input.checked = !input.checked;
@@ -4853,19 +5024,26 @@
                 // Check if any other event in the same time slot is currently checked
                 const otherInSlot = document.querySelectorAll(`.event-check[data-slot="${slotId}"]:checked`);
                 let switchedFrom = null;
+                let hadTeammatesLost = false;
                 
                 otherInSlot.forEach(other => {
                     if (other !== input) {
                         other.checked = false;
                         switchedFrom = other.value;
+                        if (eventTeamMembers[other.value]?.members?.length > 0) {
+                            hadTeammatesLost = true;
+                        }
                         delete eventTeamMembers[other.value];
                         updateCardAppearance(other);
                     }
                 });
 
                 if (switchedFrom) {
+                    const extraWarning = hadTeammatesLost 
+                        ? ` <span class="text-warning"><i class="fas fa-exclamation-triangle me-1"></i>Teammate details previously entered for <strong>${switchedFrom}</strong> were lost.</span>` 
+                        : '';
                     showSlotConflictNotification(
-                        `⏱️ <strong>Same Time Slot (${slotLabel}):</strong> Switched selection to <strong>${eventName}</strong> (replaced <em>${switchedFrom}</em>). You can attend 1 event per time slot.`
+                        `⏱️ <strong>Same Time Slot (${slotLabel}):</strong> Switched selection to <strong>${eventName}</strong> (replaced <em>${switchedFrom}</em>).${extraWarning} You can attend 1 event per time slot.`
                     );
                 }
             } else {
