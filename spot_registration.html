@@ -1748,28 +1748,28 @@
         .rules-grid {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .rule-item-card {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 6px 10px;
-            border-radius: 10px;
+            gap: 11px;
+            padding: 8px 12px;
+            border-radius: 11px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: transform 0.2s ease;
         }
 
         .rule-icon-box {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 33px;
+            height: 33px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             flex-shrink: 0;
         }
 
@@ -1779,13 +1779,6 @@
             border: 1px solid rgba(16, 185, 129, 0.4);
         }
         .rule-fee { border-left: 3px solid #10b981; }
-
-        .rule-multi .rule-icon-box {
-            background: rgba(0, 229, 255, 0.18);
-            color: #00e5ff;
-            border: 1px solid rgba(0, 229, 255, 0.4);
-        }
-        .rule-multi { border-left: 3px solid #00e5ff; }
 
         .rule-slot .rule-icon-box {
             background: rgba(245, 158, 11, 0.18);
@@ -1810,17 +1803,17 @@
 
         .rule-item-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.76rem;
+            font-size: 0.82rem;
             font-weight: 800;
             color: #f1f5f9;
-            margin-bottom: 1px;
-            line-height: 1.15;
+            margin-bottom: 2px;
+            line-height: 1.18;
         }
 
         .rule-item-desc {
-            font-size: 0.71rem;
+            font-size: 0.76rem;
             color: #cbd5e1;
-            line-height: 1.22;
+            line-height: 1.25;
         }
 
         .btn-proceed-rules {
@@ -1828,11 +1821,11 @@
             color: #030712;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             letter-spacing: 0.8px;
             border: none;
-            border-radius: 10px;
-            padding: 10px 16px;
+            border-radius: 11px;
+            padding: 11px 16px;
             box-shadow: 0 4px 18px rgba(0, 229, 255, 0.35);
             transition: all 0.25s ease;
             cursor: pointer;
@@ -1845,37 +1838,37 @@
 
         @media (max-height: 720px), (max-width: 420px) {
             .event-rules-modal-card {
-                padding: 12px 12px 10px 12px;
-                border-radius: 14px;
+                padding: 14px 14px 12px 14px;
+                border-radius: 15px;
             }
             .rules-modal-title {
-                font-size: 1rem;
+                font-size: 1.05rem;
             }
             .rules-header-badge {
-                font-size: 0.58rem;
-                padding: 1px 7px;
+                font-size: 0.6rem;
+                padding: 2px 8px;
             }
             .rules-grid {
-                gap: 5px;
+                gap: 6px;
             }
             .rule-item-card {
-                padding: 5px 8px;
-                gap: 8px;
+                padding: 6px 9px;
+                gap: 9px;
             }
             .rule-icon-box {
-                width: 26px;
-                height: 26px;
-                font-size: 0.74rem;
+                width: 29px;
+                height: 29px;
+                font-size: 0.8rem;
             }
             .rule-item-title {
-                font-size: 0.72rem;
+                font-size: 0.78rem;
             }
             .rule-item-desc {
-                font-size: 0.67rem;
+                font-size: 0.72rem;
             }
             .btn-proceed-rules {
-                padding: 8px 12px;
-                font-size: 0.78rem;
+                padding: 9px 12px;
+                font-size: 0.8rem;
             }
         }
 
@@ -3776,8 +3769,8 @@
                 <p class="rules-modal-subtitle">Quick guidelines before selecting events</p>
             </div>
 
-            <!-- 5 Rules Cards (Compact & Concise) -->
-            <div class="rules-grid mb-2">
+            <!-- 4 Rules Cards (Compact & Readable) -->
+            <div class="rules-grid mb-3">
                 <!-- Rule 1: Single Registration Per Mobile -->
                 <div class="rule-item-card rule-single-reg">
                     <div class="rule-icon-box">
@@ -3800,29 +3793,18 @@
                     </div>
                 </div>
 
-                <!-- Rule 3: Multiple Events -->
-                <div class="rule-item-card rule-multi">
-                    <div class="rule-icon-box">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <div class="rule-content">
-                        <div class="rule-item-title">Multiple Events Allowed</div>
-                        <div class="rule-item-desc">Join multiple events across different time slots.</div>
-                    </div>
-                </div>
-
-                <!-- Rule 4: Same Time Slot -->
+                <!-- Rule 3: Same Time Slot -->
                 <div class="rule-item-card rule-slot">
                     <div class="rule-icon-box">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <div class="rule-content">
-                        <div class="rule-item-title">Same Slot Auto-Switch</div>
-                        <div class="rule-item-desc">Max 1 event per slot; choosing another auto-switches.</div>
+                        <div class="rule-item-title">Max 1 Event Per Same Time Slot</div>
+                        <div class="rule-item-desc">Events share same timing? Max 1 allowed; selecting another auto-switches.</div>
                     </div>
                 </div>
 
-                <!-- Rule 5: Team Events -->
+                <!-- Rule 4: Team Events -->
                 <div class="rule-item-card rule-team">
                     <div class="rule-icon-box">
                         <i class="fas fa-users"></i>
