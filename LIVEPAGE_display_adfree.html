@@ -2031,7 +2031,7 @@
 
     .sponsor-pod img { height: 60px; }
 
-    /* --- STAGE BROADCAST TICKER BAR (REPLACES SPONSOR SCROLLER WHEN ALERT ACTIVE) --- */
+    /* --- STAGE BROADCAST TICKER BAR (PROFESSIONAL TV NEWS CHANNEL STYLE) --- */
     .stage-broadcast-bar {
         position: absolute;
         top: 0;
@@ -2040,9 +2040,10 @@
         height: 100%;
         display: none;
         align-items: center;
-        background: linear-gradient(90deg, #8a001a 0%, #150005 12%, #150005 88%, #8a001a 100%);
-        border-top: 3px solid #ff003c;
-        box-shadow: 0 -5px 35px rgba(255, 0, 60, 0.6);
+        background: linear-gradient(180deg, #0a1122 0%, #03060c 100%);
+        border-top: 3px solid #00d2ff;
+        border-bottom: 2px solid rgba(0, 210, 255, 0.2);
+        box-shadow: 0 -4px 25px rgba(0, 150, 255, 0.25);
         padding: 0 25px;
         overflow: hidden;
         z-index: 50;
@@ -2051,37 +2052,34 @@
     .broadcast-tag {
         display: flex;
         align-items: center;
-        gap: 12px;
-        background: #ff003c;
-        color: #fff;
-        font-family: 'Orbitron', sans-serif;
-        font-size: 1.25rem;
+        gap: 10px;
+        background: linear-gradient(135deg, #d32f2f 0%, #990000 100%);
+        color: #ffffff;
+        font-family: 'Montserrat', 'Orbitron', sans-serif;
+        font-size: 1.15rem;
         font-weight: 900;
-        padding: 8px 20px;
-        border-radius: 8px;
+        padding: 9px 22px;
+        border-radius: 4px;
         letter-spacing: 2px;
         flex-shrink: 0;
-        box-shadow: 0 0 25px rgba(255, 0, 60, 0.9);
-        animation: alertPulse 1.2s infinite alternate;
-    }
-
-    @keyframes alertPulse {
-        from { transform: scale(0.98); box-shadow: 0 0 10px #ff003c; }
-        to { transform: scale(1.02); box-shadow: 0 0 30px #ffea00; }
+        text-transform: uppercase;
+        box-shadow: 0 2px 10px rgba(211, 47, 47, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .broadcast-dot {
-        width: 14px;
-        height: 14px;
-        background: #ffea00;
+        width: 10px;
+        height: 10px;
+        background: #ffffff;
         border-radius: 50%;
         display: inline-block;
-        animation: blinkDot 0.8s infinite;
+        box-shadow: 0 0 8px #ffffff;
+        animation: newsBlink 1s infinite ease-in-out;
     }
 
-    @keyframes blinkDot {
+    @keyframes newsBlink {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.2; transform: scale(0.7); }
+        50% { opacity: 0.25; transform: scale(0.75); }
     }
 
     .broadcast-marquee-container {
@@ -2094,15 +2092,23 @@
     }
 
     .broadcast-marquee-track {
-        font-family: 'Orbitron', 'Montserrat', 'Noto Sans Malayalam', sans-serif;
-        font-size: 2.1rem;
-        font-weight: 800;
-        color: #ffea00;
-        letter-spacing: 2px;
-        text-shadow: 0 0 20px rgba(255, 234, 0, 0.85);
+        font-family: 'Montserrat', 'Inter', 'Segoe UI', 'Noto Sans Malayalam', sans-serif;
+        font-size: 2.05rem;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 1.5px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 210, 255, 0.25);
         white-space: nowrap;
-        animation: broadcastTicker 25s linear infinite;
+        animation: broadcastTicker 28s linear infinite;
         display: inline-block;
+    }
+
+    .broadcast-news-bullet {
+        color: #ffcc00;
+        margin: 0 26px;
+        font-size: 1.35rem;
+        vertical-align: middle;
+        text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
     }
 
     @keyframes broadcastTicker {
@@ -5934,7 +5940,7 @@
         <div id="stageBroadcastBar" class="stage-broadcast-bar" style="display: none;">
             <div class="broadcast-tag">
                 <span class="broadcast-dot"></span>
-                <span>STAGE ALERT</span>
+                <span>LIVE ALERT</span>
             </div>
             <div class="broadcast-marquee-container">
                 <div class="broadcast-marquee-track" id="stageBroadcastBarText"></div>
@@ -7185,7 +7191,7 @@ function fetchLiveData() {
             scroller.style.display = 'none';
         }
         if (broadcastBar && broadcastText) {
-            const separator = '&nbsp;&nbsp;&nbsp;&nbsp;⚡&nbsp;&nbsp;&nbsp;&nbsp;';
+            const separator = '<span class="broadcast-news-bullet">◆</span>';
             const escaped = cleanText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
             broadcastText.innerHTML = `${escaped}${separator}${escaped}${separator}${escaped}${separator}${escaped}${separator}`;
             broadcastBar.style.display = 'flex';
