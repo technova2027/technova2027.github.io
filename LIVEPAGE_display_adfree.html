@@ -1738,12 +1738,12 @@
         margin: 85px auto 0 auto;
         padding: 0 30px;
         max-width: 1800px;
-        height: calc(100% - 95px);
+        height: calc(100% - 165px);
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
+        justify-content: center;
+        gap: 16px;
     }
 
     .event-row {
@@ -1754,14 +1754,14 @@
         grid-template-columns: 440px max-content 1fr;
         column-gap: 35px;
         align-items: center;
-        padding: 16px 36px;
+        padding: 14px 36px;
         position: relative;
         overflow: hidden;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
         transition: all 0.3s ease;
-        flex: 1;
-        min-height: 0;
-        max-height: 135px;
+        flex: 0 0 142px;
+        height: 142px;
+        box-sizing: border-box;
     }
 
     .event-row::before {
@@ -6884,6 +6884,15 @@ const assets = (type === "ACHIEVEMENT") ? allAssets : allAssets.slice(0, 5);
 
 let currentEventPage = 0;
 
+// Pagination Slices: First 2 pages with 4 events each (Day 1), then remaining 3 pages with 3 events each (Day 2)
+const AIRPORT_PAGE_SLICES = [
+    { start: 0, end: 4 },   // Page 1: 4 events (Day 1 Morning)
+    { start: 4, end: 8 },   // Page 2: 4 events (Day 1 Afternoon)
+    { start: 8, end: 11 },  // Page 3: 3 events (Day 2 Morning)
+    { start: 11, end: 14 }, // Page 4: 3 events (Day 2 Mid-day)
+    { start: 14, end: 17 }  // Page 5: 3 events (Day 2 Afternoon / Finale)
+];
+
 const eventsPerPage = 4;
 
 
@@ -6969,15 +6978,11 @@ function fetchLiveData() {
             };
         });
 
-        // Pagination Logic (3 clean events per page)
-        const startIndex = currentEventPage * eventsPerPage;
-        const pageEvents = mergedEvents.slice(startIndex, startIndex + eventsPerPage);
+        // Pagination Logic: First 2 pages with 4 events (Day 1), next 3 pages with 3 events (Day 2)
+        const currentSlice = AIRPORT_PAGE_SLICES[currentEventPage % AIRPORT_PAGE_SLICES.length];
+        const pageEvents = mergedEvents.slice(currentSlice.start, currentSlice.end);
 
-        if (startIndex + eventsPerPage >= mergedEvents.length) {
-            currentEventPage = 0;
-        } else {
-            currentEventPage++;
-        }
+        currentEventPage = (currentEventPage + 1) % AIRPORT_PAGE_SLICES.length;
 
         board.style.opacity = '0';
         board.style.transition = 'opacity 0.25s ease-in-out';
@@ -7032,9 +7037,6 @@ function fetchLiveData() {
         }, 250);
     }
 
-    // Render scheduled events immediately so screen is never blank
-    renderAirportBoardPage([]);
-
     // Update with live status if available
     fetch(`${scriptURL}?action=getEventStatusBoard`)
         .then(res => res.json())
@@ -7043,6 +7045,7 @@ function fetchLiveData() {
         })
         .catch(err => {
             console.warn("Live status fetch failed, using catalogue:", err);
+            renderAirportBoardPage([]);
         });
 }
 
@@ -7359,8 +7362,7 @@ function startCustomRotation() {
     let slideTime = 25000; // Default 25 seconds
 
     if (activeSlideName === 'slide-status') {
-        // Calculate total pages based on your 3-per-page setting
-        const totalPages = Math.ceil(allEvents.length / eventsPerPage);
+        const totalPages = AIRPORT_PAGE_SLICES.length;
         // Stay for 10 seconds per page + a 2 second buffer
         slideTime = (totalPages * 10000) + 2000; 
     } 
