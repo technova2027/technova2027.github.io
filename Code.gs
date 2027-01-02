@@ -416,8 +416,6 @@ function doGet(e) {
     lock.releaseLock();
     return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
   }
-    return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
-  }
 
   // --- 3. GET PARTICIPANTS LIST FOR AN EVENT ---
   else if (action === "getEventList" && e.parameter.event) {
