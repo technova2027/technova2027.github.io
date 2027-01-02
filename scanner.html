@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scanner | TECHNOVA 3.0</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <title>Scanner & Gate Control | TECHNOVA 3.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -14,8 +15,10 @@
         :root {
             --neon-blue: #1fc1d1;
             --neon-pink: #d11fb7;
+            --neon-green: #00ff88;
             --dark-bg: #0a0a0f;
             --warning-gold: #ffc107;
+            --danger-red: #ff4757;
         }
 
         body { 
@@ -27,13 +30,13 @@
             align-items: center;
         }
 
-        .container { max-width: 450px; padding: 25px; margin: auto; }
+        .container { max-width: 480px; padding: 20px; margin: auto; }
 
         h3 { 
             font-family: 'Orbitron', sans-serif; 
             letter-spacing: 2px;
             text-shadow: 0 0 10px rgba(31, 193, 209, 0.5);
-            font-weight: 700;
+            font-weight: 800;
         }
 
         #reader { 
@@ -51,137 +54,224 @@
             margin-top: 20px;
         }
 
-        .form-control {
-            background: rgba(0,0,0,0.5) !important;
+        .form-control, .form-select {
+            background: rgba(0,0,0,0.6) !important;
             color: #fff !important;
             border: 1px solid #444;
-            font-size: 1.2rem;
+            font-size: 1.05rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(31, 193, 209, 0.3);
         }
 
         .detail-card { 
             background: linear-gradient(145deg, #0f0c29, #1a1a2e); 
             border-radius: 20px; 
-            padding: 25px; 
+            padding: 22px; 
             margin-top: 20px; 
             display: none; 
             border: 1px solid var(--neon-pink);
             box-shadow: 0 0 30px rgba(209, 31, 183, 0.2);
         }
 
-        .label { color: var(--neon-blue); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-top: 12px; }
-        .val { font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+        .label { color: var(--neon-blue); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-top: 10px; letter-spacing: 0.5px; }
+        .val { font-size: 1.15rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; word-break: break-word; }
         
         .badge-status { 
             padding: 12px; border-radius: 10px; font-weight: 800; 
-            display: inline-block; margin-top: 20px; width: 100%; 
+            display: inline-block; margin-top: 18px; width: 100%; 
             font-family: 'Orbitron', sans-serif; font-size: 0.85rem;
+            letter-spacing: 0.5px;
         }
 
         .bg-red { background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid #ff4757; }
-        .bg-green { background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid #2ed573; }
+        .bg-green { background: rgba(0, 255, 136, 0.18); color: var(--neon-green); border: 1px solid var(--neon-green); }
         .bg-process { background: rgba(255, 193, 7, 0.1); color: var(--warning-gold); border: 1px solid var(--warning-gold); }
         
         /* QR Container Styling */
         #qr-preview-area {
             background: #fff; 
-            padding: 20px; 
-            border-radius: 15px;
+            padding: 16px; 
+            border-radius: 14px;
             display: inline-block; 
-            margin: 15px 0;
-            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+            margin: 10px 0;
+            box-shadow: 0 0 25px rgba(255,255,255,0.18);
         }
 
         .qr-instruction {
             color: #aaa;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
             font-style: italic;
+        }
+
+        /* Prominent Payment Banner in QR Area */
+        .qr-amount-banner {
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            letter-spacing: 0.5px;
+            animation: pulseGlow 2.5s infinite alternate;
+        }
+        .qr-amount-banner.pending {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 107, 0, 0.15));
+            border: 1.5px solid var(--warning-gold);
+            color: #ffdd59;
+            box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);
+        }
+        .qr-amount-banner.completed {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(31, 193, 209, 0.15));
+            border: 1.5px solid var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.99); opacity: 0.95; }
+            100% { transform: scale(1.01); opacity: 1; }
+        }
+
+        /* Team Management Cards */
+        .team-squad-card {
+            background: rgba(7, 18, 32, 0.85);
+            border: 1.5px solid var(--neon-blue);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .team-member-row {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
 
     <div class="container text-center">
-        <h3 class="mb-4" style="color: var(--neon-blue);">GATE CONTROL</h3>
+        <h3 class="mb-4" style="color: var(--neon-blue);">GATE CONTROL &amp; SCANNER</h3>
         
         <div id="reader"></div>
 
         <div id="controls">
-            <button onclick="startScanner()" class="btn btn-info w-100 py-3 mt-4 mb-3 fw-bold">📸 OPEN SCANNER</button>
+            <button onclick="startScanner()" class="btn btn-info w-100 py-3 mt-4 mb-3 fw-bold"><i class="fas fa-camera me-2"></i>OPEN SCANNER</button>
             
             <div class="control-panel">
                 <div class="d-flex justify-content-between mb-2">
-                    <span class="small text-white-50">MANUAL OVERRIDE</span>
+                    <span class="small text-white-50">MANUAL MOBILE LOOKUP</span>
                     <span id="digit-count" class="text-white-50">0/10</span>
                 </div>
                 <div class="input-group">
-                    <input type="tel" id="manual-mobile" class="form-control" placeholder="Phone Number" maxlength="10">
-                    <button onclick="handleManualSearch()" class="btn btn-warning px-3 fw-bold">SEARCH</button>
+                    <input type="tel" id="manual-mobile" class="form-control" placeholder="10-digit Phone Number" maxlength="10">
+                    <button onclick="handleManualSearch()" class="btn btn-warning px-3 fw-bold"><i class="fas fa-search me-1"></i>SEARCH</button>
                 </div>
             </div>
         </div>
 
+        <!-- RESULT VERIFICATION CARD -->
         <div id="result" class="detail-card text-start">
-            <h5 class="text-center mb-1" style="color: var(--neon-pink); font-family: 'Orbitron';">VERIFICATION</h5>
+            <h5 class="text-center mb-1" style="color: var(--neon-pink); font-family: 'Orbitron';"><i class="fas fa-id-card me-2"></i>PARTICIPANT VERIFICATION</h5>
             
-            <div id="qr-display-section" class="text-center d-none border-bottom border-secondary mb-3">
-                <div class="qr-instruction mt-2">Student can scan/photo this QR</div>
+            <!-- QR CODE PREVIEW & AMOUNT BANNER -->
+            <div id="qr-display-section" class="text-center d-none border-bottom border-secondary mb-3 pb-3">
+                <div class="qr-instruction mt-2">Student digital pass / verification code:</div>
                 <div id="qr-preview-area"></div>
+                <div id="qr-amount-box" class="qr-amount-banner mt-2">
+                    <!-- Dynamic fee badge populated via JS -->
+                </div>
             </div>
 
             <div id="infoFields">
                 <div class="label">Attendee Name</div><div id="d-name" class="val">-</div>
                 <div class="label">Mobile Number</div><div id="d-mobile" class="val">-</div>
-                <div class="label">College</div><div id="d-college" class="val">-</div>
-                <div class="label">Department</div><div id="d-dept" class="val">-</div>
-                <div class="label">Events</div><div id="d-events" class="val">-</div>
+                <div class="label">College / Institution</div><div id="d-college" class="val">-</div>
+                <div class="label">Department / Sem</div><div id="d-dept" class="val">-</div>
+                <div class="label">Registered Events &amp; Squads</div><div id="d-events" class="val">-</div>
+                <div class="label">Total Fee / Amount Payable</div><div id="d-fee" class="val fw-bold text-warning">-</div>
             </div>
             
             <div id="statusArea" class="text-center">
                 <div id="p-badge" class="badge-status">INITIALIZING...</div>
-                <button id="confirmBtn" class="btn btn-primary w-100 mt-3 py-3 fw-bold d-none">MARK ENTRY & PAYMENT</button>
-                <div id="alreadyVerifiedMsg" class="mt-3 text-success fw-bold d-none">✓ ENTRY GRANTED</div>
-                <button id="editBtn" class="btn btn-outline-info w-100 mt-3 py-2 fw-bold" onclick="openEditModal()">✏️ EDIT PARTICIPANT DETAILS</button>
+                <button id="confirmBtn" class="btn btn-primary w-100 mt-3 py-3 fw-bold d-none">
+                    <i class="fas fa-check-circle me-1"></i> MARK ENTRY &amp; PAYMENT
+                </button>
+                <div id="alreadyVerifiedMsg" class="mt-3 text-success fw-bold d-none">
+                    <i class="fas fa-badge-check text-neon-green me-1"></i> ✓ ENTRY GRANTED &amp; PAYMENT VERIFIED
+                </div>
+                <button id="editBtn" class="btn btn-outline-info w-100 mt-3 py-2 fw-bold" onclick="openEditModal()">
+                    <i class="fas fa-user-edit me-1"></i> ✏️ EDIT PARTICIPANT DETAILS &amp; SQUADS
+                </button>
             </div>
             
-            <button class="btn btn-link text-white-50 w-100 mt-3 text-decoration-none" onclick="location.reload()">← BACK TO HOME</button>
+            <button class="btn btn-link text-white-50 w-100 mt-3 text-decoration-none" onclick="location.reload()">← BACK TO HOME / SCAN NEXT</button>
         </div>
 
-        <!-- MODAL: EDIT PARTICIPANT DETAILS -->
-        <div id="editModal" class="detail-card text-start" style="display:none; border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(31, 193, 209, 0.25);">
-            <h5 class="text-center mb-3" style="color: var(--neon-blue); font-family: 'Orbitron';">EDIT PARTICIPANT</h5>
+        <!-- MODAL: EDIT PARTICIPANT DETAILS & TEAM SQUADS -->
+        <div id="editModal" class="detail-card text-start" style="display:none; border-color: var(--neon-blue); box-shadow: 0 0 35px rgba(31, 193, 209, 0.3); max-height: 88vh; overflow-y: auto;">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary pb-2">
+                <h5 class="mb-0" style="color: var(--neon-blue); font-family: 'Orbitron';">
+                    <i class="fas fa-users-cog me-2"></i>EDIT DETAILS &amp; TEAMS
+                </h5>
+                <button onclick="closeEditModal()" class="btn btn-sm btn-outline-light py-0 px-2" title="Close">&times;</button>
+            </div>
             
-            <div class="mb-2">
-                <label class="label mt-0">Full Name</label>
-                <input type="text" id="edit-name" class="form-control form-control-sm mt-1">
+            <div class="row g-2 mb-2">
+                <div class="col-7">
+                    <label class="label mt-0">Full Name</label>
+                    <input type="text" id="edit-name" class="form-control form-control-sm mt-1" placeholder="Lead Participant Name">
+                </div>
+                <div class="col-5">
+                    <label class="label mt-0">Mobile Number</label>
+                    <input type="tel" id="edit-mobile" class="form-control form-control-sm mt-1" maxlength="10" placeholder="10 Digits">
+                </div>
             </div>
-            <div class="mb-2">
-                <label class="label mt-0">College</label>
-                <input type="text" id="edit-college" class="form-control form-control-sm mt-1">
-            </div>
-            <div class="mb-2">
-                <label class="label mt-0">Department</label>
-                <input type="text" id="edit-dept" class="form-control form-control-sm mt-1">
+
+            <div class="row g-2 mb-2">
+                <div class="col-8">
+                    <label class="label mt-0">College / Institution</label>
+                    <input type="text" id="edit-college" class="form-control form-control-sm mt-1" placeholder="College Name">
+                </div>
+                <div class="col-4">
+                    <label class="label mt-0">Dept / Sem</label>
+                    <input type="text" id="edit-dept" class="form-control form-control-sm mt-1" placeholder="CSE S5">
+                </div>
             </div>
             
             <div class="mb-3">
-                <label class="label mt-0">Registered Events</label>
+                <label class="label mt-0">Registered Events (Toggle to enroll/remove)</label>
                 <div id="edit-events-container" class="mt-1 p-2 rounded" style="background: rgba(0,0,0,0.4); border: 1px solid #333; max-height: 180px; overflow-y: auto;">
-                    <!-- Event checkboxes populated by JS -->
+                    <!-- Event checkboxes populated dynamically by JS -->
                 </div>
+            </div>
+
+            <!-- DYNAMIC TEAM SQUAD SECTION (Renders for selected group events) -->
+            <div id="edit-team-section" class="mb-3">
+                <!-- Group event cards rendered dynamically by JS -->
             </div>
 
             <div class="mb-3">
                 <label class="label mt-0">Payment Status</label>
-                <select id="edit-payment" class="form-select mt-1" style="background: rgba(0,0,0,0.6); color: #fff; border: 1px solid #444;">
-                    <option value="COMPLETED">PAID & VERIFIED (COMPLETED)</option>
+                <select id="edit-payment" class="form-select mt-1" style="background: rgba(0,0,0,0.6); color: #fff; border: 1px solid #444;" onchange="updateEditModalFee()">
+                    <option value="COMPLETED">PAID &amp; VERIFIED (COMPLETED)</option>
                     <option value="PENDING">PAYMENT PENDING (PENDING)</option>
                 </select>
             </div>
 
+            <!-- LIVE CALCULATED FEE PREVIEW HUD -->
+            <div id="edit-fee-hud" class="p-2 mb-3 rounded text-center fw-bold" style="background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; color: #00ff88; font-family: 'Orbitron', sans-serif; font-size: 0.95rem;">
+                CALCULATED FEE: ₹0
+            </div>
+
             <div class="row g-2 mt-2">
                 <div class="col-6">
-                    <button id="saveEditBtn" onclick="saveParticipantDetails()" class="btn btn-success w-100 py-2 fw-bold">💾 SAVE</button>
+                    <button id="saveEditBtn" onclick="saveParticipantDetails()" class="btn btn-success w-100 py-2 fw-bold">
+                        <i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE
+                    </button>
                 </div>
                 <div class="col-6">
                     <button onclick="closeEditModal()" class="btn btn-outline-secondary w-100 py-2 fw-bold">CANCEL</button>
@@ -192,6 +282,8 @@
 
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbwKjrjjrV5hJUrqaP5nWjYAW2HW50y6EI3_k9bfzriS8ktMuAHpYe1i8K6IyPFV-jsndA/exec';
+        
+        // Complete list of all 17 Official Events in Technova 3.0
         const ALL_EVENTS = [
             "Prayukthi",
             "PyQuest",
@@ -200,6 +292,7 @@
             "Sci-Nova",
             "Prompt 2 Play",
             "Mic Drop",
+            "ExecORA: Finale",
             "QuBiX",
             "TechnoBots",
             "Idea Spark",
@@ -210,9 +303,27 @@
             "Bug Busters",
             "SparQ"
         ];
+
+        // Group / Team events config
+        // Project events (Prayukthi, QuBiX) allow up to 5 members!
+        // All other group events allow up to 4 members!
+        const GROUP_EVENTS_CONFIG = {
+            'Prayukthi':     { isProject: true,  max: 5, label: 'Prayukthi',     category: 'Project Demo Contest',        badge: 'PROJECT DEMO • MAX 5 MEMBERS' },
+            'QuBiX':         { isProject: true,  max: 5, label: 'QuBiX',         category: 'School Project Contest',      badge: 'PROJECT CONTEST • MAX 5 MEMBERS' },
+            'Sci-Nova':      { isProject: false, max: 4, label: 'Sci-Nova',      category: 'Science Quiz',                badge: 'GROUP EVENT • MAX 4 MEMBERS' },
+            'Prompt 2 Play': { isProject: false, max: 4, label: 'Prompt 2 Play', category: 'Game Design AI',             badge: 'GROUP EVENT • MAX 4 MEMBERS' },
+            'TechnoBots':    { isProject: false, max: 4, label: 'TechnoBots',    category: 'School Robo Demo Contest',    badge: 'GROUP EVENT • MAX 4 MEMBERS' },
+            'Idea Spark':    { isProject: false, max: 4, label: 'Idea Spark',    category: 'Startup Ideathon',            badge: 'GROUP EVENT • MAX 4 MEMBERS' },
+            'CirQstorm':     { isProject: false, max: 4, label: 'CirQstorm',     category: 'Circuit Making Contest',      badge: 'GROUP EVENT • MAX 4 MEMBERS' },
+            'SparQ':         { isProject: false, max: 4, label: 'SparQ',         category: 'The Grand Quiz Contest',      badge: 'GROUP EVENT • MAX 4 MEMBERS' }
+        };
+
+        const SCHOOL_EVENTS = ['techvista', 'sci-nova', 'qubix', 'technobots'];
+
         const html5QrCode = new Html5Qrcode("reader");
         let currentMob = "";
         let currentParticipant = null;
+        let activeTeamData = {}; // Stores team data per group event: { [ev]: { teamName, members: [{name, mobile, dept}] } }
 
         // UI Digit Counter
         document.getElementById('manual-mobile').addEventListener('input', e => {
@@ -224,7 +335,7 @@
 
         function startScanner() {
             html5QrCode.start({ facingMode: 'environment' }, { fps: 20, qrbox: 250 }, onScanSuccess)
-                .catch(() => alert("Camera error. Please allow permissions."));
+                .catch(() => alert("Camera error. Please allow camera permissions in browser settings."));
         }
 
         function handleManualSearch() {
@@ -233,6 +344,133 @@
             handleData(val);
         }
 
+        // --- PARSE TEAM MEMBERS FROM RAW DATABASE STRINGS ---
+        function parseTeamDataFromParticipant(p) {
+            const teams = {};
+            const eventsStr = p.events || "";
+            const teamColStr = p.team || "";
+
+            // Parse team names from Col 13 if present: "Prayukthi: Squad A | Idea Spark: Sparklers"
+            const teamNamesMap = {};
+            if (teamColStr) {
+                teamColStr.split('|').forEach(part => {
+                    const colon = part.indexOf(':');
+                    if (colon !== -1) {
+                        const ev = part.substring(0, colon).trim();
+                        const tName = part.substring(colon + 1).trim();
+                        if (ev) teamNamesMap[ev] = tName;
+                    }
+                });
+            }
+
+            // Parse members from events column: e.g. "Prayukthi [TEAM OF 3: SARANG (9876543210), ALEX (9876543211)], PyQuest"
+            const teamRegex = /([A-Za-z0-9:\s\-]+?)\s*\[TEAM OF\s*(\d+):\s*([^\]]+)\]/gi;
+            let match;
+            const handledEvents = new Set();
+
+            while ((match = teamRegex.exec(eventsStr)) !== null) {
+                const evName = match[1].trim();
+                const membersStr = match[3].trim();
+                handledEvents.add(evName.toLowerCase());
+
+                const membersList = [];
+                membersStr.split(',').forEach((item, idx) => {
+                    const clean = item.trim();
+                    if (!clean) return;
+                    let mName = clean;
+                    let mMob = "";
+                    let mDept = "";
+
+                    const mobMatch = clean.match(/^(.*?)\s*\(([\d\+\s]+)\)$/);
+                    if (mobMatch) {
+                        mName = mobMatch[1].trim();
+                        mMob = mobMatch[2].replace(/[^\d]/g, '');
+                    }
+
+                    if (idx === 0) {
+                        mMob = mMob || p.mobile || "";
+                        mDept = p.dept || p.college || "";
+                    }
+
+                    membersList.push({ name: mName, mobile: mMob, dept: mDept });
+                });
+
+                teams[evName] = {
+                    teamName: teamNamesMap[evName] || "",
+                    members: membersList.length > 0 ? membersList : [{ name: p.name || "", mobile: p.mobile || "", dept: p.dept || "" }]
+                };
+            }
+
+            // Also check for any group events listed without bracket notation
+            ALL_EVENTS.forEach(ev => {
+                if (GROUP_EVENTS_CONFIG[ev] && eventsStr.toLowerCase().includes(ev.toLowerCase()) && !handledEvents.has(ev.toLowerCase())) {
+                    teams[ev] = {
+                        teamName: teamNamesMap[ev] || "",
+                        members: [{
+                            name: p.name || "",
+                            mobile: p.mobile || "",
+                            dept: p.dept || p.college || ""
+                        }]
+                    };
+                }
+            });
+
+            return teams;
+        }
+
+        // --- DYNAMIC ACCURATE FEE CALCULATION ---
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function extractSelectedEventsList(eventsStr) {
+            if (!eventsStr) return [];
+            const found = [];
+            ALL_EVENTS.forEach(ev => {
+                const regex = new RegExp('(?:^|[,\\|\\s])' + escapeRegExp(ev) + '(?:$|[,\\|\\s\\[])', 'i');
+                if (regex.test(eventsStr)) {
+                    found.push(ev);
+                }
+            });
+            return found.length > 0 ? found : eventsStr.split(',').map(e => e.replace(/\[.*?\]/g, '').trim()).filter(Boolean);
+        }
+
+        function calculateFee(eventsStr, collegeStr, teamsMap) {
+            if (!eventsStr) return 0;
+            const college = (collegeStr || '').toLowerCase();
+            const isSchool = college.includes('school') || college.includes('vidyalaya') || 
+                             college.includes('bhavan') || college.includes('kendriya') || 
+                             college.includes('hss') || college.includes('higher secondary') ||
+                             college.includes('matric') || college.includes('public school');
+
+            const eventTokens = extractSelectedEventsList(eventsStr);
+            let total = 0;
+
+            eventTokens.forEach(evName => {
+                const evLower = evName.toLowerCase();
+                if (isSchool || SCHOOL_EVENTS.includes(evLower)) {
+                    // School events or school students are 100% Free (₹0)
+                    return;
+                }
+
+                // College events: ₹50 per delegate / member
+                let memberCount = 1;
+                if (teamsMap && teamsMap[evName] && Array.isArray(teamsMap[evName].members) && teamsMap[evName].members.length > 0) {
+                    memberCount = teamsMap[evName].members.length;
+                } else {
+                    const esc = escapeRegExp(evName);
+                    const m = eventsStr.match(new RegExp(esc + '\\s*\\[TEAM OF\\s*(\\d+)', 'i'));
+                    if (m) {
+                        memberCount = parseInt(m[1], 10) || 1;
+                    }
+                }
+                total += memberCount * 50;
+            });
+
+            return total;
+        }
+
+        // --- FETCH & DISPLAY DATA ---
         const handleData = (mobile) => {
             currentMob = mobile.trim();
             document.getElementById('controls').style.display = 'none';
@@ -253,35 +491,73 @@
                         document.getElementById('d-college').innerText = "-";
                         document.getElementById('d-dept').innerText = "-";
                         document.getElementById('d-events').innerText = "-";
+                        document.getElementById('d-fee').innerText = "-";
+                        document.getElementById('qr-display-section').classList.add('d-none');
                         document.getElementById('editBtn').style.display = 'none';
                         return;
                     }
 
                     const data = JSON.parse(responseText);
                     currentParticipant = data;
+                    activeTeamData = parseTeamDataFromParticipant(data);
+
+                    // Calculate Fee
+                    const totalFee = (data.fee !== undefined && !isNaN(parseInt(data.fee)))
+                        ? parseInt(data.fee)
+                        : calculateFee(data.events, data.college, activeTeamData);
+                    currentParticipant.totalFee = totalFee;
+
                     document.getElementById('d-name').innerText = data.name || "-";
                     document.getElementById('d-mobile').innerText = data.mobile || currentMob;
                     document.getElementById('d-college').innerText = data.college || "-";
                     document.getElementById('d-dept').innerText = data.dept || "-";
                     document.getElementById('d-events').innerText = data.events || "-";
+                    document.getElementById('d-fee').innerText = (totalFee === 0) ? "FREE ENTRY (₹0)" : `₹${totalFee}`;
                     document.getElementById('editBtn').style.display = 'block';
                     
                     // Show Large QR for Student
                     const qrArea = document.getElementById("qr-preview-area");
                     qrArea.innerHTML = "";
-                    new QRCode(qrArea, { text: data.mobile, width: 180, height: 180 });
+                    new QRCode(qrArea, { text: data.mobile || currentMob, width: 180, height: 180 });
                     document.getElementById('qr-display-section').classList.remove('d-none');
+
+                    // PROMINENT PAYMENT DISPLAY UNDER QR CODE
+                    const qrAmountBox = document.getElementById('qr-amount-box');
+                    const confirmBtn = document.getElementById('confirmBtn');
+                    const alreadyVerifiedMsg = document.getElementById('alreadyVerifiedMsg');
 
                     if (data.payment === "COMPLETED") {
                         badge.innerText = "STATUS: PAID & VERIFIED";
                         badge.className = "badge-status bg-green";
-                        document.getElementById('alreadyVerifiedMsg').classList.remove('d-none');
-                        document.getElementById('confirmBtn').classList.add('d-none');
+                        alreadyVerifiedMsg.classList.remove('d-none');
+                        confirmBtn.classList.add('d-none');
+
+                        qrAmountBox.className = "qr-amount-banner completed mt-2";
+                        qrAmountBox.innerHTML = `
+                            <div class="fw-bold" style="font-size: 1.15rem;">
+                                <i class="fas fa-check-circle me-1"></i> AMOUNT PAID: ${totalFee === 0 ? 'FREE (₹0)' : '₹' + totalFee}
+                            </div>
+                            <div class="small text-neon-green mt-1">✓ Verified Payment &amp; Gate Access Granted</div>
+                        `;
                     } else {
                         badge.innerText = "STATUS: PAYMENT PENDING";
                         badge.className = "badge-status bg-red";
-                        document.getElementById('confirmBtn').classList.remove('d-none');
-                        document.getElementById('alreadyVerifiedMsg').classList.add('d-none');
+                        confirmBtn.classList.remove('d-none');
+                        alreadyVerifiedMsg.classList.add('d-none');
+
+                        if (totalFee === 0) {
+                            confirmBtn.innerHTML = `<i class="fas fa-id-badge me-1"></i> MARK ENTRY &amp; VERIFY (FREE ENTRY)`;
+                        } else {
+                            confirmBtn.innerHTML = `<i class="fas fa-money-bill-wave me-1"></i> MARK ENTRY &amp; COLLECT ₹${totalFee}`;
+                        }
+
+                        qrAmountBox.className = "qr-amount-banner pending mt-2";
+                        qrAmountBox.innerHTML = `
+                            <div class="fw-bold" style="font-size: 1.25rem; color: #ffdd59;">
+                                <i class="fas fa-coins me-1"></i> AMOUNT TO BE PAID: ${totalFee === 0 ? 'FREE (₹0)' : '₹' + totalFee}
+                            </div>
+                            <div class="small text-white-50 mt-1">Please collect this fee at the counter before issuing badge</div>
+                        `;
                     }
                 })
                 .catch(() => {
@@ -299,29 +575,49 @@
             this.disabled = true; this.innerText = "PROCESSING...";
             fetch(`${scriptURL}?action=updatePayment&mobile=${currentMob}`)
                 .then(r => r.text())
-                .then(() => { alert("Entry Confirmed!"); location.reload(); });
+                .then(() => { alert("Entry Confirmed & Payment Verified!"); location.reload(); });
         });
 
+        // --- EDIT MODAL & TEAM MANAGEMENT LOGIC ---
         function openEditModal() {
             if (!currentParticipant) return;
+            currentMob = (currentParticipant.mobile || currentMob).trim();
+            document.getElementById('controls').style.display = 'none';
             document.getElementById('edit-name').value = currentParticipant.name || "";
+            document.getElementById('edit-mobile').value = currentParticipant.mobile || currentMob;
             document.getElementById('edit-college').value = currentParticipant.college || "";
             document.getElementById('edit-dept').value = currentParticipant.dept || "";
             document.getElementById('edit-payment').value = (currentParticipant.payment === "COMPLETED") ? "COMPLETED" : "PENDING";
 
+            // Parse teams fresh
+            activeTeamData = parseTeamDataFromParticipant(currentParticipant);
+
+            // Populate event checkboxes
             const container = document.getElementById('edit-events-container');
             container.innerHTML = "";
-            const selectedEvents = (currentParticipant.events || "").split(',').map(e => e.trim());
+            const currentEventsStr = currentParticipant.events || "";
+
             ALL_EVENTS.forEach(ev => {
-                const isChecked = selectedEvents.includes(ev);
+                const isChecked = currentEventsStr.toLowerCase().includes(ev.toLowerCase());
+                const isGroup = !!GROUP_EVENTS_CONFIG[ev];
+                const badgeText = isGroup 
+                    ? (GROUP_EVENTS_CONFIG[ev].isProject ? '<span class="badge bg-warning text-dark ms-1">Project Demo • Max 5</span>' : '<span class="badge bg-info text-dark ms-1">Group • Max 4</span>')
+                    : '';
+
                 const itemDiv = document.createElement('div');
-                itemDiv.className = "form-check my-1";
+                itemDiv.className = "form-check my-1 d-flex align-items-center justify-content-between";
                 itemDiv.innerHTML = `
-                    <input class="form-check-input event-edit-check" type="checkbox" id="chk-${ev.replace(/\s+/g, '')}" value="${ev}" ${isChecked ? 'checked' : ''}>
-                    <label class="form-check-label text-light small ms-1" for="chk-${ev.replace(/\s+/g, '')}">${ev}</label>
+                    <div>
+                        <input class="form-check-input event-edit-check" type="checkbox" id="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}" value="${ev}" ${isChecked ? 'checked' : ''} onchange="handleEventSelectionChange()">
+                        <label class="form-check-label text-light small ms-1" for="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}">${ev}</label>
+                    </div>
+                    <div>${badgeText}</div>
                 `;
                 container.appendChild(itemDiv);
             });
+
+            renderTeamManagementSection();
+            updateEditModalFee();
 
             document.getElementById('result').style.display = 'none';
             document.getElementById('editModal').style.display = 'block';
@@ -332,29 +628,263 @@
             document.getElementById('result').style.display = 'block';
         }
 
+        function handleEventSelectionChange() {
+            renderTeamManagementSection();
+            updateEditModalFee();
+        }
+
+        function renderTeamManagementSection() {
+            const teamContainer = document.getElementById('edit-team-section');
+            teamContainer.innerHTML = "";
+
+            const checkedBoxes = Array.from(document.querySelectorAll('.event-edit-check:checked'));
+            const selectedEvents = checkedBoxes.map(cb => cb.value);
+            const selectedGroupEvents = selectedEvents.filter(ev => GROUP_EVENTS_CONFIG[ev]);
+
+            if (selectedGroupEvents.length === 0) {
+                teamContainer.innerHTML = `
+                    <div class="p-2 rounded text-white-50 small text-center" style="background: rgba(255,255,255,0.03); border: 1px dashed #444;">
+                        <i class="fas fa-info-circle me-1"></i> No group / team events selected. Entry is individual.
+                    </div>
+                `;
+                return;
+            }
+
+            const header = document.createElement('div');
+            header.className = "label mt-2 mb-2 text-warning";
+            header.innerHTML = `<i class="fas fa-users me-1"></i> GROUP EVENT TEAMS &amp; MEMBERS (Max 4, except Project Events which allow Max 5)`;
+            teamContainer.appendChild(header);
+
+            selectedGroupEvents.forEach(evName => {
+                const cfg = GROUP_EVENTS_CONFIG[evName];
+                const maxAllowed = cfg.max; // 5 for Prayukthi/QuBiX, 4 for others!
+                const isProj = cfg.isProject;
+
+                // Ensure team object exists
+                if (!activeTeamData[evName]) {
+                    activeTeamData[evName] = {
+                        teamName: "",
+                        members: [{
+                            name: document.getElementById('edit-name').value.trim() || currentParticipant.name || "",
+                            mobile: document.getElementById('edit-mobile').value.trim() || currentParticipant.mobile || "",
+                            dept: document.getElementById('edit-dept').value.trim() || currentParticipant.dept || ""
+                        }]
+                    };
+                }
+
+                const teamInfo = activeTeamData[evName];
+                const memberCount = teamInfo.members.length;
+
+                const card = document.createElement('div');
+                card.className = "team-squad-card";
+                card.id = `team-card-${evName.replace(/[^a-zA-Z0-9]/g, '')}`;
+
+                // Header
+                card.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold" style="font-family:'Orbitron'; color: var(--neon-blue); font-size: 0.92rem;">
+                            ${evName.toUpperCase()}
+                        </span>
+                        <span class="badge ${isProj ? 'bg-warning text-dark' : 'bg-info text-dark'}" style="font-size: 0.68rem;">
+                            ${cfg.badge}
+                        </span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="small text-white-50 mb-1">Team / Squad Name</label>
+                        <input type="text" class="form-control form-control-sm" placeholder="e.g. Squad Alpha" 
+                               value="${escapeHtml(teamInfo.teamName || '')}" 
+                               oninput="updateTeamName('${evName}', this.value)">
+                    </div>
+
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="small text-white-50 mb-0">Team Members (${memberCount}/${maxAllowed})</label>
+                            <span class="badge bg-secondary" style="font-size: 0.65rem;">Limit: ${maxAllowed} Max</span>
+                        </div>
+                        <div id="members-list-${evName.replace(/[^a-zA-Z0-9]/g, '')}">
+                            ${teamInfo.members.map((m, idx) => `
+                                <div class="team-member-row">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="small fw-bold text-info" style="font-size: 0.78rem;">
+                                            ${idx === 0 ? '<i class="fas fa-crown text-warning me-1"></i>Member 1 (Leader)' : `<i class="fas fa-user me-1"></i>Member ${idx + 1}`}
+                                        </span>
+                                        ${idx > 0 ? `
+                                            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 0.7rem;" 
+                                                    onclick="removeMember('${evName}', ${idx})" title="Remove Member">
+                                                <i class="fas fa-trash-alt me-1"></i>Remove
+                                            </button>
+                                        ` : '<span class="badge bg-dark text-white-50" style="font-size: 0.65rem;">Primary</span>'}
+                                    </div>
+                                    <div class="row g-1">
+                                        <div class="col-5">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Full Name" 
+                                                   value="${escapeHtml(m.name || '')}" 
+                                                   oninput="updateMemberField('${evName}', ${idx}, 'name', this.value)">
+                                        </div>
+                                        <div class="col-4">
+                                            <input type="tel" class="form-control form-control-sm" placeholder="Phone" maxlength="10" 
+                                                   value="${escapeHtml(m.mobile || '')}" 
+                                                   oninput="updateMemberField('${evName}', ${idx}, 'mobile', this.value)">
+                                        </div>
+                                        <div class="col-3">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Dept" 
+                                                   value="${escapeHtml(m.dept || '')}" 
+                                                   oninput="updateMemberField('${evName}', ${idx}, 'dept', this.value)">
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        ${memberCount < maxAllowed ? `
+                            <button type="button" class="btn btn-sm btn-outline-success w-100 fw-bold" onclick="addMember('${evName}')">
+                                <i class="fas fa-user-plus me-1"></i> + ADD TEAM MEMBER (${memberCount}/${maxAllowed})
+                            </button>
+                        ` : `
+                            <button type="button" class="btn btn-sm btn-secondary w-100 fw-bold disabled" disabled>
+                                <i class="fas fa-ban me-1"></i> MAX LIMIT REACHED (${maxAllowed} MEMBERS MAX)
+                            </button>
+                        `}
+                    </div>
+                `;
+
+                teamContainer.appendChild(card);
+            });
+        }
+
+        function updateTeamName(evName, val) {
+            if (activeTeamData[evName]) {
+                activeTeamData[evName].teamName = val.trim();
+            }
+        }
+
+        function updateMemberField(evName, idx, field, val) {
+            if (activeTeamData[evName] && activeTeamData[evName].members[idx]) {
+                activeTeamData[evName].members[idx][field] = val.trim();
+                // If member 1, sync with main edit fields
+                if (idx === 0) {
+                    if (field === 'name') document.getElementById('edit-name').value = val;
+                    if (field === 'mobile') document.getElementById('edit-mobile').value = val;
+                    if (field === 'dept') document.getElementById('edit-dept').value = val;
+                }
+            }
+            updateEditModalFee();
+        }
+
+        function addMember(evName) {
+            const cfg = GROUP_EVENTS_CONFIG[evName];
+            if (!cfg || !activeTeamData[evName]) return;
+            if (activeTeamData[evName].members.length >= cfg.max) {
+                alert(`⚠️ Maximum ${cfg.max} members allowed for ${evName}.`);
+                return;
+            }
+            activeTeamData[evName].members.push({ name: "", mobile: "", dept: "" });
+            renderTeamManagementSection();
+            updateEditModalFee();
+        }
+
+        function removeMember(evName, idx) {
+            if (!activeTeamData[evName] || idx === 0) return; // Cannot remove leader
+            activeTeamData[evName].members.splice(idx, 1);
+            renderTeamManagementSection();
+            updateEditModalFee();
+        }
+
+        function updateEditModalFee() {
+            const checkedBoxes = Array.from(document.querySelectorAll('.event-edit-check:checked'));
+            const checkedEvents = checkedBoxes.map(cb => cb.value);
+            const college = document.getElementById('edit-college').value.trim();
+
+            let previewEventsStr = checkedEvents.join(', ');
+            const fee = calculateFee(previewEventsStr, college, activeTeamData);
+
+            const feeHud = document.getElementById('edit-fee-hud');
+            if (feeHud) {
+                if (fee === 0) {
+                    feeHud.style.borderColor = '#00ff88';
+                    feeHud.style.color = '#00ff88';
+                    feeHud.innerHTML = `<i class="fas fa-gift me-1"></i> 100% FREE ENTRY (₹0) • SCHOOL SPECIFICATION`;
+                } else {
+                    feeHud.style.borderColor = '#00ff88';
+                    feeHud.style.color = '#00ff88';
+                    feeHud.innerHTML = `<i class="fas fa-wallet me-1"></i> TOTAL CALCULATED REGISTRATION FEE: ₹${fee}`;
+                }
+            }
+        }
+
+        // --- SAVE PARTICIPANT DETAILS IN-PLACE (PREVENTS DUPLICATE ROWS) ---
         function saveParticipantDetails() {
             const saveBtn = document.getElementById('saveEditBtn');
             saveBtn.disabled = true;
-            saveBtn.innerText = "SAVING...";
+            saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> SAVING IN-PLACE...`;
 
             const updatedName = document.getElementById('edit-name').value.trim();
+            const updatedMobile = document.getElementById('edit-mobile').value.trim();
             const updatedCollege = document.getElementById('edit-college').value.trim();
             const updatedDept = document.getElementById('edit-dept').value.trim();
             const updatedPayment = document.getElementById('edit-payment').value;
+
+            if (!updatedName) {
+                alert("Please enter the participant name");
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = `<i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE`;
+                return;
+            }
+            if (updatedMobile.length < 10) {
+                alert("Please enter a valid 10-digit mobile number");
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = `<i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE`;
+                return;
+            }
+
             const checkedBoxes = Array.from(document.querySelectorAll('.event-edit-check:checked'));
-            const updatedEvents = checkedBoxes.map(cb => cb.value).join(', ');
+            if (checkedBoxes.length === 0) {
+                alert("Please select at least one event");
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = `<i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE`;
+                return;
+            }
+
+            // Build formatted events string including squad details
+            const formattedEventsList = checkedBoxes.map(cb => {
+                const evName = cb.value;
+                if (GROUP_EVENTS_CONFIG[evName] && activeTeamData[evName]) {
+                    const members = activeTeamData[evName].members.filter(m => m.name && m.name.trim() !== "");
+                    if (members.length > 0) {
+                        const membersStr = members.map(m => m.name.trim() + (m.mobile ? ` (${m.mobile.trim()})` : '')).join(', ');
+                        return `${evName} [TEAM OF ${members.length}: ${membersStr}]`;
+                    }
+                }
+                return evName;
+            });
+            const updatedEventsStr = formattedEventsList.join(', ');
+
+            // Build team string for Col 13: "Prayukthi: Squad Alpha | Idea Spark: Sparklers"
+            const teamEntries = [];
+            Object.keys(activeTeamData).forEach(ev => {
+                if (checkedBoxes.some(cb => cb.value === ev) && activeTeamData[ev].teamName) {
+                    teamEntries.push(`${ev}: ${activeTeamData[ev].teamName}`);
+                }
+            });
+            const updatedTeamsStr = teamEntries.join(' | ');
 
             const payload = {
-                action: "register",
+                action: "updateParticipant",
                 name: updatedName,
-                mobile: currentMob,
+                mobile: updatedMobile,
+                oldMobile: currentMob,
+                newMobile: updatedMobile,
                 college: updatedCollege,
                 dept: updatedDept,
-                events: updatedEvents,
+                events: updatedEventsStr,
+                team: updatedTeamsStr,
                 payment: updatedPayment
             };
 
-            // 1. Submit POST update to backend
+            // 1. Submit in-place POST update to backend
             fetch(scriptURL, {
                 method: 'POST',
                 mode: 'no-cors',
@@ -362,43 +892,103 @@
                 body: JSON.stringify(payload)
             });
 
-            // 2. If payment marked COMPLETED, trigger GET updatePayment as well
+            // 2. Also submit GET update for fast synchronous persistence
+            const getUpdateUrl = `${scriptURL}?action=updateParticipant` +
+                `&mobile=${encodeURIComponent(updatedMobile)}` +
+                `&oldMobile=${encodeURIComponent(currentMob)}` +
+                `&newMobile=${encodeURIComponent(updatedMobile)}` +
+                `&name=${encodeURIComponent(updatedName)}` +
+                `&college=${encodeURIComponent(updatedCollege)}` +
+                `&dept=${encodeURIComponent(updatedDept)}` +
+                `&events=${encodeURIComponent(updatedEventsStr)}` +
+                `&payment=${encodeURIComponent(updatedPayment)}` +
+                `&team=${encodeURIComponent(updatedTeamsStr)}`;
+            fetch(getUpdateUrl);
+
+            // 3. If payment marked COMPLETED, trigger GET updatePayment as well
             if (updatedPayment === "COMPLETED") {
-                fetch(`${scriptURL}?action=updatePayment&mobile=${currentMob}`);
+                fetch(`${scriptURL}?action=updatePayment&mobile=${encodeURIComponent(updatedMobile)}`);
             }
 
-            // 3. Immediately reflect changes in the local UI
+            // 4. Immediately reflect changes in the local UI
+            currentMob = updatedMobile;
             currentParticipant.name = updatedName;
+            currentParticipant.mobile = updatedMobile;
             currentParticipant.college = updatedCollege;
             currentParticipant.dept = updatedDept;
-            currentParticipant.events = updatedEvents;
+            currentParticipant.events = updatedEventsStr;
+            currentParticipant.team = updatedTeamsStr;
             currentParticipant.payment = updatedPayment;
 
+            const newTotalFee = calculateFee(updatedEventsStr, updatedCollege, activeTeamData);
+            currentParticipant.totalFee = newTotalFee;
+
             document.getElementById('d-name').innerText = updatedName;
+            document.getElementById('d-mobile').innerText = updatedMobile;
             document.getElementById('d-college').innerText = updatedCollege;
             document.getElementById('d-dept').innerText = updatedDept;
-            document.getElementById('d-events').innerText = updatedEvents;
+            document.getElementById('d-events').innerText = updatedEventsStr;
+            document.getElementById('d-fee').innerText = (newTotalFee === 0) ? "FREE ENTRY (₹0)" : `₹${newTotalFee}`;
 
+            // Re-render QR code with updated mobile
+            const qrArea = document.getElementById("qr-preview-area");
+            qrArea.innerHTML = "";
+            new QRCode(qrArea, { text: updatedMobile, width: 180, height: 180 });
+
+            // Update status badges & payment HUD
             const badge = document.getElementById('p-badge');
             const confirmBtn = document.getElementById('confirmBtn');
             const alreadyVerifiedMsg = document.getElementById('alreadyVerifiedMsg');
+            const qrAmountBox = document.getElementById('qr-amount-box');
 
             if (updatedPayment === "COMPLETED") {
                 badge.innerText = "STATUS: PAID & VERIFIED";
                 badge.className = "badge-status bg-green";
                 confirmBtn.classList.add('d-none');
                 alreadyVerifiedMsg.classList.remove('d-none');
+
+                qrAmountBox.className = "qr-amount-banner completed mt-2";
+                qrAmountBox.innerHTML = `
+                    <div class="fw-bold" style="font-size: 1.15rem;">
+                        <i class="fas fa-check-circle me-1"></i> AMOUNT PAID: ${newTotalFee === 0 ? 'FREE (₹0)' : '₹' + newTotalFee}
+                    </div>
+                    <div class="small text-neon-green mt-1">✓ Verified Payment &amp; Gate Access Granted</div>
+                `;
             } else {
                 badge.innerText = "STATUS: PAYMENT PENDING";
                 badge.className = "badge-status bg-red";
                 confirmBtn.classList.remove('d-none');
                 alreadyVerifiedMsg.classList.add('d-none');
+
+                if (newTotalFee === 0) {
+                    confirmBtn.innerHTML = `<i class="fas fa-id-badge me-1"></i> MARK ENTRY &amp; VERIFY (FREE ENTRY)`;
+                } else {
+                    confirmBtn.innerHTML = `<i class="fas fa-money-bill-wave me-1"></i> MARK ENTRY &amp; COLLECT ₹${newTotalFee}`;
+                }
+
+                qrAmountBox.className = "qr-amount-banner pending mt-2";
+                qrAmountBox.innerHTML = `
+                    <div class="fw-bold" style="font-size: 1.25rem; color: #ffdd59;">
+                        <i class="fas fa-coins me-1"></i> AMOUNT TO BE PAID: ${newTotalFee === 0 ? 'FREE (₹0)' : '₹' + newTotalFee}
+                    </div>
+                    <div class="small text-white-50 mt-1">Please collect this fee at the counter before issuing badge</div>
+                `;
             }
 
             saveBtn.disabled = false;
-            saveBtn.innerText = "💾 SAVE";
+            saveBtn.innerHTML = `<i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE`;
             closeEditModal();
-            alert("✅ Participant details updated successfully!");
+            alert("✅ Participant details & team squads updated successfully in-place without duplicate row creation!");
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
     </script>
 </body>

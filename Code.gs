@@ -221,9 +221,106 @@ function doPost(e) {
       return ContentService.createTextOutput("PhotoUploaded").setMimeType(ContentService.MimeType.TEXT);
     }
 
-    // --- F. 📝 STANDARD REGISTRATIONS ---
+    // --- F. ✏️ IN-PLACE UPDATE OR STANDARD REGISTRATION (PREVENTS DUPLICATE ROWS) ---
     var sheet = ss.getSheets()[0];
+    var dataRows = sheet.getDataRange().getValues();
     var eventList = Array.isArray(data.events) ? data.events.join(", ") : (data.events || "");
+    var targetMob = (data.mobile || "").toString().replace(/[^0-9]/g, '');
+    var oldMob = (data.oldMobile || targetMob).toString().replace(/[^0-9]/g, '');
+    var teamStr = data.team || "";
+
+    // 1. Explicit in-place update action from scanner / edit modal
+    if (action === "updateParticipant" || action === "editParticipant" || action === "updateRegistration") {
+      var updatedRow = -1;
+      for (var i = 1; i < dataRows.length; i++) {
+        var rowMob = (dataRows[i][2] || "").toString().replace(/[^0-9]/g, '');
+        if (rowMob && (rowMob === targetMob || (oldMob && rowMob === oldMob))) {
+          updatedRow = i + 1;
+          break;
+        }
+      }
+
+      if (updatedRow > 0) {
+        if (data.name !== undefined) sheet.getRange(updatedRow, 2).setValue(data.name);
+        if (data.newMobile !== undefined && data.newMobile.toString().trim() !== "") {
+          sheet.getRange(updatedRow, 3).setValue("'" + data.newMobile.toString().trim());
+        } else if (data.mobile !== undefined) {
+          sheet.getRange(updatedRow, 3).setValue("'" + data.mobile);
+        }
+        if (data.email !== undefined) sheet.getRange(updatedRow, 4).setValue(data.email);
+        if (data.college !== undefined) sheet.getRange(updatedRow, 5).setValue(data.college);
+        if (data.department !== undefined || data.dept !== undefined) {
+          sheet.getRange(updatedRow, 6).setValue(data.department || data.dept);
+        }
+        if (data.semester !== undefined || data.sem !== undefined) {
+          sheet.getRange(updatedRow, 7).setValue(data.semester || data.sem);
+        }
+        if (data.events !== undefined) sheet.getRange(updatedRow, 8).setValue(eventList);
+        if (data.payment !== undefined) sheet.getRange(updatedRow, 9).setValue(data.payment);
+        if (teamStr) sheet.getRange(updatedRow, 13).setValue(teamStr);
+
+        SpreadsheetApp.flush();
+        return ContentService.createTextOutput(JSON.stringify({
+          "result": "success",
+          "action": "updated",
+          "row": updatedRow,
+          "message": "Participant details updated successfully in-place."
+        })).setMimeType(ContentService.MimeType.JSON);
+      } else {
+        // If not found, append clean row
+        sheet.appendRow([
+          new Date(),
+          data.name || "",
+          "'" + (data.mobile || ""),
+          data.email || "",
+          data.college || "",
+          data.department || data.dept || "",
+          data.semester || data.sem || "",
+          eventList,
+          data.payment || "PENDING",
+          "", "", "", teamStr
+        ]);
+        SpreadsheetApp.flush();
+        return ContentService.createTextOutput(JSON.stringify({
+          "result": "success",
+          "action": "inserted",
+          "message": "Participant registered as new row."
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    // 2. Standard registration fallback: Check if mobile already exists to prevent duplicates!
+    var existingRow = -1;
+    if (targetMob) {
+      for (var r = 1; r < dataRows.length; r++) {
+        var curMob = (dataRows[r][2] || "").toString().replace(/[^0-9]/g, '');
+        if (curMob === targetMob) {
+          existingRow = r + 1;
+          break;
+        }
+      }
+    }
+
+    if (existingRow > 0) {
+      // Update existing row instead of appending duplicate
+      if (data.name) sheet.getRange(existingRow, 2).setValue(data.name);
+      if (data.email) sheet.getRange(existingRow, 4).setValue(data.email);
+      if (data.college) sheet.getRange(existingRow, 5).setValue(data.college);
+      if (data.department || data.dept) sheet.getRange(existingRow, 6).setValue(data.department || data.dept);
+      if (data.semester || data.sem) sheet.getRange(existingRow, 7).setValue(data.semester || data.sem);
+      if (eventList) sheet.getRange(existingRow, 8).setValue(eventList);
+      if (data.payment) sheet.getRange(existingRow, 9).setValue(data.payment);
+      if (teamStr) sheet.getRange(existingRow, 13).setValue(teamStr);
+
+      SpreadsheetApp.flush();
+      return ContentService.createTextOutput(JSON.stringify({
+        "result": "success",
+        "action": "updated_duplicate_prevented",
+        "row": existingRow,
+        "message": "Existing registration updated without duplicate creation."
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     sheet.appendRow([
       new Date(),
       data.name || "",
@@ -273,21 +370,55 @@ function doGet(e) {
 
   // --- 2. SEARCH REGISTRATION BY MOBILE ---
   else if (action === "search" && e.parameter.mobile) {
-    var mobile = e.parameter.mobile;
+    var searchMob = e.parameter.mobile.toString().replace(/[^0-9]/g, '');
     for (var i = 1; i < data.length; i++) {
-      if ((data[i][2] || "").toString() === mobile) {
+      var rowMob = (data[i][2] || "").toString().replace(/[^0-9]/g, '');
+      if (rowMob === searchMob) {
         return ContentService.createTextOutput(JSON.stringify({
           name: data[i][1],
           mobile: data[i][2],
+          email: data[i][3] || "",
           college: data[i][4],
           dept: data[i][5],
+          sem: data[i][6] || "",
           events: data[i][7],
           payment: data[i][8] || "NOT COMPLETED",
-          status: data[i][9] || "ABSENT"
+          status: data[i][9] || "ABSENT",
+          team: data[i][12] || ""
         })).setMimeType(ContentService.MimeType.JSON);
       }
     }
     return ContentService.createTextOutput("NotFound").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  // --- 2.1 UPDATE PARTICIPANT VIA GET (RELIABLE FAST SYNC) ---
+  else if (action === "updateParticipant") {
+    var mobile = (e.parameter.mobile || "").toString().replace(/[^0-9]/g, '');
+    var oldMob = (e.parameter.oldMobile || mobile).toString().replace(/[^0-9]/g, '');
+    var lock = LockService.getScriptLock();
+    try { lock.waitLock(10000); } catch (err) {}
+
+    var freshData = sheet.getDataRange().getValues();
+    for (var i = 1; i < freshData.length; i++) {
+      var rMob = (freshData[i][2] || "").toString().replace(/[^0-9]/g, '');
+      if (rMob && (rMob === mobile || (oldMob && rMob === oldMob))) {
+        var rowNum = i + 1;
+        if (e.parameter.name) sheet.getRange(rowNum, 2).setValue(e.parameter.name);
+        if (e.parameter.newMobile) sheet.getRange(rowNum, 3).setValue("'" + e.parameter.newMobile.toString().trim());
+        if (e.parameter.email) sheet.getRange(rowNum, 4).setValue(e.parameter.email);
+        if (e.parameter.college) sheet.getRange(rowNum, 5).setValue(e.parameter.college);
+        if (e.parameter.dept) sheet.getRange(rowNum, 6).setValue(e.parameter.dept);
+        if (e.parameter.sem) sheet.getRange(rowNum, 7).setValue(e.parameter.sem);
+        if (e.parameter.events) sheet.getRange(rowNum, 8).setValue(e.parameter.events);
+        if (e.parameter.payment) sheet.getRange(rowNum, 9).setValue(e.parameter.payment);
+        if (e.parameter.team) sheet.getRange(rowNum, 13).setValue(e.parameter.team);
+        SpreadsheetApp.flush();
+        lock.releaseLock();
+        return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+      }
+    }
+    lock.releaseLock();
+    return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
   }
 
   // --- 3. GET PARTICIPANTS LIST FOR AN EVENT ---
