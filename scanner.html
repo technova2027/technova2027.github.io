@@ -1035,13 +1035,13 @@
         }
 
         // --- SAVE PARTICIPANT DETAILS IN-PLACE (PREVENTS DUPLICATE ROWS) ---
-        function saveParticipantDetails() {
+        async function saveParticipantDetails() {
             const saveBtn = document.getElementById('saveEditBtn');
             saveBtn.disabled = true;
-            saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> SAVING IN-PLACE...`;
+            saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> SYNCING TO DATABASE...`;
 
             const updatedName = document.getElementById('edit-name').value.trim();
-            const updatedMobile = document.getElementById('edit-mobile').value.trim();
+            const updatedMobile = document.getElementById('edit-mobile').value.trim().replace(/[^0-9]/g, '');
             const updatedCollege = document.getElementById('edit-college').value.trim();
             const updatedDept = document.getElementById('edit-dept').value.trim();
             const updatedPayment = document.getElementById('edit-payment').value;
@@ -1106,8 +1106,7 @@
                 }
             }
 
-            // DO NOT POST! In Google Apps Script, POST requests can trigger appendRow in older web app deployments.
-            // ONLY perform GET updateParticipant to guarantee the existing row is updated in-place!
+            // Dual Sync: Sends both GET and POST with no-cors to guarantee compatibility across all GAS deployments
             const oldMobToUpdate = currentParticipant?.mobile || currentMob;
             const getUpdateUrl = `${scriptURL}?action=updateParticipant` +
                 `&mobile=${encodeURIComponent(updatedMobile)}` +
@@ -1120,14 +1119,43 @@
                 `&payment=${encodeURIComponent(updatedPayment)}` +
                 `&team=${encodeURIComponent(updatedTeamsStr)}`;
 
-            fetch(getUpdateUrl)
-                .then(r => r.text())
-                .then(res => console.log("In-place update sync result:", res))
-                .catch(err => console.warn("Sync notice:", err));
+            const postPayload = {
+                action: "updateParticipant",
+                mobile: updatedMobile,
+                oldMobile: oldMobToUpdate,
+                newMobile: updatedMobile,
+                name: updatedName,
+                college: updatedCollege,
+                dept: updatedDept,
+                events: updatedEventsStr,
+                payment: updatedPayment,
+                team: updatedTeamsStr
+            };
 
-            // If payment marked COMPLETED, trigger GET updatePayment as well
+            // Dual Sync: Sends both GET and POST with mode: 'no-cors' to guarantee execution and prevent browser CORS blocks
+            try {
+                // 1. POST sync with no-cors (runs doPost in Google Apps Script)
+                fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(postPayload)
+                }).catch(e => console.warn("POST sync warning:", e));
+
+                // 2. GET sync with no-cors (runs doGet in Google Apps Script)
+                await fetch(getUpdateUrl, { mode: 'no-cors' });
+                console.log("In-place GET update sent successfully.");
+            } catch (syncErr) {
+                console.warn("Sync warning:", syncErr);
+            }
+
+            // If payment marked COMPLETED, trigger GET updatePayment with newEvents as well
             if (updatedPayment === "COMPLETED") {
-                fetch(`${scriptURL}?action=updatePayment&mobile=${encodeURIComponent(updatedMobile)}`);
+                try {
+                    await fetch(`${scriptURL}?action=updatePayment&mobile=${encodeURIComponent(updatedMobile)}&newEvents=${encodeURIComponent(updatedEventsStr)}&name=${encodeURIComponent(updatedName)}&college=${encodeURIComponent(updatedCollege)}&dept=${encodeURIComponent(updatedDept)}&team=${encodeURIComponent(updatedTeamsStr)}`, { mode: 'no-cors' });
+                } catch (payErr) {
+                    console.warn("updatePayment warning:", payErr);
+                }
             }
 
             // Immediately reflect changes in the local UI

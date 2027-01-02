@@ -471,22 +471,13 @@ function doGet(e) {
       if (rMob10 && rMob10 === mob10) {
         sheet.getRange(i + 1, 9).setValue("COMPLETED");
         sheet.getRange(i + 1, 10).setValue("PRESENT");
+        if (e.parameter.name) sheet.getRange(i + 1, 2).setValue(e.parameter.name);
+        if (e.parameter.college) sheet.getRange(i + 1, 5).setValue(e.parameter.college);
+        if (e.parameter.dept) sheet.getRange(i + 1, 6).setValue(e.parameter.dept);
+        if (e.parameter.team) sheet.getRange(i + 1, 13).setValue(e.parameter.team);
 
         if (newEventsStr && newEventsStr !== "undefined" && newEventsStr !== "") {
-          var existingEvents = freshData[i][7] ? freshData[i][7].toString() : "";
-          var currentEventsArray = existingEvents.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
-          var eventsToAdd = newEventsStr.split(',');
-
-          eventsToAdd.forEach(function(evt) {
-            var trimmedEvt = evt.trim();
-            var alreadyHas = currentEventsArray.some(function(item) {
-              return item.toLowerCase() === trimmedEvt.toLowerCase();
-            });
-            if (trimmedEvt !== "" && !alreadyHas) {
-              currentEventsArray.push(trimmedEvt);
-            }
-          });
-          sheet.getRange(i + 1, 8).setValue(currentEventsArray.join(", "));
+          sheet.getRange(i + 1, 8).setValue(newEventsStr);
         }
 
         SpreadsheetApp.flush();
