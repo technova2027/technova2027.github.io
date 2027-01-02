@@ -2906,7 +2906,10 @@
         // Get Live Status Object for an event
         function getEventStatus(evt) {
             const norm = normalizeName(evt.name);
-            const status = liveStatusMap[norm];
+            let status = liveStatusMap[norm];
+            if (!status && norm.includes('execora') && norm.includes('finale')) {
+                status = liveStatusMap['execorafinale'] || liveStatusMap['execoragrandfinale'];
+            }
 
             if (!status) {
                 return {

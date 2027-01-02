@@ -7605,7 +7605,13 @@ function fetchLiveData() {
         // Merge master catalogue with live status
         const mergedEvents = masterEventsList.map(cat => {
             const normCat = cat.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-            const found = liveList.find(s => s && s.name && s.name.toLowerCase().replace(/[^a-z0-9]/g, '') === normCat);
+            const found = liveList.find(s => {
+                if (!s || !s.name) return false;
+                const normLive = s.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (normLive === normCat) return true;
+                if (normCat.includes('execora') && normCat.includes('finale') && normLive.includes('execora') && normLive.includes('finale')) return true;
+                return false;
+            });
             return {
                 ...cat,
                 entry: found ? found.entry : false,
