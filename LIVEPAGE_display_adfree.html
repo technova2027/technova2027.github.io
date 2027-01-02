@@ -2021,7 +2021,7 @@
 
     /* --- FOOTER SCROLLER --- */
 
-    .footer { background: #000; border-top: 3px solid var(--poster-blue); height: 100px; z-index: 20; overflow: hidden; }
+    .footer { background: #000; border-top: 3px solid var(--poster-blue); height: 100px; z-index: 20; overflow: hidden; position: relative; }
 
     .scroller { display: flex; align-items: center; width: max-content; animation: scrollTicker 30s linear infinite; height: 100%; }
 
@@ -2030,6 +2030,85 @@
     .sponsor-pod { height: 70px; margin: 0 60px; flex-shrink: 0; }
 
     .sponsor-pod img { height: 60px; }
+
+    /* --- STAGE BROADCAST TICKER BAR (REPLACES SPONSOR SCROLLER WHEN ALERT ACTIVE) --- */
+    .stage-broadcast-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        align-items: center;
+        background: linear-gradient(90deg, #8a001a 0%, #150005 12%, #150005 88%, #8a001a 100%);
+        border-top: 3px solid #ff003c;
+        box-shadow: 0 -5px 35px rgba(255, 0, 60, 0.6);
+        padding: 0 25px;
+        overflow: hidden;
+        z-index: 50;
+    }
+
+    .broadcast-tag {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #ff003c;
+        color: #fff;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 900;
+        padding: 8px 20px;
+        border-radius: 8px;
+        letter-spacing: 2px;
+        flex-shrink: 0;
+        box-shadow: 0 0 25px rgba(255, 0, 60, 0.9);
+        animation: alertPulse 1.2s infinite alternate;
+    }
+
+    @keyframes alertPulse {
+        from { transform: scale(0.98); box-shadow: 0 0 10px #ff003c; }
+        to { transform: scale(1.02); box-shadow: 0 0 30px #ffea00; }
+    }
+
+    .broadcast-dot {
+        width: 14px;
+        height: 14px;
+        background: #ffea00;
+        border-radius: 50%;
+        display: inline-block;
+        animation: blinkDot 0.8s infinite;
+    }
+
+    @keyframes blinkDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.2; transform: scale(0.7); }
+    }
+
+    .broadcast-marquee-container {
+        flex: 1;
+        overflow: hidden;
+        margin-left: 25px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .broadcast-marquee-track {
+        font-family: 'Orbitron', 'Montserrat', 'Noto Sans Malayalam', sans-serif;
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: #ffea00;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px rgba(255, 234, 0, 0.85);
+        white-space: nowrap;
+        animation: broadcastTicker 25s linear infinite;
+        display: inline-block;
+    }
+
+    @keyframes broadcastTicker {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
 
 
 
@@ -5850,7 +5929,18 @@
 
     </main>
 
-    <footer class="footer"><div class="scroller" id="sponsorScroller"></div></footer>
+    <footer class="footer">
+        <div class="scroller" id="sponsorScroller"></div>
+        <div id="stageBroadcastBar" class="stage-broadcast-bar" style="display: none;">
+            <div class="broadcast-tag">
+                <span class="broadcast-dot"></span>
+                <span>STAGE ALERT</span>
+            </div>
+            <div class="broadcast-marquee-container">
+                <div class="broadcast-marquee-track" id="stageBroadcastBarText"></div>
+            </div>
+        </div>
+    </footer>
 
 </div>
 
@@ -6838,7 +6928,13 @@ function fetchLiveData() {
         
         if(data.sponsors?.length > 0) {
             const pods = data.sponsors.map(url => `<div class="sponsor-pod"><img src="${url.trim()}"></div>`).join('');
-            document.getElementById('sponsorScroller').innerHTML = pods + pods;
+            const scroller = document.getElementById('sponsorScroller');
+            if (scroller) {
+                scroller.innerHTML = pods + pods;
+                if (currentBroadcastAlert) {
+                    scroller.style.display = 'none';
+                }
+            }
         }
     });
 
@@ -7020,6 +7116,10 @@ function fetchLiveData() {
         }
 
         updateActiveSlidesFromConfig(config);
+        const initialAnnounce = config.announcement || localStorage.getItem('technova_stage_announcement');
+        if (initialAnnounce && initialAnnounce.trim()) {
+            showFlashAnnouncement(initialAnnounce);
+        }
         return config;
     }
 
@@ -7068,18 +7168,64 @@ function fetchLiveData() {
         }
     });
 
+    var currentBroadcastAlert = null;
+
+    // 5. Stage Emergency / Broadcast Announcements (Replaces Sponsor Scroller in Footer)
     function showFlashAnnouncement(text) {
-        const overlay = document.getElementById('stageFlashOverlay');
-        const textEl = document.getElementById('flashAnnouncementText');
-        if (!overlay) return;
-        if (textEl && text) {
-            textEl.innerText = text.toUpperCase();
+        if (!text || !text.toString().trim()) return;
+        const cleanText = text.toString().trim();
+        currentBroadcastAlert = cleanText;
+
+        // 1. Hide Sponsor Scroller and Display Broadcast Bar in Footer
+        const scroller = document.getElementById('sponsorScroller');
+        const broadcastBar = document.getElementById('stageBroadcastBar');
+        const broadcastText = document.getElementById('stageBroadcastBarText');
+
+        if (scroller) {
+            scroller.style.display = 'none';
         }
-        overlay.style.display = 'flex';
-        overlay.classList.add('active');
+        if (broadcastBar && broadcastText) {
+            const separator = '&nbsp;&nbsp;&nbsp;&nbsp;⚡&nbsp;&nbsp;&nbsp;&nbsp;';
+            const escaped = cleanText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            broadcastText.innerHTML = `${escaped}${separator}${escaped}${separator}${escaped}${separator}${escaped}${separator}`;
+            broadcastBar.style.display = 'flex';
+        }
+
+        // 2. Hide modal overlay so it never blocks active slides
+        const overlay = document.getElementById('stageFlashOverlay');
+        if (overlay) {
+            overlay.style.display = 'none';
+            overlay.classList.remove('active');
+        }
+
+        // 3. Stage Alert Audio Chime
+        const fan = document.getElementById('fanfareAudio');
+        if (fan) {
+            fan.currentTime = 0;
+            fan.play().catch(() => {});
+            setTimeout(() => fan.pause(), 1500);
+        }
     }
 
     function dismissFlashAnnouncement() {
+        currentBroadcastAlert = null;
+
+        // 1. Hide Broadcast Bar and Restore Sponsor Scroller
+        const broadcastBar = document.getElementById('stageBroadcastBar');
+        const broadcastText = document.getElementById('stageBroadcastBarText');
+        const scroller = document.getElementById('sponsorScroller');
+
+        if (broadcastBar) {
+            broadcastBar.style.display = 'none';
+        }
+        if (broadcastText) {
+            broadcastText.innerHTML = '';
+        }
+        if (scroller) {
+            scroller.style.display = 'flex';
+        }
+
+        // 2. Hide modal overlay if open
         const overlay = document.getElementById('stageFlashOverlay');
         if (overlay) {
             overlay.style.display = 'none';
