@@ -451,8 +451,16 @@
         });
 
         function startScanner() {
-            html5QrCode.start({ facingMode: 'environment' }, { fps: 20, qrbox: 250 }, onScanSuccess)
-                .catch(() => alert("Camera error. Please allow camera permissions in browser settings."));
+            const config = { fps: 20, qrbox: { width: 250, height: 250 } };
+            html5QrCode.start({ facingMode: 'environment' }, config, onScanSuccess)
+                .catch(err => {
+                    console.warn("Rear camera not available, falling back to default/user camera:", err);
+                    return html5QrCode.start({ facingMode: 'user' }, config, onScanSuccess);
+                })
+                .catch(err => {
+                    console.error("Camera access error:", err);
+                    alert("Camera error: " + (err.message || err) + "\n\nPlease ensure camera permissions are allowed in your browser, or use the 10-digit Manual Mobile Lookup below.");
+                });
         }
 
         function handleManualSearch() {
