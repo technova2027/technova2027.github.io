@@ -3278,6 +3278,9 @@
         justify-content: center;
         animation: fadeIn 0.3s ease;
     }
+    .stage-flash-overlay.active {
+        display: flex !important;
+    }
     .flash-modal-card {
         max-width: 950px;
         width: 92%;
@@ -7432,6 +7435,11 @@ function fetchLiveData() {
     fetch(`${scriptURL}?action=getStageSections`).then(res => res.json()).then(cloudData => {
         if (cloudData && cloudData.config && typeof cloudData.config === 'object') {
             updateActiveSlidesFromConfig(cloudData.config);
+            if (cloudData.config.announcement) {
+                showFlashAnnouncement(cloudData.config.announcement);
+            } else if (cloudData.config.announcement === "" || cloudData.config.dismissAnnouncement) {
+                dismissFlashAnnouncement();
+            }
         }
     }).catch(() => {});
 
@@ -7697,7 +7705,18 @@ function fetchLiveData() {
             try {
                 const parsed = JSON.parse(e.newValue);
                 updateActiveSlidesFromConfig(parsed);
+                if (parsed.announcement) {
+                    showFlashAnnouncement(parsed.announcement);
+                } else if (parsed.announcement === "" || parsed.dismissAnnouncement) {
+                    dismissFlashAnnouncement();
+                }
             } catch (err) {}
+        } else if (e.key === 'technova_stage_announcement') {
+            if (e.newValue) {
+                showFlashAnnouncement(e.newValue);
+            } else {
+                dismissFlashAnnouncement();
+            }
         }
     });
 
@@ -8345,6 +8364,7 @@ scheduleNextSlide(25000);
         if (textEl && text) {
             textEl.innerText = text.toUpperCase();
         }
+        overlay.style.display = 'flex';
         overlay.classList.add('active');
 
         const fan = document.getElementById('fanfareAudio');
@@ -8357,7 +8377,10 @@ scheduleNextSlide(25000);
 
     function dismissFlashAnnouncement() {
         const overlay = document.getElementById('stageFlashOverlay');
-        if (overlay) overlay.classList.remove('active');
+        if (overlay) {
+            overlay.style.display = 'none';
+            overlay.classList.remove('active');
+        }
     }
 
     // 6. Stage Operator Hotkeys Cheat Sheet

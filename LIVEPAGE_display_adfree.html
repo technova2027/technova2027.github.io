@@ -3297,7 +3297,82 @@
         z-index: 2;
     }
 
-
+    /* BREAKING STAGE FLASH ANNOUNCEMENT OVERLAY */
+    .stage-flash-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(18px);
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+    }
+    .stage-flash-overlay.active {
+        display: flex !important;
+    }
+    .flash-modal-card {
+        max-width: 950px;
+        width: 92%;
+        background: #090914;
+        border: 4px solid var(--gold);
+        border-radius: 24px;
+        padding: 45px 35px;
+        text-align: center;
+        box-shadow: 0 0 90px rgba(255, 234, 0, 0.7);
+        position: relative;
+        overflow: hidden;
+    }
+    .flash-hazard-bar {
+        background: repeating-linear-gradient(45deg, #ffea00, #ffea00 25px, #000 25px, #000 50px);
+        color: #000;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 900;
+        font-size: 1.45rem;
+        padding: 14px;
+        letter-spacing: 4px;
+        margin: -45px -35px 30px -35px;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+    }
+    .flash-content-text {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(2rem, 3.8vw, 3.6rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.35;
+        margin: 25px 0;
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+        word-break: break-word;
+    }
+    .flash-sub-text {
+        font-size: 1.25rem;
+        color: #00e5ff;
+        letter-spacing: 3px;
+        font-family: 'Share Tech Mono', monospace;
+        margin-bottom: 30px;
+    }
+    .flash-dismiss-btn {
+        background: transparent;
+        border: 2px solid var(--gold);
+        color: var(--gold);
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+    .flash-dismiss-btn:hover {
+        background: var(--gold);
+        color: #000;
+        box-shadow: 0 0 25px var(--gold);
+    }
 </style>
 
 
@@ -6723,6 +6798,11 @@ function fetchLiveData() {
     fetch(`${scriptURL}?action=getStageSections`).then(res => res.json()).then(cloudData => {
         if (cloudData && cloudData.config && typeof cloudData.config === 'object') {
             updateActiveSlidesFromConfig(cloudData.config);
+            if (cloudData.config.announcement) {
+                showFlashAnnouncement(cloudData.config.announcement);
+            } else if (cloudData.config.announcement === "" || cloudData.config.dismissAnnouncement) {
+                dismissFlashAnnouncement();
+            }
         }
     }).catch(() => {});
 
@@ -6973,9 +7053,39 @@ function fetchLiveData() {
             try {
                 const parsed = JSON.parse(e.newValue);
                 updateActiveSlidesFromConfig(parsed);
+                if (parsed.announcement) {
+                    showFlashAnnouncement(parsed.announcement);
+                } else if (parsed.announcement === "" || parsed.dismissAnnouncement) {
+                    dismissFlashAnnouncement();
+                }
             } catch (err) {}
+        } else if (e.key === 'technova_stage_announcement') {
+            if (e.newValue) {
+                showFlashAnnouncement(e.newValue);
+            } else {
+                dismissFlashAnnouncement();
+            }
         }
     });
+
+    function showFlashAnnouncement(text) {
+        const overlay = document.getElementById('stageFlashOverlay');
+        const textEl = document.getElementById('flashAnnouncementText');
+        if (!overlay) return;
+        if (textEl && text) {
+            textEl.innerText = text.toUpperCase();
+        }
+        overlay.style.display = 'flex';
+        overlay.classList.add('active');
+    }
+
+    function dismissFlashAnnouncement() {
+        const overlay = document.getElementById('stageFlashOverlay');
+        if (overlay) {
+            overlay.style.display = 'none';
+            overlay.classList.remove('active');
+        }
+    }
 
     
 
@@ -7807,6 +7917,16 @@ startCustomRotation();
         initSmartQrRotator();
     }
 </script>
+<!-- STAGE EMERGENCY / FLASH ANNOUNCEMENT OVERLAY -->
+<div id="stageFlashOverlay" class="stage-flash-overlay">
+    <div class="flash-modal-card">
+        <div class="flash-hazard-bar">⚠️ STAGE ANNOUNCEMENT ⚠️</div>
+        <div class="flash-content-text" id="flashAnnouncementText">LUNCH IS NOW SERVED IN AUDITORIUM LOBBY</div>
+        <div class="flash-sub-text">TECHNOVA 3.0 CENTRAL COORDINATION</div>
+        <button class="flash-dismiss-btn" onclick="dismissFlashAnnouncement()">DISMISS [ESC]</button>
+    </div>
+</div>
+
 </body>
 
 </html>

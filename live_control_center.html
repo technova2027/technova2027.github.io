@@ -2299,22 +2299,56 @@
             showToast("Please enter announcement text first!");
             return;
         }
+
+        // 1. Update in-memory stageConfig with announcement
+        stageConfig.announcement = msg;
+        stageConfig.announcementTime = Date.now();
+        delete stageConfig.dismissAnnouncement;
+
+        // 2. Save and broadcast to localStorage & Google Apps Script Cloud
+        saveAndBroadcastStageConfig();
+
+        // 3. Set dedicated localStorage key for instant cross-tab storage event
+        try {
+            localStorage.setItem('technova_stage_announcement', msg);
+        } catch (e) {}
+
+        // 4. Instant in-browser zero-latency BroadcastChannel
         if (stageBroadcastChannel) {
             stageBroadcastChannel.postMessage({
                 type: 'BROADCAST_ANNOUNCEMENT',
                 message: msg
             });
-            showToast("Urgent broadcast dispatched to stage display!");
         }
+
+        showToast("🚨 Urgent broadcast dispatched to stage display (Synced to Cloud & Projector)!");
     }
 
     function dismissStageAnnouncement() {
+        // 1. Clear announcement from stageConfig
+        stageConfig.announcement = "";
+        stageConfig.dismissAnnouncement = true;
+        stageConfig.announcementTime = Date.now();
+
+        // 2. Save and broadcast to localStorage & Google Apps Script Cloud
+        saveAndBroadcastStageConfig();
+
+        // 3. Clear dedicated localStorage key
+        try {
+            localStorage.removeItem('technova_stage_announcement');
+        } catch (e) {}
+
+        // 4. Instant in-browser zero-latency BroadcastChannel
         if (stageBroadcastChannel) {
             stageBroadcastChannel.postMessage({
                 type: 'DISMISS_ANNOUNCEMENT'
             });
-            showToast("Broadcast overlay dismissed on stage!");
         }
+
+        const input = document.getElementById('stageAnnouncementInput');
+        if (input) input.value = '';
+
+        showToast("✅ Broadcast overlay dismissed on stage!");
     }
 
     function getConfiguredStageUrl(fileName = 'LIVEPAGE_display.html') {
