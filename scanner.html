@@ -149,6 +149,75 @@
             padding: 10px;
             margin-bottom: 8px;
         }
+
+        /* Slot Grouping & Rules in Modal */
+        .slot-day-banner {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+        .slot-day-banner.day1 {
+            background: rgba(0, 229, 255, 0.15);
+            border-left: 3px solid #00e5ff;
+            color: #00e5ff;
+        }
+        .slot-day-banner.day2 {
+            background: rgba(168, 85, 247, 0.15);
+            border-left: 3px solid #c084fc;
+            color: #c084fc;
+        }
+        .slot-block {
+            margin-bottom: 8px;
+            padding: 4px 6px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .slot-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3px 6px;
+            margin-bottom: 4px;
+            border-left: 3px solid var(--neon-blue);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 4px;
+        }
+        .slot-group-header.day2 {
+            border-left-color: var(--neon-purple);
+        }
+        .slot-pill-time {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+        }
+        .slot-pill-time.day2 {
+            color: #c084fc;
+        }
+        .slot-rule-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffd166;
+        }
+        .event-item-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            padding: 5px 8px;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+        .event-item-row:hover {
+            border-color: rgba(31, 193, 209, 0.4);
+            background: rgba(31, 193, 209, 0.05);
+        }
     </style>
 </head>
 <body>
@@ -243,8 +312,12 @@
             </div>
             
             <div class="mb-3">
-                <label class="label mt-0">Registered Events (Toggle to enroll/remove)</label>
-                <div id="edit-events-container" class="mt-1 p-2 rounded" style="background: rgba(0,0,0,0.4); border: 1px solid #333; max-height: 180px; overflow-y: auto;">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="label mt-0">Registered Events (Select max 1 per time slot)</label>
+                    <span class="badge bg-secondary" style="font-size: 0.65rem;">Strict Slot Conflict</span>
+                </div>
+                <div id="slot-conflict-banner" class="alert alert-warning py-1 px-2 mb-2 small d-none" style="background: rgba(255, 193, 7, 0.15); border: 1px solid rgba(255, 193, 7, 0.5); color: #ffdd59; border-radius: 6px;"></div>
+                <div id="edit-events-container" class="mt-1 p-2 rounded" style="background: rgba(0,0,0,0.4); border: 1px solid #333; max-height: 260px; overflow-y: auto;">
                     <!-- Event checkboxes populated dynamically by JS -->
                 </div>
             </div>
@@ -304,6 +377,50 @@
             "SparQ"
         ];
 
+        // Slot Configuration & Simultaneous Collision Rules (Max 1 event per slot)
+        const EVENT_SLOTS = {
+            'Prayukthi':       { id: 'day1_1045', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '10:45 AM', label: 'Day 1 • 10:45 AM', simultaneous: true },
+            'PyQuest':         { id: 'day1_1045', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '10:45 AM', label: 'Day 1 • 10:45 AM', simultaneous: true },
+            'ExecORA':         { id: 'day1_1045', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '10:45 AM', label: 'Day 1 • 10:45 AM', simultaneous: true },
+
+            'TechVista':       { id: 'day1_1100', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '11:00 AM', label: 'Day 1 • 11:00 AM', simultaneous: false },
+
+            'Sci-Nova':        { id: 'day1_1330', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '01:30 PM', label: 'Day 1 • 01:30 PM', simultaneous: true },
+            'Prompt 2 Play':   { id: 'day1_1330', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '01:30 PM', label: 'Day 1 • 01:30 PM', simultaneous: true },
+            'Mic Drop':        { id: 'day1_1330', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '01:30 PM', label: 'Day 1 • 01:30 PM', simultaneous: true },
+
+            'ExecORA: Finale': { id: 'day1_1430', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '02:30 PM', label: 'Day 1 • 02:30 PM', simultaneous: false },
+
+            'QuBiX':           { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+            'TechnoBots':      { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+            'Idea Spark':      { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+            'WebNova':         { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+            'Tech-Forum':      { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+            'CirQstorm':       { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', label: 'Day 2 • 10:00 AM', simultaneous: true },
+
+            'Fame Mirror':     { id: 'day2_1130', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '11:30 AM', label: 'Day 2 • 11:30 AM', simultaneous: false },
+            'Bug Busters':     { id: 'day2_1200', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '12:00 PM', label: 'Day 2 • 12:00 PM', simultaneous: false },
+            'SparQ':           { id: 'day2_1330', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '01:30 PM', label: 'Day 2 • 01:30 PM', simultaneous: false }
+        };
+
+        const SLOTS_ORDER = [
+            { id: 'day1_1045', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '10:45 AM', simultaneous: true, events: ['Prayukthi', 'PyQuest', 'ExecORA'] },
+            { id: 'day1_1100', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '11:00 AM', simultaneous: false, events: ['TechVista'] },
+            { id: 'day1_1330', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '01:30 PM', simultaneous: true, events: ['Sci-Nova', 'Prompt 2 Play', 'Mic Drop'] },
+            { id: 'day1_1430', dayNum: 1, day: 'DAY 1 • 28 JAN', time: '02:30 PM', simultaneous: false, events: ['ExecORA: Finale'] },
+            { id: 'day2_1000', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '10:00 AM', simultaneous: true, events: ['QuBiX', 'TechnoBots', 'Idea Spark', 'WebNova', 'Tech-Forum', 'CirQstorm'] },
+            { id: 'day2_1130', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '11:30 AM', simultaneous: false, events: ['Fame Mirror'] },
+            { id: 'day2_1200', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '12:00 PM', simultaneous: false, events: ['Bug Busters'] },
+            { id: 'day2_1330', dayNum: 2, day: 'DAY 2 • 29 JAN', time: '01:30 PM', simultaneous: false, events: ['SparQ'] }
+        ];
+
+        function canonicalEventName(rawName) {
+            if (!rawName) return "";
+            const clean = rawName.trim().toLowerCase();
+            const found = ALL_EVENTS.find(e => e.toLowerCase() === clean);
+            return found || rawName.trim();
+        }
+
         // Group / Team events config
         // Project events (Prayukthi, QuBiX) allow up to 5 members!
         // All other group events allow up to 4 members!
@@ -356,27 +473,33 @@
                 teamColStr.split('|').forEach(part => {
                     const colon = part.indexOf(':');
                     if (colon !== -1) {
-                        const ev = part.substring(0, colon).trim();
+                        const rawEv = part.substring(0, colon).trim();
+                        const ev = canonicalEventName(rawEv);
                         const tName = part.substring(colon + 1).trim();
                         if (ev) teamNamesMap[ev] = tName;
                     }
                 });
             }
 
-            // Parse members from events column: e.g. "Prayukthi [TEAM OF 3: SARANG (9876543210), ALEX (9876543211)], PyQuest"
+            // Parse members from events column: e.g. "PRAYUKTHI [TEAM OF 2: 1. SARANG, 2. NEELIMA]"
             const teamRegex = /([A-Za-z0-9:\s\-]+?)\s*\[TEAM OF\s*(\d+):\s*([^\]]+)\]/gi;
             let match;
             const handledEvents = new Set();
 
             while ((match = teamRegex.exec(eventsStr)) !== null) {
-                const evName = match[1].trim();
+                const rawEvName = match[1].trim();
+                const evName = canonicalEventName(rawEvName);
                 const membersStr = match[3].trim();
                 handledEvents.add(evName.toLowerCase());
 
                 const membersList = [];
                 membersStr.split(',').forEach((item, idx) => {
-                    const clean = item.trim();
+                    let clean = item.trim();
                     if (!clean) return;
+
+                    // Strip numbered prefixes e.g. "1. ", "1) ", "2: ", "1 - "
+                    clean = clean.replace(/^\s*\d+[\.\)\-:]\s*/, '').trim();
+
                     let mName = clean;
                     let mMob = "";
                     let mDept = "";
@@ -403,15 +526,18 @@
 
             // Also check for any group events listed without bracket notation
             ALL_EVENTS.forEach(ev => {
-                if (GROUP_EVENTS_CONFIG[ev] && eventsStr.toLowerCase().includes(ev.toLowerCase()) && !handledEvents.has(ev.toLowerCase())) {
-                    teams[ev] = {
-                        teamName: teamNamesMap[ev] || "",
-                        members: [{
-                            name: p.name || "",
-                            mobile: p.mobile || "",
-                            dept: p.dept || p.college || ""
-                        }]
-                    };
+                if (GROUP_EVENTS_CONFIG[ev] && !handledEvents.has(ev.toLowerCase())) {
+                    const regex = new RegExp('(?:^|[,\\|\\s])' + escapeRegExp(ev) + '(?:$|[,\\|\\s\\[])', 'i');
+                    if (regex.test(eventsStr)) {
+                        teams[ev] = {
+                            teamName: teamNamesMap[ev] || "",
+                            members: [{
+                                name: p.name || "",
+                                mobile: p.mobile || "",
+                                dept: p.dept || p.college || ""
+                            }]
+                        };
+                    }
                 }
             });
 
@@ -426,13 +552,17 @@
         function extractSelectedEventsList(eventsStr) {
             if (!eventsStr) return [];
             const found = [];
-            ALL_EVENTS.forEach(ev => {
+            // Sort ALL_EVENTS by length descending so "ExecORA: Finale" is matched before "ExecORA"
+            const sortedEvents = [...ALL_EVENTS].sort((a, b) => b.length - a.length);
+            let remaining = eventsStr;
+            sortedEvents.forEach(ev => {
                 const regex = new RegExp('(?:^|[,\\|\\s])' + escapeRegExp(ev) + '(?:$|[,\\|\\s\\[])', 'i');
-                if (regex.test(eventsStr)) {
+                if (regex.test(remaining)) {
                     found.push(ev);
+                    remaining = remaining.replace(regex, ' ');
                 }
             });
-            return found.length > 0 ? found : eventsStr.split(',').map(e => e.replace(/\[.*?\]/g, '').trim()).filter(Boolean);
+            return found;
         }
 
         function calculateFee(eventsStr, collegeStr, teamsMap) {
@@ -592,28 +722,75 @@
             // Parse teams fresh
             activeTeamData = parseTeamDataFromParticipant(currentParticipant);
 
-            // Populate event checkboxes
+            // Populate event checkboxes grouped by Slot with slot conflict enforcement
             const container = document.getElementById('edit-events-container');
             container.innerHTML = "";
             const currentEventsStr = currentParticipant.events || "";
+            const selectedEvents = extractSelectedEventsList(currentEventsStr);
+            const selectedSet = new Set(selectedEvents.map(e => e.toLowerCase()));
 
-            ALL_EVENTS.forEach(ev => {
-                const isChecked = currentEventsStr.toLowerCase().includes(ev.toLowerCase());
-                const isGroup = !!GROUP_EVENTS_CONFIG[ev];
-                const badgeText = isGroup 
-                    ? (GROUP_EVENTS_CONFIG[ev].isProject ? '<span class="badge bg-warning text-dark ms-1">Project Demo • Max 5</span>' : '<span class="badge bg-info text-dark ms-1">Group • Max 4</span>')
-                    : '';
+            // Slot conflict resolution during initial load: ensure at most 1 event per slot is checked
+            const slotOccupied = {};
 
-                const itemDiv = document.createElement('div');
-                itemDiv.className = "form-check my-1 d-flex align-items-center justify-content-between";
-                itemDiv.innerHTML = `
-                    <div>
-                        <input class="form-check-input event-edit-check" type="checkbox" id="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}" value="${ev}" ${isChecked ? 'checked' : ''} onchange="handleEventSelectionChange()">
-                        <label class="form-check-label text-light small ms-1" for="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}">${ev}</label>
+            let currentDay = 0;
+            SLOTS_ORDER.forEach(slot => {
+                // If new day, add Day divider
+                if (slot.dayNum !== currentDay) {
+                    currentDay = slot.dayNum;
+                    const dayHeader = document.createElement('div');
+                    dayHeader.className = `slot-day-banner mt-2 mb-1 ${currentDay === 2 ? 'day2' : 'day1'}`;
+                    dayHeader.innerHTML = `<i class="far fa-calendar-alt me-1"></i> ${slot.day}`;
+                    container.appendChild(dayHeader);
+                }
+
+                // Slot Header
+                const slotDiv = document.createElement('div');
+                slotDiv.className = `slot-block ${slot.simultaneous ? 'is-simul' : ''}`;
+                slotDiv.innerHTML = `
+                    <div class="slot-group-header ${slot.dayNum === 2 ? 'day2' : ''}">
+                        <span class="slot-pill-time ${slot.dayNum === 2 ? 'day2' : ''}"><i class="far fa-clock me-1"></i>${slot.time}</span>
+                        <span class="slot-rule-tag">${slot.simultaneous ? '⚡ Simultaneous (Choose Max 1)' : 'Single Slot'}</span>
                     </div>
-                    <div>${badgeText}</div>
                 `;
-                container.appendChild(itemDiv);
+
+                slot.events.forEach(ev => {
+                    let isChecked = selectedSet.has(ev.toLowerCase());
+                    // Enforce only 1 checked per slot
+                    if (isChecked) {
+                        if (slotOccupied[slot.id]) {
+                            isChecked = false; // drop subsequent conflicts from historical bad data
+                        } else {
+                            slotOccupied[slot.id] = ev;
+                        }
+                    }
+
+                    const isGroup = !!GROUP_EVENTS_CONFIG[ev];
+                    const badgeText = isGroup 
+                        ? (GROUP_EVENTS_CONFIG[ev].isProject 
+                            ? '<span class="badge bg-warning text-dark ms-1" style="font-size:0.65rem;">Project Demo • Max 5</span>' 
+                            : '<span class="badge bg-info text-dark ms-1" style="font-size:0.65rem;">Group • Max 4</span>')
+                        : '<span class="badge bg-dark text-white-50 ms-1" style="font-size:0.65rem;">Individual</span>';
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = "event-item-row d-flex align-items-center justify-content-between";
+                    itemDiv.innerHTML = `
+                        <div class="form-check m-0 d-flex align-items-center">
+                            <input class="form-check-input event-edit-check" type="checkbox" 
+                                   id="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}" 
+                                   value="${ev}" 
+                                   data-slot="${slot.id}"
+                                   ${isChecked ? 'checked' : ''} 
+                                   onchange="handleEventSelectionChange(this)">
+                            <label class="form-check-label text-light small ms-2 fw-semibold" for="chk-${ev.replace(/[^a-zA-Z0-9]/g, '')}">
+                                ${ev}
+                            </label>
+                        </div>
+                        <div>${badgeText}</div>
+                    `;
+                    slotDiv.appendChild(itemDiv);
+                });
+
+                container.appendChild(slotDiv);
             });
 
             renderTeamManagementSection();
@@ -628,9 +805,43 @@
             document.getElementById('result').style.display = 'block';
         }
 
-        function handleEventSelectionChange() {
+        function handleEventSelectionChange(clickedBox) {
+            if (clickedBox && clickedBox.checked) {
+                const clickedEv = clickedBox.value;
+                const slotInfo = EVENT_SLOTS[clickedEv];
+                if (slotInfo) {
+                    const allBoxes = document.querySelectorAll('.event-edit-check');
+                    let replacedEvent = "";
+                    allBoxes.forEach(box => {
+                        if (box !== clickedBox && box.checked) {
+                            const otherEv = box.value;
+                            const otherSlot = EVENT_SLOTS[otherEv];
+                            if (otherSlot && otherSlot.id === slotInfo.id) {
+                                box.checked = false;
+                                replacedEvent = otherEv;
+                            }
+                        }
+                    });
+
+                    if (replacedEvent) {
+                        showSlotConflictAlert(`⏱️ <strong>Same Time Slot (${slotInfo.label}):</strong> Switched selection to <strong>${clickedEv}</strong> (deselected <em>${replacedEvent}</em>). Max 1 event allowed per slot.`);
+                    }
+                }
+            }
+
             renderTeamManagementSection();
             updateEditModalFee();
+        }
+
+        function showSlotConflictAlert(msg) {
+            const banner = document.getElementById('slot-conflict-banner');
+            if (!banner) return;
+            banner.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i> ${msg}`;
+            banner.classList.remove('d-none');
+            if (window._slotAlertTimer) clearTimeout(window._slotAlertTimer);
+            window._slotAlertTimer = setTimeout(() => {
+                banner.classList.add('d-none');
+            }, 6000);
         }
 
         function renderTeamManagementSection() {
@@ -871,31 +1082,28 @@
             });
             const updatedTeamsStr = teamEntries.join(' | ');
 
-            const payload = {
-                action: "updateParticipant",
-                name: updatedName,
-                mobile: updatedMobile,
-                oldMobile: currentMob,
-                newMobile: updatedMobile,
-                college: updatedCollege,
-                dept: updatedDept,
-                events: updatedEventsStr,
-                team: updatedTeamsStr,
-                payment: updatedPayment
-            };
+            // Verify slot conflicts one more time before saving
+            const slotPicks = {};
+            for (const cb of checkedBoxes) {
+                const ev = cb.value;
+                const slot = EVENT_SLOTS[ev]?.id;
+                if (slot) {
+                    if (slotPicks[slot]) {
+                        alert(`⚠️ Time Slot Conflict: You have selected multiple events in slot (${EVENT_SLOTS[ev].day} ${EVENT_SLOTS[ev].time}): ${slotPicks[slot]} and ${ev}. Please select only 1 event per slot.`);
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = `<i class="fas fa-save me-1"></i> 💾 SAVE IN-PLACE`;
+                        return;
+                    }
+                    slotPicks[slot] = ev;
+                }
+            }
 
-            // 1. Submit in-place POST update to backend
-            fetch(scriptURL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            // 2. Also submit GET update for fast synchronous persistence
+            // DO NOT POST! In Google Apps Script, POST requests can trigger appendRow in older web app deployments.
+            // ONLY perform GET updateParticipant to guarantee the existing row is updated in-place!
+            const oldMobToUpdate = currentParticipant?.mobile || currentMob;
             const getUpdateUrl = `${scriptURL}?action=updateParticipant` +
                 `&mobile=${encodeURIComponent(updatedMobile)}` +
-                `&oldMobile=${encodeURIComponent(currentMob)}` +
+                `&oldMobile=${encodeURIComponent(oldMobToUpdate)}` +
                 `&newMobile=${encodeURIComponent(updatedMobile)}` +
                 `&name=${encodeURIComponent(updatedName)}` +
                 `&college=${encodeURIComponent(updatedCollege)}` +
@@ -903,14 +1111,18 @@
                 `&events=${encodeURIComponent(updatedEventsStr)}` +
                 `&payment=${encodeURIComponent(updatedPayment)}` +
                 `&team=${encodeURIComponent(updatedTeamsStr)}`;
-            fetch(getUpdateUrl);
 
-            // 3. If payment marked COMPLETED, trigger GET updatePayment as well
+            fetch(getUpdateUrl)
+                .then(r => r.text())
+                .then(res => console.log("In-place update sync result:", res))
+                .catch(err => console.warn("Sync notice:", err));
+
+            // If payment marked COMPLETED, trigger GET updatePayment as well
             if (updatedPayment === "COMPLETED") {
                 fetch(`${scriptURL}?action=updatePayment&mobile=${encodeURIComponent(updatedMobile)}`);
             }
 
-            // 4. Immediately reflect changes in the local UI
+            // Immediately reflect changes in the local UI
             currentMob = updatedMobile;
             currentParticipant.name = updatedName;
             currentParticipant.mobile = updatedMobile;

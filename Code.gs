@@ -227,6 +227,8 @@ function doPost(e) {
     var eventList = Array.isArray(data.events) ? data.events.join(", ") : (data.events || "");
     var targetMob = (data.mobile || "").toString().replace(/[^0-9]/g, '');
     var oldMob = (data.oldMobile || targetMob).toString().replace(/[^0-9]/g, '');
+    var target10 = targetMob.slice(-10);
+    var old10 = oldMob.slice(-10);
     var teamStr = data.team || "";
 
     // 1. Explicit in-place update action from scanner / edit modal
@@ -234,7 +236,8 @@ function doPost(e) {
       var updatedRow = -1;
       for (var i = 1; i < dataRows.length; i++) {
         var rowMob = (dataRows[i][2] || "").toString().replace(/[^0-9]/g, '');
-        if (rowMob && (rowMob === targetMob || (oldMob && rowMob === oldMob))) {
+        var rowMob10 = rowMob.slice(-10);
+        if (rowMob10 && (rowMob10 === target10 || (old10 && rowMob10 === old10))) {
           updatedRow = i + 1;
           break;
         }
@@ -267,34 +270,22 @@ function doPost(e) {
           "message": "Participant details updated successfully in-place."
         })).setMimeType(ContentService.MimeType.JSON);
       } else {
-        // If not found, append clean row
-        sheet.appendRow([
-          new Date(),
-          data.name || "",
-          "'" + (data.mobile || ""),
-          data.email || "",
-          data.college || "",
-          data.department || data.dept || "",
-          data.semester || data.sem || "",
-          eventList,
-          data.payment || "PENDING",
-          "", "", "", teamStr
-        ]);
-        SpreadsheetApp.flush();
+        // Participant not found for update - DO NOT append duplicate!
         return ContentService.createTextOutput(JSON.stringify({
-          "result": "success",
-          "action": "inserted",
-          "message": "Participant registered as new row."
+          "result": "error",
+          "action": "not_found",
+          "message": "Participant not found for update; no duplicate created."
         })).setMimeType(ContentService.MimeType.JSON);
       }
     }
 
     // 2. Standard registration fallback: Check if mobile already exists to prevent duplicates!
     var existingRow = -1;
-    if (targetMob) {
+    if (target10) {
       for (var r = 1; r < dataRows.length; r++) {
         var curMob = (dataRows[r][2] || "").toString().replace(/[^0-9]/g, '');
-        if (curMob === targetMob) {
+        var curMob10 = curMob.slice(-10);
+        if (curMob10 && curMob10 === target10) {
           existingRow = r + 1;
           break;
         }
@@ -371,9 +362,11 @@ function doGet(e) {
   // --- 2. SEARCH REGISTRATION BY MOBILE ---
   else if (action === "search" && e.parameter.mobile) {
     var searchMob = e.parameter.mobile.toString().replace(/[^0-9]/g, '');
+    var search10 = searchMob.slice(-10);
     for (var i = 1; i < data.length; i++) {
       var rowMob = (data[i][2] || "").toString().replace(/[^0-9]/g, '');
-      if (rowMob === searchMob) {
+      var rowMob10 = rowMob.slice(-10);
+      if (rowMob10 && rowMob10 === search10) {
         return ContentService.createTextOutput(JSON.stringify({
           name: data[i][1],
           mobile: data[i][2],
@@ -395,13 +388,16 @@ function doGet(e) {
   else if (action === "updateParticipant") {
     var mobile = (e.parameter.mobile || "").toString().replace(/[^0-9]/g, '');
     var oldMob = (e.parameter.oldMobile || mobile).toString().replace(/[^0-9]/g, '');
+    var target10 = mobile.slice(-10);
+    var old10 = oldMob.slice(-10);
     var lock = LockService.getScriptLock();
     try { lock.waitLock(10000); } catch (err) {}
 
     var freshData = sheet.getDataRange().getValues();
     for (var i = 1; i < freshData.length; i++) {
       var rMob = (freshData[i][2] || "").toString().replace(/[^0-9]/g, '');
-      if (rMob && (rMob === mobile || (oldMob && rMob === oldMob))) {
+      var rMob10 = rMob.slice(-10);
+      if (rMob10 && (rMob10 === target10 || (old10 && rMob10 === old10))) {
         var rowNum = i + 1;
         if (e.parameter.name) sheet.getRange(rowNum, 2).setValue(e.parameter.name);
         if (e.parameter.newMobile) sheet.getRange(rowNum, 3).setValue("'" + e.parameter.newMobile.toString().trim());
@@ -418,6 +414,8 @@ function doGet(e) {
       }
     }
     lock.releaseLock();
+    return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
+  }
     return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
   }
 
@@ -456,7 +454,8 @@ function doGet(e) {
 
   // --- 4. UPDATE PAYMENT & SCANNER STATUS ---
   else if (action === "updatePayment") {
-    var mobile = e.parameter.mobile;
+    var mobile = (e.parameter.mobile || "").toString().replace(/[^0-9]/g, '');
+    var mob10 = mobile.slice(-10);
     var newEventsStr = e.parameter.newEvents;
     var lock = LockService.getScriptLock();
     try {
@@ -469,7 +468,9 @@ function doGet(e) {
     var found = false;
 
     for (var i = 1; i < freshData.length; i++) {
-      if ((freshData[i][2] || "").toString() === mobile) {
+      var rMob = (freshData[i][2] || "").toString().replace(/[^0-9]/g, '');
+      var rMob10 = rMob.slice(-10);
+      if (rMob10 && rMob10 === mob10) {
         sheet.getRange(i + 1, 9).setValue("COMPLETED");
         sheet.getRange(i + 1, 10).setValue("PRESENT");
 
